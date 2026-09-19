@@ -1,0 +1,23 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# build outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# turbo
+.turbo/
+
+# fumadocs generated content
+.source/
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+.env*.local
+.vercel
