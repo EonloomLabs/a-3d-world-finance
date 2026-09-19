@@ -18,7 +18,7 @@
 | **V2 3D 荒岛** | 每一章是一个可交互的 3D 场景 | 规划中 |
 | **V3 文明模拟器** | 毕业项目「重新创造一个文明」的可玩版本 | 规划中 |
 
-三个版本共用 `packages/curriculum` 里的课程数据，详见站点的 `/docs/roadmap` 和 [ADR-001](./docs/decisions/ADR-001-curriculum-data-package.md)。
+三个版本共用 `packages/curriculum` 里的课程数据，详见站点的 `/docs/roadmap` 和 [ADR-001](./docs/decisions/ADR-001-curriculum-data-package.md)。V2 的技术方案（方向已确认，尚未开发）见 [docs/V2-3D-PLAN.md](./docs/V2-3D-PLAN.md)。
 
 ## 六个阶段
 
