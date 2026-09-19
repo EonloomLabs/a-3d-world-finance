@@ -4,12 +4,21 @@ import {
   analysisQuestions,
   cast,
   chapterPath,
+  chapterSections,
   chapters,
   chaptersOfStage,
   coreQuestions,
+  defaultReadingMode,
+  findChapterBySlugs,
+  getLearningPath,
+  isReadingModeId,
+  learningPathPath,
+  learningPaths,
+  readingModes,
   sevenSteps,
   stageLabel,
   stages,
+  teachingLayers,
   worldLayers,
 } from '../src/index.ts';
 
@@ -46,6 +55,43 @@ test('框架常量与 PRD 数量一致', () => {
   assert.equal(sevenSteps.length, 7);
   assert.equal(worldLayers.length, 7);
   assert.equal(cast.length, 10);
+});
+
+test('三种阅读模式对应三层教学，收起的都是真实存在的小节', () => {
+  assert.deepEqual(
+    readingModes.map((m) => m.layer),
+    teachingLayers.map((l) => l.id),
+  );
+  assert.ok(isReadingModeId(defaultReadingMode));
+  for (const mode of readingModes) {
+    mode.collapsed.forEach((title) => assert.ok(chapterSections.includes(title), `${mode.name} 收起了不存在的小节 ${title}`));
+    // 故事、冲突、你来决定是每种模式都必须能看到的
+    ['一个故事', '冲突', '你来决定'].forEach((title) => assert.ok(!mode.collapsed.includes(title)));
+  }
+});
+
+test('学习路径引用的章节存在、不重复、按顺序排列', () => {
+  assert.deepEqual(
+    learningPaths.map((p) => p.id),
+    ['family', 'complete', 'finance'],
+  );
+  for (const path of learningPaths) {
+    assert.ok(isReadingModeId(path.mode));
+    assert.ok(path.chapters.length > 0);
+    path.chapters.forEach((id, i) => {
+      assert.ok(id >= 1 && id <= 36, `${path.title} 引用了不存在的第 ${id} 章`);
+      if (i > 0) assert.ok(id > path.chapters[i - 1], `${path.title} 的章节顺序不对`);
+    });
+  }
+  assert.equal(getLearningPath('complete').chapters.length, 36);
+  assert.equal(learningPathPath('finance'), '/docs/paths/finance');
+});
+
+test('由文档站 slug 反查章节', () => {
+  assert.equal(findChapterBySlugs(['stage-4', 'chapter-21'])?.id, 21);
+  assert.equal(findChapterBySlugs(['stage-3', 'chapter-21']), undefined);
+  assert.equal(findChapterBySlugs(['stage-4']), undefined);
+  assert.equal(findChapterBySlugs(['toolkit']), undefined);
 });
 
 test('路由约定：/docs/stage-N/chapter-NN；阶段名用中文数字', () => {

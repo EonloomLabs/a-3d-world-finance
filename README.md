@@ -43,6 +43,15 @@
 
 七步之后是三个固定小节：三种讲法（故事层 6 岁+ / 模型层 12 岁+ / 现实层 16 岁+）、带走的问题（十二问示范）、本章自测。
 
+## 阅读模式与学习路径
+
+不按程度另写几套内容，而是同一套 36 章，用两种方式适配不同读者：
+
+- **阅读模式**（每章标题下方的开关，保存在读者本机）：故事模式收起术语、案例和练习，三种讲法默认打开故事层；标准模式显示全部、默认模型层；深入模式显示全部、默认现实层。收起的小节保留标题和「展开」按钮。
+- **学习路径**（侧边栏最上方）：亲子路径（第 1–12 章，故事模式）、完整路径（36 章，标准模式）、金融速通路径（16 章，深入模式）。从路径页开始读，章节页会显示当前是第几站，底部给出路径里的上一站和下一站。
+
+模式和路径的定义都在 `packages/curriculum/src/reader.ts`。
+
 ## 仓库结构
 
 pnpm workspaces + Turborepo，结构参考 `ai-agent-dev-staff`：
@@ -50,12 +59,15 @@ pnpm workspaces + Turborepo，结构参考 `ai-agent-dev-staff`：
 ```text
 apps/
   docs/                       Fumadocs + Next.js 文档站（V1）
-    content/docs/             课程正文 MDX：index、guide、stage-1..6、toolkit、capstone、roadmap
+    content/docs/             课程正文 MDX：index、guide、paths、stage-1..6、toolkit、capstone、roadmap
     components/course.tsx     课程展示组件（章节页头、术语卡、案例卡、反馈循环图、资产负债表、七层模型……）
     components/interactive.tsx 需要交互状态的组件（你来决定的选项卡、复利与折现滑块）
+    components/reader.tsx     阅读模式开关、可收起的小节、三种讲法标签页、学习路径导航
+    lib/rehype-step-sections.ts 把章节的每个固定小节包成可收起的区块
+    lib/reader-boot.ts        首帧前恢复阅读模式的脚本，以及按课程数据生成的收起样式
     scripts/check-content.mts 内容契约校验：MDX 正文必须和课程数据一致
 packages/
-  curriculum/                 课程数据：36 章元数据、六个阶段、十位岛民、七层模型、十二问、3D 场景设想
+  curriculum/                 课程数据：36 章元数据、六个阶段、十位岛民、七层模型、十二问、3D 场景设想、阅读模式、学习路径
 ```
 
 ## 本地开发
@@ -73,7 +85,8 @@ pnpm docs:build       # 构建文档站
 ## 写内容的约定
 
 - **改章节元数据**（标题、核心问题、核心概念、出场人物等），改 `packages/curriculum/src/chapters.ts`，再同步 MDX 的 frontmatter。`pnpm test` 会检查两者是否一致。
-- **章节 MDX** 必须包含 `<ChapterHeader id={N} />`、按顺序出现的七个二级标题、恰好三个 `<Tab>` 的 `<AgeLayers>`，以及 `<KeyIdea id={N} />`。
+- **章节 MDX** 必须包含 `<ChapterHeader id={N} />`、按顺序出现的七个二级标题、恰好三个 `<Tab>` 的 `<AgeLayers>`，以及 `<KeyIdea id={N} />`。阅读模式靠二级标题的文字识别小节，改标题会影响收起。
+- **改学习路径**（章节、推荐模式、读完去哪），改 `packages/curriculum/src/reader.ts`；路径页正文在 `apps/docs/content/docs/paths/`。
 - 组件的字符串属性（比如 `Loop` 和 `Chain` 的 `caption`）里不会解析 Markdown，不要在里面写链接。
 - MDX 正文里的 `{` 和 `<` 会被当成 JSX，正文中避免使用。
 - 课程**不做投资建议**。涉及股票、债券、利率的章节只讲机制。

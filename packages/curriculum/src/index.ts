@@ -1,10 +1,24 @@
 import { chapters } from './chapters.ts';
 import { cast, worldLayers } from './framework.ts';
+import { learningPaths, readingModes } from './reader.ts';
 import { stages } from './stages.ts';
-import type { Chapter, Character, CharacterId, Stage, StageId, WorldLayer, WorldLayerId } from './types.ts';
+import type {
+  Chapter,
+  Character,
+  CharacterId,
+  LearningPath,
+  LearningPathId,
+  ReadingMode,
+  ReadingModeId,
+  Stage,
+  StageId,
+  WorldLayer,
+  WorldLayerId,
+} from './types.ts';
 
 export * from './types.ts';
 export * from './framework.ts';
+export * from './reader.ts';
 export { chapters } from './chapters.ts';
 export { stages } from './stages.ts';
 
@@ -49,4 +63,36 @@ export function stagePath(id: StageId): string {
 export function chapterPath(id: number): string {
   const chapter = getChapter(id);
   return `${stagePath(chapter.stage)}/${chapter.slug}`;
+}
+
+/** 由文档站的 slug（如 ['stage-1', 'chapter-01']）反查章节，不是章节页时返回 undefined。 */
+export function findChapterBySlugs(slugs: string[]): Chapter | undefined {
+  const [stageSlug, chapterSlug] = slugs;
+  if (slugs.length !== 2) return undefined;
+  return chapters.find((c) => c.slug === chapterSlug && getStage(c.stage).slug === stageSlug);
+}
+
+export function isReadingModeId(value: unknown): value is ReadingModeId {
+  return readingModes.some((m) => m.id === value);
+}
+
+export function getReadingMode(id: ReadingModeId): ReadingMode {
+  const mode = readingModes.find((m) => m.id === id);
+  if (!mode) throw new Error(`Unknown reading mode: ${id}`);
+  return mode;
+}
+
+export function isLearningPathId(value: unknown): value is LearningPathId {
+  return learningPaths.some((p) => p.id === value);
+}
+
+export function getLearningPath(id: LearningPathId): LearningPath {
+  const path = learningPaths.find((p) => p.id === id);
+  if (!path) throw new Error(`Unknown learning path: ${id}`);
+  return path;
+}
+
+/** 学习路径页的路由：/docs/paths/<id> */
+export function learningPathPath(id: LearningPathId): string {
+  return `/docs/paths/${getLearningPath(id).id}`;
 }

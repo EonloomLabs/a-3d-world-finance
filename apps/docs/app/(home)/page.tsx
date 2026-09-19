@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PathCards } from '@/components/course';
 import {
   chapterPath,
   chaptersOfStage,
@@ -52,6 +53,14 @@ export default function HomePage() {
             查看全部 36 章
           </Link>
         </div>
+      </section>
+
+      <section className="w-full max-w-5xl px-4 pb-10">
+        <h2 className="mb-1 text-center text-xl font-semibold">选一条学习路径</h2>
+        <p className="text-center text-sm text-fd-muted-foreground">
+          同一套 36 章，三种读法。每一章都可以随时切换故事、标准、深入三种阅读模式。
+        </p>
+        <PathCards />
       </section>
 
       <section className="w-full max-w-5xl px-4 pb-14">

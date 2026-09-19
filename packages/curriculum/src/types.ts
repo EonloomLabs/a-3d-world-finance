@@ -73,3 +73,33 @@ export interface TeachingLayer {
   age: string;
   goal: string;
 }
+
+export type ReadingModeId = 'story' | 'standard' | 'deep';
+
+export interface ReadingMode {
+  id: ReadingModeId;
+  name: string;
+  /** 切换按钮上的短名 */
+  short: string;
+  description: string;
+  /** 「三种讲法」默认打开哪一层 */
+  layer: TeachingLayer['id'];
+  /** 这个模式下默认收起的章节小节（二级标题） */
+  collapsed: string[];
+}
+
+export type LearningPathId = 'family' | 'complete' | 'finance';
+
+export interface LearningPath {
+  id: LearningPathId;
+  title: string;
+  audience: string;
+  goal: string;
+  pace: string;
+  /** 推荐的阅读模式 */
+  mode: ReadingModeId;
+  /** 按阅读顺序排列的章节编号 */
+  chapters: number[];
+  /** 读完这条路径以后去哪里 */
+  next: { label: string; href: string };
+}

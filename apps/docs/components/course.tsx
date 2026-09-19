@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Tabs } from 'fumadocs-ui/components/tabs';
 import {
   analysisQuestions,
   cast,
@@ -10,8 +9,12 @@ import {
   coreQuestions,
   getChapter,
   getCharacter,
+  getReadingMode,
   getStage,
   getWorldLayer,
+  learningPathPath,
+  learningPaths,
+  readingModes,
   stageLabel,
   stagePath,
   stages,
@@ -25,7 +28,7 @@ import {
 /*
  * 课程页面用到的展示组件。全部是服务端组件，数据统一从 @world-os/curriculum 读取，
  * 这样 MDX 正文、文档站导航和之后的 3D 版看到的是同一份章节元数据。
- * 需要交互状态的组件放在 ./interactive.tsx。
+ * 需要交互状态的组件放在 ./interactive.tsx，阅读模式和学习路径放在 ./reader.tsx。
  */
 
 const trimEdges = '[&>*:first-child]:mt-0 [&>*:last-child]:mb-0';
@@ -150,11 +153,6 @@ export function WhatIf({ change, children }: { change: string; children: ReactNo
       <div className={`px-4 py-3 text-sm leading-relaxed ${trimEdges}`}>{children}</div>
     </div>
   );
-}
-
-/** 同一章内容的三种讲法。子元素按顺序放三个 <Tab>：故事层、模型层、现实层。 */
-export function AgeLayers({ children }: { children: ReactNode }) {
-  return <Tabs items={teachingLayers.map((l) => `${l.name} · ${l.age}`)}>{children}</Tabs>;
 }
 
 /** 十二问框架里的一问，加上这一章的具体用法。 */
@@ -511,6 +509,60 @@ export function CastList() {
           </span>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** 三条学习路径的入口卡片。 */
+export function PathCards() {
+  return (
+    <div className="not-prose my-6 grid gap-3 md:grid-cols-3">
+      {learningPaths.map((path) => (
+        <Link
+          key={path.id}
+          href={learningPathPath(path.id)}
+          className="group flex flex-col rounded-xl border border-fd-border bg-fd-card p-4 transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40"
+        >
+          <span className="font-semibold group-hover:text-fd-primary">{path.title}</span>
+          <span className="mt-0.5 text-xs text-fd-muted-foreground">{path.audience}</span>
+          <span className="mt-2 flex-1 text-sm text-fd-muted-foreground">{path.goal}</span>
+          <span className="mt-3 flex flex-wrap gap-1.5">
+            <Chip>{path.chapters.length} 章</Chip>
+            <Chip tone="primary">{getReadingMode(path.mode).name}</Chip>
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** 三种阅读模式说明，和三层教学对照。 */
+export function ReadingModeList() {
+  return (
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-fd-border">
+      <table className="w-full text-sm">
+        <thead className="bg-fd-muted/40 text-left text-xs text-fd-muted-foreground">
+          <tr>
+            <th className="px-3 py-2 font-medium">模式</th>
+            <th className="px-3 py-2 font-medium">对应</th>
+            <th className="px-3 py-2 font-medium">显示什么</th>
+          </tr>
+        </thead>
+        <tbody>
+          {readingModes.map((m) => {
+            const layer = teachingLayers.find((l) => l.id === m.layer);
+            return (
+              <tr key={m.id} className="border-t border-fd-border">
+                <td className="px-3 py-2 font-medium whitespace-nowrap">{m.name}</td>
+                <td className="px-3 py-2 whitespace-nowrap text-fd-muted-foreground">
+                  {layer?.name} · {layer?.age}
+                </td>
+                <td className="px-3 py-2 text-fd-muted-foreground">{m.description}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }

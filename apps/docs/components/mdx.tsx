@@ -4,7 +4,6 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import {
-  AgeLayers,
   Ask,
   BalanceSheet,
   Case,
@@ -15,7 +14,9 @@ import {
   Figure,
   KeyIdea,
   Loop,
+  PathCards,
   QuestionList,
+  ReadingModeList,
   SceneTable,
   StageChapters,
   StageList,
@@ -25,6 +26,7 @@ import {
   WorldOSStack,
 } from './course';
 import { Choice, Choices, CompoundGrowth } from './interactive';
+import { AgeLayers, PathOverview, StepSection } from './reader';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -49,10 +51,14 @@ export function getMDXComponents(components?: MDXComponents) {
     Figure,
     KeyIdea,
     Loop,
+    PathCards,
+    PathOverview,
     QuestionList,
+    ReadingModeList,
     SceneTable,
     StageChapters,
     StageList,
+    StepSection,
     Term,
     Tradeoffs,
     WhatIf,
