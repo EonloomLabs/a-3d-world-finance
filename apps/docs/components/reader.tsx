@@ -4,14 +4,15 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { Tabs } from 'fumadocs-ui/components/tabs';
 import {
-  chapterPath,
   getChapter,
   getLearningPath,
   getReadingMode,
   learningPathPath,
+  pathStops,
   readingModes,
   stageLabel,
   teachingLayers,
+  type DynamicsChapterId,
   type LearningPathId,
 } from '@world-os/curriculum';
 import { setLearningPath, setReadingMode, useLearningPath, useReadingMode } from '@/lib/reader-store';
@@ -97,36 +98,37 @@ export function AgeLayers({ children }: { children: ReactNode }) {
   );
 }
 
-function usePathPosition(chapterId: number) {
+function usePathPosition(stopId: number | DynamicsChapterId) {
   const pathId = useLearningPath();
   if (!pathId) return null;
   const path = getLearningPath(pathId);
-  const index = path.chapters.indexOf(chapterId);
-  return index === -1 ? null : { path, index };
+  const stops = pathStops(pathId);
+  const index = stops.findIndex((stop) => stop.id === stopId);
+  return index === -1 ? null : { path, stops, index };
 }
 
 /** 章节页顶部的小标记：正在读哪条路径、第几站。 */
-export function PathBadge({ chapterId }: { chapterId: number }) {
+export function PathBadge({ chapterId }: { chapterId: number | DynamicsChapterId }) {
   const position = usePathPosition(chapterId);
   if (!position) return null;
-  const { path, index } = position;
+  const { path, stops, index } = position;
   return (
     <Link
       href={learningPathPath(path.id)}
       className="inline-flex items-center rounded-full bg-fd-primary/10 px-2.5 py-1 text-xs font-medium text-fd-primary hover:bg-fd-primary/15"
     >
-      {path.title} · {index + 1} / {path.chapters.length}
+      {path.title} · {index + 1} / {stops.length}
     </Link>
   );
 }
 
 /** 章节页底部：在当前学习路径里的上一站、下一站。 */
-export function PathNav({ chapterId }: { chapterId: number }) {
+export function PathNav({ chapterId }: { chapterId: number | DynamicsChapterId }) {
   const position = usePathPosition(chapterId);
   if (!position) return null;
-  const { path, index } = position;
-  const prev = path.chapters[index - 1];
-  const next = path.chapters[index + 1];
+  const { path, stops, index } = position;
+  const prev = stops[index - 1];
+  const next = stops[index + 1];
   const card =
     'flex flex-col rounded-lg border border-fd-border bg-fd-card px-4 py-3 text-sm transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40';
 
@@ -138,7 +140,7 @@ export function PathNav({ chapterId }: { chapterId: number }) {
           <Link href={learningPathPath(path.id)} className="mx-1 font-medium text-fd-primary hover:underline">
             {path.title}
           </Link>
-          · 第 {index + 1} / {path.chapters.length} 站
+          · 第 {index + 1} / {stops.length} 站
         </span>
         <button type="button" onClick={() => setLearningPath(null)} className="hover:text-fd-foreground">
           退出路径
@@ -146,17 +148,17 @@ export function PathNav({ chapterId }: { chapterId: number }) {
       </div>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         {prev ? (
-          <Link href={chapterPath(prev)} className={card}>
-            <span className="text-xs text-fd-muted-foreground">← 上一站 · 第 {prev} 章</span>
-            <span className="mt-0.5 font-medium">{getChapter(prev).title}</span>
+          <Link href={prev.href} className={card}>
+            <span className="text-xs text-fd-muted-foreground">← 上一站 · {prev.label}</span>
+            <span className="mt-0.5 font-medium">{prev.title}</span>
           </Link>
         ) : (
           <span className="hidden sm:block" />
         )}
         {next ? (
-          <Link href={chapterPath(next)} className={`${card} sm:items-end sm:text-right`}>
-            <span className="text-xs text-fd-muted-foreground">下一站 · 第 {next} 章 →</span>
-            <span className="mt-0.5 font-medium">{getChapter(next).title}</span>
+          <Link href={next.href} className={`${card} sm:items-end sm:text-right`}>
+            <span className="text-xs text-fd-muted-foreground">下一站 · {next.label} →</span>
+            <span className="mt-0.5 font-medium">{next.title}</span>
           </Link>
         ) : (
           <Link href={path.next.href} className={`${card} sm:items-end sm:text-right`}>
@@ -174,7 +176,8 @@ export function PathOverview({ id }: { id: LearningPathId }) {
   const path = getLearningPath(id);
   const mode = getReadingMode(path.mode);
   const current = useLearningPath();
-  const first = path.chapters[0];
+  const stops = pathStops(id);
+  const first = stops[0];
 
   return (
     <div className="not-prose my-6">
@@ -199,7 +202,7 @@ export function PathOverview({ id }: { id: LearningPathId }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
-          href={chapterPath(first)}
+          href={first.href}
           onClick={() => {
             setLearningPath(path.id);
             setReadingMode(path.mode);
@@ -216,16 +219,21 @@ export function PathOverview({ id }: { id: LearningPathId }) {
       </div>
 
       <ol className="mt-6 flex flex-col gap-2">
-        {path.chapters.map((chapterId, i) => {
-          const chapter = getChapter(chapterId);
-          const newStage = i === 0 || getChapter(path.chapters[i - 1]).stage !== chapter.stage;
+        {stops.map((stop, i) => {
+          const previous = stops[i - 1];
+          const group =
+            stop.kind === 'dynamics'
+              ? previous?.kind === 'dynamics'
+                ? null
+                : '增补册 · 世界现在怎么样'
+              : i === 0 || getChapter(previous.id as number).stage !== getChapter(stop.id as number).stage
+                ? stageLabel(getChapter(stop.id as number).stage)
+                : null;
           return (
-            <li key={chapterId}>
-              {newStage ? (
-                <div className="mt-3 mb-2 text-xs font-medium text-fd-muted-foreground">{stageLabel(chapter.stage)}</div>
-              ) : null}
+            <li key={stop.href}>
+              {group ? <div className="mt-3 mb-2 text-xs font-medium text-fd-muted-foreground">{group}</div> : null}
               <Link
-                href={chapterPath(chapterId)}
+                href={stop.href}
                 onClick={() => setLearningPath(path.id)}
                 className="group flex gap-3 rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40"
               >
@@ -234,9 +242,9 @@ export function PathOverview({ id }: { id: LearningPathId }) {
                 </span>
                 <span className="min-w-0">
                   <span className="block font-medium group-hover:text-fd-primary">
-                    第 {chapterId} 章 · {chapter.title}
+                    {stop.label} · {stop.title}
                   </span>
-                  <span className="mt-0.5 block text-sm text-fd-muted-foreground">{chapter.coreQuestion}</span>
+                  <span className="mt-0.5 block text-sm text-fd-muted-foreground">{stop.question}</span>
                 </span>
               </Link>
             </li>

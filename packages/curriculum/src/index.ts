@@ -1,4 +1,5 @@
 import { chapters } from './chapters.ts';
+import { dynamicsChapters, factors, labCases } from './dynamics.ts';
 import { cast, worldLayers } from './framework.ts';
 import { learningPaths, readingModes } from './reader.ts';
 import { stages } from './stages.ts';
@@ -6,6 +7,11 @@ import type {
   Chapter,
   Character,
   CharacterId,
+  DynamicsChapter,
+  DynamicsChapterId,
+  Factor,
+  FactorId,
+  LabCase,
   LearningPath,
   LearningPathId,
   ReadingMode,
@@ -17,6 +23,7 @@ import type {
 } from './types.ts';
 
 export * from './types.ts';
+export * from './dynamics.ts';
 export * from './framework.ts';
 export * from './reader.ts';
 export { chapters } from './chapters.ts';
@@ -95,4 +102,76 @@ export function getLearningPath(id: LearningPathId): LearningPath {
 /** 学习路径页的路由：/docs/paths/<id> */
 export function learningPathPath(id: LearningPathId): string {
   return `/docs/paths/${getLearningPath(id).id}`;
+}
+
+/* ─── 增补册 ─── */
+
+export function getFactor(id: FactorId): Factor {
+  const factor = factors.find((f) => f.id === id);
+  if (!factor) throw new Error(`Unknown factor: ${id}`);
+  return factor;
+}
+
+export function isDynamicsChapterId(value: unknown): value is DynamicsChapterId {
+  return dynamicsChapters.some((c) => c.id === value);
+}
+
+export function getDynamicsChapter(id: DynamicsChapterId): DynamicsChapter {
+  const chapter = dynamicsChapters.find((c) => c.id === id);
+  if (!chapter) throw new Error(`Unknown dynamics chapter: ${id}`);
+  return chapter;
+}
+
+/** 增补册的路由约定：/docs/dynamics/d1 */
+export function dynamicsChapterPath(id: DynamicsChapterId): string {
+  return `/docs/dynamics/${getDynamicsChapter(id).slug}`;
+}
+
+export function getLabCase(id: number): LabCase {
+  const labCase = labCases.find((c) => c.id === id);
+  if (!labCase) throw new Error(`Unknown lab case: ${id}`);
+  return labCase;
+}
+
+/** Lab 案例的路由约定：/docs/lab/case-01 */
+export function labCasePath(id: number): string {
+  return `/docs/lab/${getLabCase(id).slug}`;
+}
+
+/** 学习路径上的一站：可能是正课的一章，也可能是增补册的一章 */
+export interface PathStop {
+  kind: 'chapter' | 'dynamics';
+  id: number | DynamicsChapterId;
+  label: string;
+  title: string;
+  question: string;
+  href: string;
+}
+
+/** 把一条学习路径展开成按顺序排列的站点，正课在前，增补册在后 */
+export function pathStops(id: LearningPathId): PathStop[] {
+  const path = getLearningPath(id);
+  const chapterStops: PathStop[] = path.chapters.map((chapterId) => {
+    const chapter = getChapter(chapterId);
+    return {
+      kind: 'chapter',
+      id: chapterId,
+      label: `第 ${chapterId} 章`,
+      title: chapter.title,
+      question: chapter.coreQuestion,
+      href: chapterPath(chapterId),
+    };
+  });
+  const dynamicsStops: PathStop[] = (path.dynamics ?? []).map((dynamicsId) => {
+    const chapter = getDynamicsChapter(dynamicsId);
+    return {
+      kind: 'dynamics',
+      id: dynamicsId,
+      label: dynamicsId,
+      title: chapter.title,
+      question: chapter.coreQuestion,
+      href: dynamicsChapterPath(dynamicsId),
+    };
+  });
+  return [...chapterStops, ...dynamicsStops];
 }

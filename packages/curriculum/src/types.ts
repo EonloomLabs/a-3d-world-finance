@@ -88,7 +88,82 @@ export interface ReadingMode {
   collapsed: string[];
 }
 
-export type LearningPathId = 'family' | 'complete' | 'finance';
+/* ─── 增补册：World Dynamics ─── */
+
+export type FactorId = 'fiscal' | 'monetary' | 'inflation' | 'capital-supply' | 'capital-demand' | 'productivity';
+
+/** 六个世界变量之一，描述世界现在的状态 */
+export interface Factor {
+  id: FactorId;
+  order: number;
+  name: string;
+  en: string;
+  coreQuestion: string;
+  /** 观察这个变量时看什么 */
+  watch: string[];
+  /** 正课里已经讲过它的章节 */
+  chapters: number[];
+}
+
+export type IntermediatePriceId = 'real-rate' | 'risk-premium' | 'currency';
+
+/** 六个变量先共同决定的三个价格，再由它们影响资产与实体经济 */
+export interface IntermediatePrice {
+  id: IntermediatePriceId;
+  name: string;
+  en: string;
+  question: string;
+  drivenBy: FactorId[];
+}
+
+/** 外部冲击：它们不是变量，而是推动变量的力量 */
+export interface Shock {
+  id: string;
+  name: string;
+  /** 正课里讲过这类冲击的章节 */
+  chapters: number[];
+}
+
+export type RegimeId = 'a' | 'b' | 'c' | 'd';
+
+/** 用六个变量的组合描述一个时代 */
+export interface Regime {
+  id: RegimeId;
+  name: string;
+  features: string[];
+  era: string;
+  feel: string;
+}
+
+export type DynamicsChapterId = 'D1' | 'D2' | 'D3' | 'D4';
+
+/** 增补册的一章。沿用正课的七步结构，但不占用 1–36 的编号 */
+export interface DynamicsChapter {
+  id: DynamicsChapterId;
+  slug: string;
+  title: string;
+  coreQuestion: string;
+  keyIdea: string;
+  concepts: string[];
+  /** 本章正式命名的变量 */
+  factors: FactorId[];
+  cast: CharacterId[];
+  /** V2 3D 版的场景提要 */
+  scene: string;
+}
+
+/** World OS Lab 的一个案例 */
+export interface LabCase {
+  id: number;
+  slug: string;
+  title: string;
+  question: string;
+  factors: FactorId[];
+  /** 可以回看的正课章节 */
+  chapters: number[];
+}
+
+export type LearningPathId = 'family' | 'complete' | 'finance' | 'observe';
 
 export interface LearningPath {
   id: LearningPathId;
@@ -100,6 +175,8 @@ export interface LearningPath {
   mode: ReadingModeId;
   /** 按阅读顺序排列的章节编号 */
   chapters: number[];
+  /** 正课章节之后要读的增补册章节 */
+  dynamics?: DynamicsChapterId[];
   /** 读完这条路径以后去哪里 */
   next: { label: string; href: string };
 }

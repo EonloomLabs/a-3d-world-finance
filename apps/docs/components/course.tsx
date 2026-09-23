@@ -7,20 +7,27 @@ import {
   chapters,
   chaptersOfStage,
   coreQuestions,
+  factors,
   getChapter,
   getCharacter,
+  getDynamicsChapter,
+  getFactor,
   getReadingMode,
   getStage,
   getWorldLayer,
+  isDynamicsChapterId,
   learningPathPath,
   learningPaths,
   readingModes,
+  regimes,
   stageLabel,
   stagePath,
   stages,
   teachingLayers,
   tradeoffs,
   worldLayers,
+  type DynamicsChapterId,
+  type FactorId,
   type StageId,
   type WorldLayerId,
 } from '@world-os/curriculum';
@@ -47,12 +54,50 @@ function Chip({ children, tone = 'muted' }: { children: ReactNode; tone?: 'muted
   );
 }
 
+/** 增补册章节的页顶信息卡。增补册没有阶段和学科，改为显示本章正式命名的变量。 */
+function DynamicsHeader({ id }: { id: DynamicsChapterId }) {
+  const chapter = getDynamicsChapter(id);
+
+  return (
+    <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/40 px-5 py-2.5 text-xs text-fd-muted-foreground">
+        <span>增补册 · 世界现在怎么样</span>
+        <span>{chapter.id}</span>
+      </div>
+      <dl className="grid gap-4 px-5 py-4 text-sm sm:grid-cols-2">
+        <div>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground">出场人物</dt>
+          <dd className="flex flex-wrap gap-1.5">
+            {chapter.cast.map((c) => (
+              <Chip key={c}>{getCharacter(c).name}</Chip>
+            ))}
+          </dd>
+        </div>
+        <div>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground">本章命名的变量</dt>
+          <dd className="flex flex-wrap gap-1.5">
+            {chapter.factors.map((f) => (
+              <Chip key={f} tone="primary">
+                {getFactor(f).name}
+              </Chip>
+            ))}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
 /**
  * 章节页顶部信息卡。核心问题已经是页面 description，这里不重复。
  * 按"先现象、后术语"的原则，这里也不列核心概念，概念留到"它叫什么"再出现。
+ *
+ * 正课传数字章节号，增补册传 "D1" 这样的编号。
  */
-export function ChapterHeader({ id }: { id: number }) {
-  const chapter = getChapter(id);
+export function ChapterHeader({ id }: { id: number | DynamicsChapterId }) {
+  if (isDynamicsChapterId(id)) return <DynamicsHeader id={id} />;
+
+  const chapter = getChapter(id as number);
   const stage = getStage(chapter.stage);
 
   return (
@@ -95,12 +140,39 @@ export function ChapterHeader({ id }: { id: number }) {
   );
 }
 
-/** 章末的一句话结论，文字来自课程数据的 keyIdea。 */
-export function KeyIdea({ id }: { id: number }) {
+/** 章末的一句话结论，文字来自课程数据的 keyIdea。正课传数字，增补册传 "D1"。 */
+export function KeyIdea({ id }: { id: number | DynamicsChapterId }) {
+  const keyIdea = isDynamicsChapterId(id) ? getDynamicsChapter(id).keyIdea : getChapter(id as number).keyIdea;
+
   return (
     <div className="not-prose my-8 rounded-xl border border-fd-primary/30 bg-fd-primary/[0.06] px-5 py-4">
       <p className="text-xs font-semibold text-fd-primary">一句话带走</p>
-      <p className="mt-1.5 text-base font-medium leading-relaxed text-fd-foreground">{getChapter(id).keyIdea}</p>
+      <p className="mt-1.5 text-base font-medium leading-relaxed text-fd-foreground">{keyIdea}</p>
+    </div>
+  );
+}
+
+/** 六个世界变量的卡片。名称、核心问题和观察清单来自课程数据，正文由 MDX 补充。 */
+export function FactorCard({ id, children }: { id: FactorId; children: ReactNode }) {
+  const factor = getFactor(id);
+
+  return (
+    <div className="my-4 rounded-xl border border-fd-border bg-fd-card px-4 py-3">
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <span className="text-base font-semibold text-fd-card-foreground">
+          <span className="mr-1.5 text-fd-muted-foreground tabular-nums">{factor.order}</span>
+          {factor.name}
+        </span>
+        <span className="text-xs text-fd-muted-foreground">{factor.en}</span>
+      </div>
+      <p className="mt-1 text-sm font-medium text-fd-foreground">{factor.coreQuestion}</p>
+      <div className={`mt-1.5 text-sm leading-relaxed ${trimEdges}`}>{children}</div>
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="mr-0.5 text-xs text-fd-muted-foreground">看什么</span>
+        {factor.watch.map((item) => (
+          <Chip key={item}>{item}</Chip>
+        ))}
+      </div>
     </div>
   );
 }
@@ -513,10 +585,10 @@ export function CastList() {
   );
 }
 
-/** 三条学习路径的入口卡片。 */
+/** 学习路径的入口卡片。 */
 export function PathCards() {
   return (
-    <div className="not-prose my-6 grid gap-3 md:grid-cols-3">
+    <div className="not-prose my-6 grid gap-3 sm:grid-cols-2">
       {learningPaths.map((path) => (
         <Link
           key={path.id}
@@ -528,6 +600,7 @@ export function PathCards() {
           <span className="mt-2 flex-1 text-sm text-fd-muted-foreground">{path.goal}</span>
           <span className="mt-3 flex flex-wrap gap-1.5">
             <Chip>{path.chapters.length} 章</Chip>
+            {path.dynamics?.length ? <Chip>增补册 {path.dynamics.length} 章</Chip> : null}
             <Chip tone="primary">{getReadingMode(path.mode).name}</Chip>
           </span>
         </Link>
@@ -563,6 +636,71 @@ export function ReadingModeList() {
           })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/**
+ * 每周世界状态表。不传 rows 时是空模板，传了就是填好的示例。
+ * 六个变量的顺序和名称来自课程数据。
+ */
+export function StateSnapshot({
+  rows,
+}: {
+  rows?: Partial<Record<FactorId, { level: string; momentum: string; note?: string }>>;
+}) {
+  return (
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-fd-border">
+      <table className="w-full text-sm">
+        <thead className="bg-fd-muted/40 text-left text-xs text-fd-muted-foreground">
+          <tr>
+            <th className="px-3 py-2 font-medium">变量</th>
+            <th className="px-3 py-2 font-medium">当前水平</th>
+            <th className="px-3 py-2 font-medium">变化方向</th>
+            <th className="px-3 py-2 font-medium">关键事件</th>
+          </tr>
+        </thead>
+        <tbody>
+          {factors.map((factor) => {
+            const row = rows?.[factor.id];
+            const cell = (value?: string) =>
+              value ? <span>{value}</span> : <span className="text-fd-muted-foreground/50">—</span>;
+            return (
+              <tr key={factor.id} className="border-t border-fd-border">
+                <td className="px-3 py-2 font-medium whitespace-nowrap">{factor.name}</td>
+                <td className="px-3 py-2">{cell(row?.level)}</td>
+                <td className="px-3 py-2">{cell(row?.momentum)}</td>
+                <td className="px-3 py-2 text-fd-muted-foreground">{cell(row?.note)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** 四种格局，数据来自课程数据包。 */
+export function RegimeTable() {
+  return (
+    <div className="not-prose my-6 flex flex-col gap-3">
+      {regimes.map((regime) => (
+        <div key={regime.id} className="rounded-xl border border-fd-border bg-fd-card px-4 py-3">
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="font-semibold text-fd-card-foreground">
+              <span className="mr-1.5 text-fd-muted-foreground uppercase">{regime.id}</span>
+              {regime.name}
+            </span>
+            <span className="text-xs text-fd-muted-foreground">{regime.era}</span>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {regime.features.map((feature) => (
+              <Chip key={feature}>{feature}</Chip>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-fd-muted-foreground">{regime.feel}</p>
+        </div>
+      ))}
     </div>
   );
 }

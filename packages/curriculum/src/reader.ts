@@ -1,8 +1,19 @@
 import { sevenSteps } from './framework.ts';
 import type { LearningPath, ReadingMode, ReadingModeId } from './types.ts';
 
-/** 章节页的全部二级标题，按顺序：七步结构 + 三个固定小节。阅读模式按这些标题收起内容。 */
-export const chapterSections: string[] = [...sevenSteps.map((s) => s.title), '三种讲法', '带走的问题', '本章自测'];
+/**
+ * 章节页的全部二级标题，按出现顺序。阅读模式按这些标题收起内容。
+ *
+ * 「往后看」是增补册升级时引入的可选小节：只有需要把本章接到六个世界变量上的章节才有，
+ * 写给成年读者，所以在故事模式下默认收起。
+ */
+export const chapterSections: string[] = [
+  ...sevenSteps.map((s) => s.title),
+  '往后看',
+  '三种讲法',
+  '带走的问题',
+  '本章自测',
+];
 
 /** 三种阅读模式，和三层教学一一对应。同一份正文，只改变默认显示什么。 */
 export const readingModes: ReadingMode[] = [
@@ -12,7 +23,7 @@ export const readingModes: ReadingMode[] = [
     short: '故事',
     description: '只看故事、冲突和你来决定，三种讲法默认打开故事层；术语、案例和练习先收起来。适合给 6 岁以上的孩子讲。',
     layer: 'story',
-    collapsed: ['观察结果', '它叫什么', '真实世界', '改一个变量', '带走的问题', '本章自测'],
+    collapsed: ['观察结果', '它叫什么', '真实世界', '改一个变量', '往后看', '带走的问题', '本章自测'],
   },
   {
     id: 'standard',
@@ -34,7 +45,7 @@ export const readingModes: ReadingMode[] = [
 
 export const defaultReadingMode: ReadingModeId = 'standard';
 
-/** 三条学习路径。它们是同一套 36 章的不同读法，不是不同的内容。 */
+/** 四条学习路径。它们是同一套课程的不同读法，不是不同的内容。 */
 export const learningPaths: LearningPath[] = [
   {
     id: 'family',
@@ -65,5 +76,16 @@ export const learningPaths: LearningPath[] = [
     mode: 'deep',
     chapters: [1, 5, 6, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 33],
     next: { label: '用十二问分析一次房价上涨', href: '/docs/toolkit' },
+  },
+  {
+    id: 'observe',
+    title: '观察世界路径',
+    audience: '已经有一些基础，想看懂当下的人',
+    goal: '学会读世界现在的六个读数、追踪一件事的传导路径，并判断我们处在什么格局。',
+    pace: '每周 2–3 站，大约一个月。之后是每天十分钟的长期练习。',
+    mode: 'deep',
+    chapters: [21, 22, 26, 27, 28],
+    dynamics: ['D1', 'D2', 'D3', 'D4'],
+    next: { label: '去 World OS Lab 练十个案例', href: '/docs/lab' },
   },
 ];

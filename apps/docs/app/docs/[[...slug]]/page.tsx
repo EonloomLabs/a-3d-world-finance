@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { findChapterBySlugs } from '@world-os/curriculum';
+import { findChapterBySlugs, isDynamicsChapterId } from '@world-os/curriculum';
 import { PathBadge, PathNav, ReadingModeSwitch } from '@/components/reader';
 import { gitConfig } from '@/lib/shared';
 
@@ -23,7 +23,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
   const chapter = findChapterBySlugs(page.slugs);
-  const showReader = chapter !== undefined || page.slugs[0] === 'paths';
+  // 增补册的页面地址是 /docs/dynamics/d1，对应的编号是 D1
+  const dynamicsId = page.slugs[0] === 'dynamics' ? page.slugs[1]?.toUpperCase() : undefined;
+  // 学习路径上的一站：正课章节或增补册章节
+  const stopId = chapter?.id ?? (isDynamicsChapterId(dynamicsId) ? dynamicsId : undefined);
+  // 正课章节、增补册和学习路径页都显示阅读模式开关
+  const showReader = stopId !== undefined || page.slugs[0] === 'paths';
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
@@ -37,7 +42,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         />
         {showReader ? (
           <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
-            {chapter ? <PathBadge chapterId={chapter.id} /> : null}
+            {stopId !== undefined ? <PathBadge chapterId={stopId} /> : null}
             <ReadingModeSwitch />
           </div>
         ) : null}
@@ -48,7 +53,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
             a: createRelativeLink(source, page),
           })}
         />
-        {chapter ? <PathNav chapterId={chapter.id} /> : null}
+        {stopId !== undefined ? <PathNav chapterId={stopId} /> : null}
       </DocsBody>
     </DocsPage>
   );

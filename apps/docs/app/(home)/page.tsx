@@ -11,12 +11,30 @@ import {
   stages,
 } from '@world-os/curriculum';
 
+const afterCourse = [
+  {
+    href: '/docs/dynamics/d1',
+    title: '增补册 · 世界现在怎么样',
+    description: '四章：世界的六个读数、一件事怎样传遍世界、现实与预期、格局与循环。',
+  },
+  {
+    href: '/docs/lab',
+    title: 'World OS Lab',
+    description: '十个反直觉的问题，每个都用六个读数和传导链走一遍。',
+  },
+  {
+    href: '/docs/lens',
+    title: '三个观察模板',
+    description: '每日透镜、每周世界状态、格局。把方法变成长期习惯。',
+  },
+];
+
 const versions = [
   {
     name: 'V1 文档版',
     status: '当前版本',
     current: true,
-    description: '36 章全文，每章七步结构、三种讲法和自测，附分析工具箱与毕业项目手册。',
+    description: '36 章全文，每章七步结构、三种讲法和自测；增补册四章与 World OS Lab；分析工具箱与毕业项目手册。',
   },
   {
     name: 'V2 3D 荒岛',
@@ -58,7 +76,7 @@ export default function HomePage() {
       <section className="w-full max-w-5xl px-4 pb-10">
         <h2 className="mb-1 text-center text-xl font-semibold">选一条学习路径</h2>
         <p className="text-center text-sm text-fd-muted-foreground">
-          同一套 36 章，三种读法。每一章都可以随时切换故事、标准、深入三种阅读模式。
+          同一套课程，四种读法。每一章都可以随时切换故事、标准、深入三种阅读模式。
         </p>
         <PathCards />
       </section>
@@ -83,6 +101,25 @@ export default function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="w-full max-w-5xl px-4 pb-14">
+        <h2 className="mb-1 text-center text-xl font-semibold">36 章之后</h2>
+        <p className="mb-4 text-center text-sm text-fd-muted-foreground">
+          正课解释世界为什么是今天这样；增补册教你看世界现在是什么样。
+        </p>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {afterCourse.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group flex flex-col rounded-xl border border-fd-border bg-fd-card p-4 transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40"
+            >
+              <span className="font-semibold group-hover:text-fd-primary">{item.title}</span>
+              <span className="mt-1.5 text-sm text-fd-muted-foreground">{item.description}</span>
+            </Link>
+          ))}
         </div>
       </section>
 

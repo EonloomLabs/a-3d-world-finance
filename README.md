@@ -20,6 +20,12 @@
 
 三个版本共用 `packages/curriculum` 里的课程数据，详见站点的 `/docs/roadmap` 和 [ADR-001](./docs/decisions/ADR-001-curriculum-data-package.md)。V2 的技术方案（方向已确认，尚未开发）见 [docs/V2-3D-PLAN.md](./docs/V2-3D-PLAN.md)。
 
+## 设计文档
+
+- [V2 3D 技术方案](./docs/V2-3D-PLAN.md)：方向已确认，尚未开发。
+- [World Dynamics 升级方案](./docs/WORLD-DYNAMICS-UPGRADE.md)：给 36 章增加「观察世界」的能力，含逐章升级地图和九个任务的拆分。已全部实施。
+- [升级的新增正文](./docs/WORLD-DYNAMICS-NEW-CONTENT.md)：可直接插入课程的正文草稿。
+
 ## 六个阶段
 
 | 阶段 | 章节 | 主题 | 岛的样子 |
@@ -43,12 +49,23 @@
 
 七步之后是三个固定小节：三种讲法（故事层 6 岁+ / 模型层 12 岁+ / 现实层 16 岁+）、带走的问题（十二问示范）、本章自测。
 
+## 增补册《世界现在怎么样》
+
+正课 36 章解释世界为什么是今天这样。增补册补上另一半：世界现在处于什么状态、正在往哪个方向变。
+
+- **D1–D4 四章**：世界的六个读数（财政、货币与信用、通胀与供给、资本供给、资本需求、生产率）、一件事怎样传遍世界、现实与预期、格局与循环。用 D 编号，**不占用 1–36 的章节号**。
+- **World OS Lab**：十个反直觉的问题，每个按「常见的直觉 → 它漏掉了什么 → 传导链 → 谁受益谁承担成本 → 二阶与三阶 → 回看哪一章」拆解。
+- **三个观察模板**：每日透镜、每周世界状态、格局。
+- **正课的 20 章**加了升级内容，绝大多数只是一个术语卡或一个「如果」；第 21、28、34、36 章多了一个「往后看」小节。原有正文没有删改。
+
+设计文档：[升级方案](./docs/WORLD-DYNAMICS-UPGRADE.md)、[新增正文草稿](./docs/WORLD-DYNAMICS-NEW-CONTENT.md)。
+
 ## 阅读模式与学习路径
 
 不按程度另写几套内容，而是同一套 36 章，用两种方式适配不同读者：
 
 - **阅读模式**（每章标题下方的开关，保存在读者本机）：故事模式收起术语、案例和练习，三种讲法默认打开故事层；标准模式显示全部、默认模型层；深入模式显示全部、默认现实层。收起的小节保留标题和「展开」按钮。
-- **学习路径**（侧边栏最上方）：亲子路径（第 1–12 章，故事模式）、完整路径（36 章，标准模式）、金融速通路径（16 章，深入模式）。从路径页开始读，章节页会显示当前是第几站，底部给出路径里的上一站和下一站。
+- **学习路径**（侧边栏最上方）：亲子路径（第 1–12 章，故事模式）、完整路径（36 章，标准模式）、金融速通路径（16 章，深入模式）、观察世界路径（5 章正课 + D1–D4，深入模式）。从路径页开始读，章节页会显示当前是第几站，底部给出路径里的上一站和下一站。
 
 模式和路径的定义都在 `packages/curriculum/src/reader.ts`。
 
@@ -59,7 +76,8 @@ pnpm workspaces + Turborepo，结构参考 `ai-agent-dev-staff`：
 ```text
 apps/
   docs/                       Fumadocs + Next.js 文档站（V1）
-    content/docs/             课程正文 MDX：index、guide、paths、stage-1..6、toolkit、capstone、roadmap
+    content/docs/             课程正文 MDX：index、guide、paths、stage-1..6、dynamics（增补册）、
+                              lab、lens、state、regime、toolkit、capstone、roadmap
     components/course.tsx     课程展示组件（章节页头、术语卡、案例卡、反馈循环图、资产负债表、七层模型……）
     components/interactive.tsx 需要交互状态的组件（你来决定的选项卡、复利与折现滑块）
     components/reader.tsx     阅读模式开关、可收起的小节、三种讲法标签页、学习路径导航
@@ -67,7 +85,8 @@ apps/
     lib/reader-boot.ts        首帧前恢复阅读模式的脚本，以及按课程数据生成的收起样式
     scripts/check-content.mts 内容契约校验：MDX 正文必须和课程数据一致
 packages/
-  curriculum/                 课程数据：36 章元数据、六个阶段、十位岛民、七层模型、十二问、3D 场景设想、阅读模式、学习路径
+  curriculum/                 课程数据：36 章元数据、六个阶段、十位岛民、七层模型、十二问、3D 场景设想、阅读模式、学习路径，
+                              以及增补册的数据（六个世界变量、三个中间价格、外部冲击、四种格局、D1–D4、Lab 案例）
 ```
 
 ## 本地开发
@@ -88,5 +107,9 @@ pnpm docs:build       # 构建文档站
 - **章节 MDX** 必须包含 `<ChapterHeader id={N} />`、按顺序出现的七个二级标题、恰好三个 `<Tab>` 的 `<AgeLayers>`，以及 `<KeyIdea id={N} />`。阅读模式靠二级标题的文字识别小节，改标题会影响收起。
 - **改学习路径**（章节、推荐模式、读完去哪），改 `packages/curriculum/src/reader.ts`；路径页正文在 `apps/docs/content/docs/paths/`。
 - 组件的字符串属性（比如 `Loop` 和 `Chain` 的 `caption`）里不会解析 Markdown，不要在里面写链接。
+- **改了 `lib/rehype-step-sections.ts` 之后要清缓存**：编译好的 MDX 按文件内容缓存，不会因为插件变了而重新编译。执行 `rm -rf apps/docs/.next` 再构建或启动开发服务器，否则会看到旧结果。
+- **章节里新增小节，标题一律用「往后看」**，放在「改一个变量」之后。它已经登记在 `chapterSections` 里，并在故事模式下收起。用别的标题，阅读模式会失效。
+- **开发服务器开着时跑 `pnpm typecheck`**，偶尔会报 `.source/server.ts is not a module`。这是开发服务器和类型检查同时重新生成 MDX 类型文件导致的，重跑一次即可。
+- `pnpm test` 里的内容校验会检查所有指向 `/docs/...` 的站内链接，链到不存在的页面会直接失败。
 - MDX 正文里的 `{` 和 `<` 会被当成 JSX，正文中避免使用。
 - 课程**不做投资建议**。涉及股票、债券、利率的章节只讲机制。

@@ -10,7 +10,8 @@ type HastNode = {
   children?: HastNode[];
 };
 
-const chapterFile = /stage-\d+[\\/]chapter-\d+\.mdx$/;
+// 正课的 stage-N/chapter-NN.mdx，以及增补册的 dynamics/dN.mdx
+const chapterFile = /(stage-\d+[\\/]chapter-\d+|dynamics[\\/]d\d+)\.mdx$/;
 
 function textOf(node: HastNode): string {
   return typeof node.value === 'string' ? node.value : (node.children ?? []).map(textOf).join('');

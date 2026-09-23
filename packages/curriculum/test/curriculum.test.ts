@@ -14,6 +14,7 @@ import {
   isReadingModeId,
   learningPathPath,
   learningPaths,
+  pathStops,
   readingModes,
   sevenSteps,
   stageLabel,
@@ -73,7 +74,7 @@ test('三种阅读模式对应三层教学，收起的都是真实存在的小�
 test('学习路径引用的章节存在、不重复、按顺序排列', () => {
   assert.deepEqual(
     learningPaths.map((p) => p.id),
-    ['family', 'complete', 'finance'],
+    ['family', 'complete', 'finance', 'observe'],
   );
   for (const path of learningPaths) {
     assert.ok(isReadingModeId(path.mode));
@@ -85,6 +86,23 @@ test('学习路径引用的章节存在、不重复、按顺序排列', () => {
   }
   assert.equal(getLearningPath('complete').chapters.length, 36);
   assert.equal(learningPathPath('finance'), '/docs/paths/finance');
+});
+
+test('学习路径展开成站点：正课在前，增补册在后', () => {
+  const stops = pathStops('observe');
+  assert.equal(stops.length, 9);
+  assert.deepEqual(
+    stops.map((s) => s.label),
+    ['第 21 章', '第 22 章', '第 26 章', '第 27 章', '第 28 章', 'D1', 'D2', 'D3', 'D4'],
+  );
+  assert.equal(stops[0].href, '/docs/stage-4/chapter-21');
+  assert.equal(stops.at(-1)?.href, '/docs/dynamics/d4');
+  assert.ok(stops.every((s) => s.question.endsWith('？')));
+
+  // 没有增补册的路径，展开后只有正课章节
+  const family = pathStops('family');
+  assert.equal(family.length, 12);
+  assert.ok(family.every((s) => s.kind === 'chapter'));
 });
 
 test('由文档站 slug 反查章节', () => {
