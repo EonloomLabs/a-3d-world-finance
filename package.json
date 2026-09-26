@@ -14,7 +14,8 @@
     "test": "turbo run test",
     "docs:dev": "pnpm --filter docs dev",
     "docs:build": "pnpm --filter docs build",
-    "content:check": "pnpm --filter docs content:check"
+    "content:check": "pnpm --filter docs content:check",
+    "bundle:check": "pnpm --filter docs bundle:check"
   },
   "devDependencies": {
     "turbo": "^2.5.0"

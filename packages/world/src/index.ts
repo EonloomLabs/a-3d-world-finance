@@ -1,0 +1,12 @@
+export { ChapterPlayer } from './engine/ChapterPlayer.tsx';
+export type { ChapterPlayerProps } from './engine/ChapterPlayer.tsx';
+export { usePrefersReducedMotion } from './engine/motion.ts';
+export type { PlayerLinks } from './engine/WorldPlayer.tsx';
+export type { NarrationSource } from './engine/scene-types.ts';
+export { WorldCanvas } from './engine/WorldCanvas.tsx';
+export type { WorldCanvasProps } from './engine/WorldCanvas.tsx';
+export { IslandPreview } from './island/IslandPreview.tsx';
+export { createIslandTerrain, SEA_LEVEL, SEABED, stageOneIsland } from './island/terrain.ts';
+export type { IslandOptions, IslandTerrain } from './island/terrain.ts';
+export { isChapterScript, plainText, stepTitles } from './script.ts';
+export type { Block, ChapterScript, Inline, ScriptCase, ScriptChoice, ScriptTerm, ScriptWhatIf, StepTitle } from './script.ts';

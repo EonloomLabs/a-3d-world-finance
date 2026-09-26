@@ -14,6 +14,8 @@ import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { findChapterBySlugs, isDynamicsChapterId } from '@world-os/curriculum';
 import { PathBadge, PathNav, ReadingModeSwitch } from '@/components/reader';
 import { gitConfig } from '@/lib/shared';
+import { worldHrefFor } from '@/lib/world';
+import Link from 'next/link';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -29,6 +31,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const stopId = chapter?.id ?? (isDynamicsChapterId(dynamicsId) ? dynamicsId : undefined);
   // 正课章节、增补册和学习路径页都显示阅读模式开关
   const showReader = stopId !== undefined || page.slugs[0] === 'paths';
+  const worldHref = worldHrefFor(chapter?.id);
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
@@ -42,6 +45,14 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         />
         {showReader ? (
           <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
+            {worldHref ? (
+              <Link
+                href={worldHref}
+                className="rounded-full border border-fd-primary/40 bg-fd-primary/[0.06] px-3 py-1 text-xs font-medium text-fd-primary hover:bg-fd-primary/10"
+              >
+                在 3D 岛上体验这一章
+              </Link>
+            ) : null}
             {stopId !== undefined ? <PathBadge chapterId={stopId} /> : null}
             <ReadingModeSwitch />
           </div>

@@ -72,6 +72,11 @@ export function chapterPath(id: number): string {
   return `${stagePath(chapter.stage)}/${chapter.slug}`;
 }
 
+/** V2 3D 版的章节路由：和文档站同一套路径规则，只是前缀换成 /world。 */
+export function worldChapterPath(id: number): string {
+  return chapterPath(id).replace(/^\/docs\//, '/world/');
+}
+
 /** 由文档站的 slug（如 ['stage-1', 'chapter-01']）反查章节，不是章节页时返回 undefined。 */
 export function findChapterBySlugs(slugs: string[]): Chapter | undefined {
   const [stageSlug, chapterSlug] = slugs;

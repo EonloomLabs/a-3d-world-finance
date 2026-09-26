@@ -16,6 +16,13 @@ import {
   stageLabel,
   stages,
 } from '@world-os/curriculum';
+import remarkGfm from 'remark-gfm';
+import remarkMdx from 'remark-mdx';
+import remarkParse from 'remark-parse';
+import { unified } from 'unified';
+import { sceneCatalog } from '@world-os/world/catalog';
+import { plainText, type Block, type ChapterScript } from '@world-os/world/script';
+import { extractChapterScript } from '../lib/remark-chapter-script.ts';
 
 const root = join(import.meta.dirname, '..', 'content', 'docs');
 const errors: string[] = [];
@@ -105,6 +112,115 @@ function checkChapterBody(source: string, where: string) {
   const layers = /<AgeLayers>([\s\S]*?)<\/AgeLayers>/.exec(source);
   if (!layers) errors.push(`${where} 缺少 <AgeLayers> 三层讲法`);
   else if ((layers[1].match(/<Tab>/g) ?? []).length !== 3) errors.push(`${where} 的 <AgeLayers> 里应恰好有 3 个 <Tab>`);
+}
+
+/**
+ * 3D 版的剧本：用和编译时相同的抽取函数解析一遍，确认每个组件都被抽到、没有空内容。
+ * 数量和 MDX 原文里的组件标签逐一对照。
+ */
+const mdxParser = unified().use(remarkParse).use(remarkMdx).use(remarkGfm);
+const scriptTotals = { choices: 0, terms: 0, cases: 0, whatIfs: 0 };
+const scenesChecked: number[] = [];
+
+function checkChapterScript(source: string, chapterId: number, where: string) {
+  const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
+  const script = extractChapterScript(mdxParser.parse(body), chapterId);
+  if (chapterId in sceneCatalog) checkScene(script, where);
+  const count = (tag: string) => (source.match(new RegExp(`<${tag}[\\s>]`, 'g')) ?? []).length;
+
+  const expected = { choices: count('Choice'), terms: count('Term'), cases: count('Case'), whatIfs: count('WhatIf') };
+  for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
+    if (script[key].length !== expected[key]) {
+      errors.push(`${where} 的 3D 剧本抽到 ${script[key].length} 个 ${key}，原文有 ${expected[key]} 个`);
+    }
+    scriptTotals[key] += script[key].length;
+  }
+
+  for (const step of ['一个故事', '冲突'] as const) {
+    if (script.steps[step].length === 0) errors.push(`${where} 的 3D 剧本里「${step}」没有正文`);
+  }
+  if (script.activity.length === 0) errors.push(`${where} 的 3D 剧本没有抽到故事层的小活动`);
+
+  const empty = [
+    ...script.choices.filter((c) => !c.title || c.body.length === 0).map((c) => `选项「${c.title}」`),
+    ...script.terms.filter((t) => !t.name || t.body.length === 0).map((t) => `术语「${t.name}」`),
+    ...script.cases.filter((c) => !c.title || c.body.length === 0).map((c) => `案例「${c.title}」`),
+    ...script.whatIfs.filter((w) => !w.change || w.body.length === 0).map((w) => `「如果${w.change}」`),
+  ];
+  for (const item of empty) errors.push(`${where} 的 3D 剧本里${item}缺标题或正文`);
+}
+
+/** 剧本里所有成段的文字，用来检查场景代码有没有自己抄一份正文 */
+function scriptTexts(script: ChapterScript): string[] {
+  const fromBlocks = (blocks: Block[]) =>
+    blocks.flatMap((b) =>
+      b.type === 'paragraph' || b.type === 'quote'
+        ? [plainText(b.content)]
+        : b.type === 'list'
+          ? b.items.map(plainText)
+          : b.rows.flat(),
+    );
+  return [
+    ...Object.values(script.steps).flatMap(fromBlocks),
+    ...script.choices.flatMap((c) => fromBlocks(c.body)),
+    ...script.terms.flatMap((t) => fromBlocks(t.body)),
+    ...script.cases.flatMap((c) => fromBlocks(c.body)),
+    ...script.whatIfs.flatMap((w) => [w.change, ...fromBlocks(w.body)]),
+    ...fromBlocks(script.activity),
+  ]
+    .map((text) => text.trim())
+    .filter((text) => text.length >= copyWindow);
+}
+
+/** 场景代码里出现正文中连续这么多个字，就算抄了正文。场景里的界面文字都比这短 */
+const copyWindow = 16;
+
+/**
+ * 3D 场景和正文的契约：场景引用的每个键都能在 MDX 里找到且只对应一条；
+ * 场景代码里不出现本章的正文（正文只能来自剧本）。
+ */
+function checkScene(script: ChapterScript, where: string) {
+  const keys = sceneCatalog[script.chapterId];
+  for (const title of Object.keys(keys.choices)) {
+    const found = script.choices.filter((c) => c.title === title).length;
+    if (found !== 1) errors.push(`${where} 的 3D 场景引用了选项「${title}」，MDX 里找到 ${found} 个`);
+  }
+  for (const [param, keyword] of Object.entries(keys.whatIfs)) {
+    const found = script.whatIfs.filter((w) => w.change.includes(keyword)).length;
+    if (found !== 1) errors.push(`${where} 的 3D 场景用「${keyword}」找「如果」（${param}），MDX 里找到 ${found} 个`);
+  }
+  // 反过来：V1 的每个选项、每个「如果」都要在 3D 里出现，不能漏
+  for (const choice of script.choices) {
+    if (!(choice.title in keys.choices)) errors.push(`${where} 的选项「${choice.title}」在 3D 场景里没有对应`);
+  }
+  for (const whatIf of script.whatIfs) {
+    if (!Object.values(keys.whatIfs).some((keyword) => whatIf.change.includes(keyword))) {
+      errors.push(`${where} 的「如果${whatIf.change}」在 3D 场景里没有对应的参数`);
+    }
+  }
+
+  const chapter = chapters.find((c) => c.id === script.chapterId)!;
+  const sceneDir = join(import.meta.dirname, '..', '..', '..', 'packages', 'world', 'src', 'scenes', `stage-${chapter.stage}`, chapter.slug);
+  if (!existsSync(sceneDir)) {
+    errors.push(`${where} 登记了 3D 场景，但缺少目录 ${relative(process.cwd(), sceneDir)}`);
+    return;
+  }
+  const code = readdirSync(sceneDir)
+    .filter((f) => /\.(ts|tsx)$/.test(f))
+    .map((f) => readFileSync(join(sceneDir, f), 'utf8'))
+    .join('\n');
+  const copied = new Set<string>();
+  for (const text of scriptTexts(script)) {
+    for (let i = 0; i + copyWindow <= text.length; i++) {
+      const piece = text.slice(i, i + copyWindow);
+      if (code.includes(piece)) {
+        copied.add(text.slice(0, 20));
+        break;
+      }
+    }
+  }
+  for (const text of copied) errors.push(`${where} 的 3D 场景代码里抄了正文：「${text}…」，应该从剧本读取`);
+  scenesChecked.push(script.chapterId);
 }
 
 // 增补册：已经写好的 D 章，要和正课遵守同样的结构契约
@@ -201,6 +317,7 @@ for (const chapter of chapters) {
   if (!source.includes(`<KeyIdea id={${chapter.id}} />`)) errors.push(`${where} 缺少 <KeyIdea id={${chapter.id}} />`);
 
   checkChapterBody(source, where);
+  checkChapterScript(source, chapter.id, where);
 }
 
 // 三个观察工具页
@@ -241,3 +358,7 @@ console.log(
     : `增补册：已写 ${writtenDynamics.map((c) => c.id).join('、') || '无'}；待写 ${pendingDynamics.map((c) => c.id).join('、')}。`,
 );
 console.log(existsSync(labDir) ? `World OS Lab：${labCases.length} 个案例页齐全。` : 'World OS Lab：尚未开始。');
+console.log(
+  `3D 剧本：${chapters.length} 章全部抽取完整，共 ${scriptTotals.choices} 个选项、${scriptTotals.terms} 个术语、${scriptTotals.cases} 个案例、${scriptTotals.whatIfs} 个「如果」。`,
+);
+console.log(`3D 场景：第 ${scenesChecked.join('、')} 章引用的键全部有效，场景代码不含正文。`);

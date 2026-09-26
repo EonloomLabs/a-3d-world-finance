@@ -4,6 +4,7 @@ import {
   analysisQuestions,
   cast,
   chapterPath,
+  worldChapterPath,
   chapterSections,
   chapters,
   chaptersOfStage,
@@ -117,5 +118,7 @@ test('路由约定：/docs/stage-N/chapter-NN；阶段名用中文数字', () =>
   assert.equal(stageLabel(6), '第六阶段');
   assert.equal(chapterPath(1), '/docs/stage-1/chapter-01');
   assert.equal(chapterPath(24), '/docs/stage-4/chapter-24');
+  assert.equal(worldChapterPath(1), '/world/stage-1/chapter-01');
+  assert.equal(worldChapterPath(36), '/world/stage-6/chapter-36');
   assert.equal(chapterPath(36), '/docs/stage-6/chapter-36');
 });

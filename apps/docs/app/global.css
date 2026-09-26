@@ -2,6 +2,9 @@
 @import 'fumadocs-ui/css/ocean.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/* 3D 版的界面叠层写在 packages/world 里，Tailwind 也要扫描那里的类名 */
+@source '../../../packages/world/src';
+
 @theme {
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
