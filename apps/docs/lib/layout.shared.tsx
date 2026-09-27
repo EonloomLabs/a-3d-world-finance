@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, gitConfig } from './shared';
+import { appName, gitConfig, worldRoute } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -11,6 +11,7 @@ export function baseOptions(): BaseLayoutProps {
         </span>
       ),
     },
+    links: [{ text: '3D 荒岛', url: worldRoute, active: 'none' }],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

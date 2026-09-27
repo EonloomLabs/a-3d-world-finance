@@ -14,15 +14,15 @@
 
 | 版本 | 形态 | 状态 |
 | --- | --- | --- |
-| **V1 文档版** | Fumadocs 文档站：36 章全文、三种讲法、自测、分析工具箱、毕业项目手册 | 当前版本（本仓库） |
-| **V2 3D 荒岛** | 每一章是一个可交互的 3D 场景 | 开发中：36 章都有场景，第 1 章样板等待验收 |
+| **V1 文档版** | Fumadocs 文档站：36 章全文、三种讲法、自测、分析工具箱、毕业项目手册 | 已上线：<https://world-os.eonloom.com/> |
+| **V2 3D 荒岛** | 36 章各是一个可交互的 3D 场景，和文档站是同一个应用 | 已上线：<https://world-os.eonloom.com/world> |
 | **V3 文明模拟器** | 毕业项目「重新创造一个文明」的可玩版本 | 规划中 |
 
 三个版本共用 `packages/curriculum` 里的课程数据，详见站点的 `/docs/roadmap` 和 [ADR-001](./docs/decisions/ADR-001-curriculum-data-package.md)。V2 的技术方案和任务拆分见 [docs/V2-3D-PLAN.md](./docs/V2-3D-PLAN.md)。
 
 ## 设计文档
 
-- [V2 3D 技术方案](./docs/V2-3D-PLAN.md)：技术选型、架构、里程碑和任务拆分。M0、M2、M3（36 章都有场景）已完成。
+- [V2 3D 技术方案](./docs/V2-3D-PLAN.md)：技术选型、架构、里程碑和任务拆分。M0–M3 已完成，`/world` 已对外开放；后续待办见方案第 12 节「上线以后」。
 - [World Dynamics 升级方案](./docs/WORLD-DYNAMICS-UPGRADE.md)：给 36 章增加「观察世界」的能力，含逐章升级地图和九个任务的拆分。已全部实施。
 - [升级的新增正文](./docs/WORLD-DYNAMICS-NEW-CONTENT.md)：可直接插入课程的正文草稿。
 
@@ -81,7 +81,7 @@ apps/
     components/course.tsx     课程展示组件（章节页头、术语卡、案例卡、反馈循环图、资产负债表、七层模型……）
     components/interactive.tsx 需要交互状态的组件（你来决定的选项卡、复利与折现滑块）
     components/reader.tsx     阅读模式开关、可收起的小节、三种讲法标签页、学习路径导航
-    app/(world)/world/        V2 的 3D 页面（预览中，不被搜索引擎收录）
+    app/(world)/world/        V2 的 3D 页面：岛屿总览和 36 章场景
     components/world/         3D 页面的外壳：WebGL 检测、按需加载 3D 代码、不支持时的说明
     lib/rehype-step-sections.ts 把章节的每个固定小节包成可收起的区块
     lib/remark-chapter-script.ts 从章节 MDX 抽出 3D 场景用的剧本（选项、术语、案例……）
@@ -109,11 +109,23 @@ pnpm docs:build       # 构建文档站
 pnpm bundle:check     # 构建之后：检查包体积预算
 ```
 
-3D 版在 `/world`，目前是预览，不被搜索引擎收录：
+3D 版在 `/world`：
 
-- `/world`：第一阶段的荒岛全景。
-- `/world/stage-1/chapter-01`：第 1 章的 3D 场景。开发环境里，文档第 1 章的页头有「在 3D 岛上体验这一章」入口；生产环境要设置环境变量 `WORLD_ENTRY=1` 才显示。
+- `/world`：岛屿总览，背景是整座岛，左边按阶段列出 36 章。
+- `/world/stage-N/chapter-NN`：各章的 3D 场景，路径和文档章节页一一对应（`/docs/stage-N/chapter-NN`）。
+- 入口：首页的「走进 3D 荒岛」、顶部导航的「3D 荒岛」、每个章节页标题下方的「在 3D 岛上体验这一章」、版本路线页场景表里的「进入 3D」。
 - `/world/gallery`：开发用的陈列页（调色板、全部道具和十位岛民），生产环境返回 404。
+
+## 发布
+
+文档站和 3D 版是同一个 Next.js 应用，部署在 Vercel，一起发布，没有单独的开关或环境变量（上线前用过的 `WORLD_ENTRY` 已经删除）。推送之前在本地跑一遍：
+
+```bash
+pnpm test && pnpm typecheck && pnpm lint
+pnpm docs:build && pnpm bundle:check
+```
+
+`bundle:check` 守着两条线：文档页首屏不含 three.js；`/world` 首屏 JS 不超过 250 KB、3D 引擎不超过 350 KB（gzip）。目前是 241 KB 和 271 KB，`/world` 首屏的余量不多，加东西之前先看一眼。
 
 ## 写内容的约定
 

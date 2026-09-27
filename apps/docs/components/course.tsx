@@ -25,12 +25,14 @@ import {
   stages,
   teachingLayers,
   tradeoffs,
+  worldChapterPath,
   worldLayers,
   type DynamicsChapterId,
   type FactorId,
   type StageId,
   type WorldLayerId,
 } from '@world-os/curriculum';
+import { hasScene } from '@world-os/world/catalog';
 
 /*
  * 课程页面用到的展示组件。全部是服务端组件，数据统一从 @world-os/curriculum 读取，
@@ -547,7 +549,7 @@ export function ChapterIndex() {
   );
 }
 
-/** V2 3D 版每章的场景设想，直接读课程数据里的 scene 字段。 */
+/** V2 3D 版每章的场景设想，直接读课程数据里的 scene 字段；做好了 3D 场景的章节附上入口。 */
 export function SceneTable({ stage }: { stage: StageId }) {
   return (
     <div className="not-prose my-4 overflow-x-auto rounded-xl border border-fd-border">
@@ -561,6 +563,13 @@ export function SceneTable({ stage }: { stage: StageId }) {
                 </Link>
               </td>
               <td className="px-3 py-2 text-fd-muted-foreground">{c.scene}</td>
+              <td className="w-20 px-3 py-2 text-right align-top">
+                {hasScene(c.id) ? (
+                  <Link href={worldChapterPath(c.id)} className="whitespace-nowrap text-xs font-medium text-fd-primary hover:underline">
+                    进入 3D
+                  </Link>
+                ) : null}
+              </td>
             </tr>
           ))}
         </tbody>

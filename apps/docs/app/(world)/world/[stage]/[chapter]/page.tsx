@@ -21,8 +21,6 @@ export async function generateMetadata({ params }: PageProps<'/world/[stage]/[ch
   return {
     title: found ? `第 ${found.id} 章 · ${found.title}（3D）` : '3D 荒岛',
     description: found?.coreQuestion,
-    // 样板验收（M1-10）之前不对外，也不让搜索引擎收录
-    robots: { index: false, follow: false },
   };
 }
 

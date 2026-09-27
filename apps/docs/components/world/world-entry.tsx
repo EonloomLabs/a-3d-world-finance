@@ -31,7 +31,7 @@ export function WorldEntry() {
       <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4">
         <div className="pointer-events-auto rounded-full border border-fd-border bg-fd-background/85 px-3.5 py-1.5 text-sm shadow-sm backdrop-blur">
           <span className="font-semibold">World OS</span>
-          <span className="text-fd-muted-foreground"> · 3D 荒岛（预览）</span>
+          <span className="text-fd-muted-foreground"> · 3D 荒岛</span>
         </div>
         <Link
           href="/docs"

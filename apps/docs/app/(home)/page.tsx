@@ -10,6 +10,7 @@ import {
   stagePath,
   stages,
 } from '@world-os/curriculum';
+import { worldRoute } from '@/lib/shared';
 
 const afterCourse = [
   {
@@ -29,18 +30,20 @@ const afterCourse = [
   },
 ];
 
-const versions = [
+const versions: { name: string; status: string; current: boolean; description: string; href?: string; cta?: string }[] = [
   {
     name: 'V1 文档版',
-    status: '当前版本',
+    status: '已上线',
     current: true,
     description: '36 章全文，每章七步结构、三种讲法和自测；增补册四章与 World OS Lab；分析工具箱与毕业项目手册。',
   },
   {
     name: 'V2 3D 荒岛',
-    status: '规划中',
-    current: false,
-    description: '走进这座岛，操控十位岛民。每一章是一个 3D 场景，改一个变量，当场看到结果。',
+    status: '已上线',
+    current: true,
+    description: '36 章各是一个 3D 场景：看岛民的故事，替他们做决定，改一个变量，当场看到结果。岛随六个阶段从荒岛长成数字岛。',
+    href: worldRoute,
+    cta: '走进 3D 荒岛',
   },
   {
     name: 'V3 文明模拟器',
@@ -66,6 +69,9 @@ export default function HomePage() {
             className="rounded-full bg-fd-primary px-5 py-2 text-sm font-medium text-fd-primary-foreground"
           >
             从第 1 章开始
+          </Link>
+          <Link href={worldRoute} className="rounded-full border border-fd-primary/40 bg-fd-primary/[0.06] px-5 py-2 text-sm font-medium text-fd-primary">
+            走进 3D 荒岛
           </Link>
           <Link href="/docs" className="rounded-full border border-fd-border px-5 py-2 text-sm font-medium">
             查看全部 36 章
@@ -164,6 +170,11 @@ export default function HomePage() {
                 </span>
               </div>
               <p className="mt-2 text-sm text-fd-muted-foreground">{v.description}</p>
+              {v.href ? (
+                <Link href={v.href} className="mt-3 inline-block text-sm font-medium text-fd-primary hover:underline">
+                  {v.cta} →
+                </Link>
+              ) : null}
             </div>
           ))}
         </div>

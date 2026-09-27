@@ -1,15 +1,9 @@
 import { getLearningPath, pathStops, worldChapterPath, type LearningPathId } from '@world-os/curriculum';
 import { hasScene } from '@world-os/world/catalog';
 
-/**
- * 文档章节页上的「在 3D 岛上体验这一章」入口。
- * 样板验收（V2 方案 M1-10）之前，只在开发环境显示；生产环境设置 WORLD_ENTRY=1 才打开。
- */
-export const worldEntryEnabled = process.env.NODE_ENV !== 'production' || process.env.WORLD_ENTRY === '1';
-
-/** 这一章有 3D 场景、且入口已打开时，返回 3D 版的地址 */
+/** 文档章节页上的「在 3D 岛上体验这一章」入口：这一章有 3D 场景时，返回 3D 版的地址 */
 export function worldHrefFor(chapterId: number | undefined): string | undefined {
-  if (!worldEntryEnabled || chapterId === undefined || !hasScene(chapterId)) return undefined;
+  if (chapterId === undefined || !hasScene(chapterId)) return undefined;
   return worldChapterPath(chapterId);
 }
 
