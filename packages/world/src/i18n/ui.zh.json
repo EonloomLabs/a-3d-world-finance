@@ -1,0 +1,22 @@
+{
+  "chapter": "第 {n} 章",
+  "station": "第 {n} / {total} 站",
+  "back": "← 上一步",
+  "continue": "继续 →",
+  "next": "下一步 →",
+  "options": "选项",
+  "if": "如果",
+  "oneCondition": "一次只改一个条件，更容易看清变化是它造成的。",
+  "fullText": "读这一章的全文",
+  "lookAhead": "往后看",
+  "modeLabel": "阅读模式",
+  "modes": {
+    "story": { "short": "故事", "description": "只看故事、冲突和你来决定。" },
+    "standard": { "short": "标准", "description": "阅读全部内容。" },
+    "deep": { "short": "深入", "description": "阅读全部内容并展开所有真实案例。" }
+  },
+  "steps": {
+    "story": "一个故事", "conflict": "冲突", "decide": "你来决定", "observe": "观察结果",
+    "terms": "它叫什么", "real": "真实世界", "whatif": "改一个变量", "activity": "小活动", "end": "读完了"
+  }
+}

@@ -1,0 +1,245 @@
+---
+title: "Chapter 24 · Why bubbles always appear repeatedly"
+description: "Can a card really be worth 100 yuan if it only went from 10 yuan to 100 yuan?"
+---
+
+<ChapterHeader id={24} />
+
+## A Story
+
+In Qiming Island's school, a set of cards featuring legendary figures from the island became popular. One of them is 'Old Captain,' said to be the one printed the least. At first, everyone was willing to pay **10 yuan** for one.
+
+One day, a child from Guoguo's family said: 'I heard that this card will definitely go out of print and never be printed again!'
+
+The next day, someone offered **20 yuan** to buy it.
+
+The news spread. A child from Shitou's family bought one for 20 yuan and sold it for 30 yuan a week later, making a 10-yuan profit. He told everyone. The school newspaper reported: 'School card price rises by 50% in one week.'
+
+More people started buying. The price rose to **50 yuan**.
+
+A child from Aizhi's family didn't particularly like these cards, but seeing classmates making money, she couldn't sit still and bought one with savings from the past year.
+
+A junior employee at Xiaosuan Bank came up with a good idea: 'You can pledge your cards to me and borrow money to buy more cards.'
+
+The price rose to **100 yuan**.
+
+The descendants of Old Captain shook their heads. He remembered his great-grandfather telling a story: many years ago, in a distant place, the bulb of a flower once sold for the price of a whole house.
+
+## The Conflict
+
+A card with a painting on it costs less than 1 yuan to produce.
+
+It is now selling for 100 yuan.
+
+Does it **actually** worth 100 yuan? If not, why are so many people still buying it?
+
+## Your Decision
+
+The current price is 50 yuan, still rising. Several of your friends have already doubled their money. What do you do?
+
+<Choices>
+<Choice title="Buy one">
+One week later, the price reaches 100 yuan. Your account has doubled, and you can't fall asleep from happiness.
+
+Then, the price starts to fall. 90, 80... you think: 'Wait until it rises again before selling.' It doesn't come back. Three months later, a card is only **5 yuan**.
+</Choice>
+<Choice title="Do not buy">
+You watch your friends profit while the price rises from 50 to 100 yuan. Every day feels unbearable, as if the whole world sees you as a fool.
+
+Three months later, you are one of the few people who haven't lost money. But during the days when the price peaked, **no one thought you were right**.
+</Choice>
+<Choice title="Lend the card to the bank to borrow money and buy more">
+You first use your own 50 yuan to buy one card, then pledge it to the bank to borrow another 50 yuan and buy another. When the price reaches 100 yuan, two cards are worth 200 yuan, minus the 50 yuan debt, leaving 150 yuan: your principal has doubled, and you've earned much more than others.
+
+When the price drops to 60 yuan, two cards are only worth 120 yuan. The bank, fearing it won't recover its money, demands you pay immediately. You're forced to sell the cards, and as soon as you do, the price drops even faster. **The borrowed money makes your gains faster, but also your losses faster, and forces you to sell at the lowest point.**
+</Choice>
+<Choice title="Already have one, now sell it">
+You sold a card you bought for 10 yuan for 50 yuan, making a profit of 40 yuan.
+
+One week later, the price reaches 100 yuan, and you regret deeply: 'If only I had waited a bit longer!' But if you had waited, you'd probably end up like most people, waiting until it drops back to 5 yuan.
+</Choice>
+</Choices>
+
+## See What Happens
+
+The price of the card is pushed upward by an **ever-accelerating cycle**:
+
+<Loop nodes={['A story', 'Someone buys', 'Price increase', 'News and people nearby earn money', 'More people buy']} center="Positive feedback from price increases" caption="The rise in price itself becomes a reason to buy. The more it rises, the more you buy; the more you buy, the more it rises." />
+
+In this circle, the cards themselves remain unchanged. What drives prices is no longer "how good this card is," but rather "it will keep rising."
+
+Then, the circle turns back on itself:
+
+<Loop nodes={['Someone starts selling', 'Price decrease', 'Borrower forced to sell', 'Panicked', 'More people sell']} center="positive feedback during a decline" caption="When prices fall, leverage and panic cause prices to drop faster than they rise." />
+
+At every step of the process, people's emotions are driving the action:
+
+- Hearing others are making money, fearing they're missing out (**FOMO**).
+- Seeing everyone else buying, believing it must be correct (**herd behavior**).
+- Remembering 100 yuan, feeling "very cheap" when it drops to 60 yuan (**anchoring**).
+- Refusing to sell even after losing money, hoping to break even (**loss aversion**).
+- Believing one can exit before the peak (**overconfidence**).
+- Borrowing money to buy, amplifying both gains and losses (**leverage**).
+
+**Market prices are influenced not only by fundamentals but also by collective human psychology.**
+
+## Name the Idea
+
+<Term name="Bubble" en="Bubble">
+Asset prices soar far above their intrinsic value, with the main reason for the price increase being "the price will continue to rise." A bubble's characteristic is that those involved at the time often cannot recognize it as a bubble, and after the collapse, everyone sees it as one.
+</Term>
+
+<Term name="Conformity" en="Herding">
+Because everyone else is doing it, one also follows (**[Chapter 11](/en/docs/stage-2/chapter-11)**). In markets, herd behavior causes everyone to buy and sell simultaneously.
+</Term>
+
+<Term name="FOMO" en="Fear Of Missing Out">
+Fear of missing out. The anxiety when seeing others profit often exceeds the fear of loss, pushing people to buy.
+</Term>
+
+<Term name="Loss aversion" en="Loss Aversion">
+Psychologists Kahneman and Tversky found: the pain of losing 100 yuan is roughly twice the joy of gaining 100 yuan. Therefore, people often refuse to sell when they're losing, holding on until they've lost even more.
+</Term>
+
+<Term name="Anchoring" en="Anchoring">
+Being anchored by the first number seen, using it to judge subsequent prices. Having seen 100 yuan, one might think 60 yuan is a good deal.
+</Term>
+
+<Term name="Overconfidence" en="Overconfidence">
+Overestimating one's own judgment ability. Most people believe they can sell before the bubble bursts, but mathematically, this is impossible.
+</Term>
+
+<Term name="Leverage" en="Leverage">
+Investing with borrowed money, using a small amount of capital to control a larger asset base. Gains are amplified when prices rise, losses are amplified when prices fall, and one may be forced to sell at the lowest point due to pressure from creditors.
+</Term>
+
+<Term name="Reflexivity" en="Reflexivity">
+A concept proposed by investor Soros: prices do not merely passively reflect reality; they also actively **change reality**. When card prices rise, the value of the collateral held by those who borrowed to buy cards increases, enabling them to borrow more, thus buying more, which drives prices up again. People's perceptions and prices mutually reinforce each other.
+</Term>
+
+<Term name="Narrative economics" en="Narrative Economics">
+Economist Shiller proposed: stories that spread like viruses can influence people's economic decisions and drive the entire market. For example, the story that 'this card will become a rare collector's item' is a contagious narrative.
+</Term>
+
+## In the Real World
+
+<Case title="Tulip mania" where="Netherlands" when="1636–1637">
+In 17th-century Netherlands, tulips were a fashionable luxury item. The rarest varieties could sell for prices equivalent to buying an entire house along the Amsterdam canals. In February 1637, prices suddenly collapsed.
+
+Later, historians studied the event and found that the scale of the frenzy and its economic damage might not have been as severe as the legends suggest. But "tiger lilies" has since become the symbol of a bubble.
+</Case>
+
+<Case title="The South Sea Bubble and Newton" where="England" when="1720">
+In 1720, the stock price of the South Sea Company rose several times over in a few months, only to collapse just as quickly. It is said that even the great scientist Newton suffered significant losses and left behind a remark, roughly meaning: 'He could calculate the motion of celestial bodies, but he could not predict human madness.'
+
+After this bubble, Britain passed a law strictly limiting the formation of new joint-stock companies, a restriction that lasted for over a century.
+</Case>
+
+<Case title="The Internet Bubble" where="United States" when="1995–2002">
+**The internet will change everything** — a statement later proven to be true. Yet in 2000, as long as a company's name included '.com', its stock price could soar, even if it had never made a profit.
+
+In March 2000, the Nasdaq index, dominated by technology stocks, reached its peak, and over the following two and a half years, it dropped by approximately three-quarters. **The story can be true, but prices can still be wild.**
+</Case>
+
+<Case title="Japan&#x27;s bubble and 34 years" where="Japan" when="End of the 1980s to present">
+At the end of the 1980s, Japanese stock and real estate prices surged. There is a widely circulated claim: at one point, the price of a small plot of land in Tokyo's Imperial Palace area exceeded the total value of all land in the U.S. state of California.
+
+By the end of 1989, the Nikkei index reached its peak. After the bubble burst, Japan's economy entered a prolonged period of stagnation. The Nikkei index did not return to its 1989 peak until **2024**, a span of exactly 34 years.
+</Case>
+
+<Case title="Good news can also lead to price drops" when="Every day">
+A company releases its financial report, reporting a 20% year-over-year profit increase, yet its stock price drops on the same day.
+
+This isn't the market going mad. If everyone beforehand expected a 30% increase, then a 20% increase would be bad news. The price had already factored in a 30% rise; what truly moves the price is the **gap between actuality and expectations**.
+
+This will completely change people's understanding of news: **what matters isn't whether the news is good or bad, but how much it differs from what people originally expected.** [D3](/en/docs/dynamics/d3) covers this specifically.
+</Case>
+
+## Change One Variable
+
+<WhatIf change="No one can borrow money to buy cards">
+Bubbles will still occur, because stories and herd behavior remain, but they will be much smaller. When they burst, only each person's own pocket money is lost—no one will be forced to sell, and banks won't be dragged in.
+
+**A bubble without leverage is a misfortune; a bubble with leverage may become a crisis.**
+</WhatIf>
+
+<WhatIf change="This card is truly out of print, and many people genuinely love collecting it">
+Then the price increase has a legitimate reason—it's not a bubble, but scarcity ([Chapter 5](/en/docs/stage-1/chapter-05))
+
+The difficulty lies in: **when you're in the middle of it, you often can't tell which part is real value and which is a bubble.** That's also why 'this time is different' is one of the most dangerous phrases in financial history.
+</WhatIf>
+
+<WhatIf change="Everyone on the island has read this chapter">
+Bubbles will still appear. Everyone knows bubbles burst, but each person believes they can sell it to the next person before the bubble bursts.
+
+In every historical bubble, many people knew beforehand that 'this is a bubble.' **Between knowing and acting, there lies human nature.**
+</WhatIf>
+
+<WhatIf change="Xiaosuan Bank accepted cards as collateral and issued a large number of loans">
+When card prices collapsed, many loans became bad debts, and Xiaosuan Bank faced a crisis. Even those who had never bought cards began to worry about the safety of their deposits.
+
+**Once a bubble enters the banking system, the loss shifts from a few individuals to a full societal crisis.** This is exactly what happened in 2008 ([Chapter 27](/en/docs/stage-5/chapter-27), [Chapter 36](/en/docs/stage-6/chapter-36))
+</WhatIf>
+
+## Three Ways to Teach
+
+<AgeLayers>
+<Tab>
+
+**Card game**: Take a regular card and tell children 'it might go out of print.' Each person gets 10 tokens and takes turns bidding; the one with the highest bid wins. The winner can resell it to the next person. Play several rounds and see how high the price can go.
+
+Finally ask: Has the card changed? What made it worth more?
+
+</Tab>
+<Tab>
+
+**Draw two circles**: Follow the two circular diagrams in this chapter and draw them yourself, writing a psychological factor (like FOMO, herding, anchoring, loss aversion, etc.) next to each arrow.
+
+**Identify causality**: A story → someone buys → price rises → more people believe the story → borrow money to buy → price increases further → buyers decrease → first drop → forced selling → panic → collapse.
+
+**Discussion**: Why is it said that 'the rise itself becomes a reason to buy'?
+
+</Tab>
+<Tab>
+
+**Analysis**: Use the four questions from [Chapter 22](/en/docs/stage-4/chapter-22) to analyze a known asset bubble: Did cash flow change? Did the discount rate decrease? Was a new narrative introduced? Was there herding and leverage? Among these four questions, which answers are 'yes'?
+
+**Discussion**: Since bubbles appear repeatedly, what can regulators do? What are the risks of limiting leverage, raising borrowing thresholds, or preemptively raising interest rates to 'pop' the bubble?
+
+</Tab>
+</AgeLayers>
+
+## Questions to Take Away
+
+<Ask n={8}>'This card will definitely go out of print.' The first driving force behind a bubble is always a story.</Ask>
+
+<Ask n={9}>This is the most typical positive feedback loop in the entire course. Find the circle where 'the higher the price, the more people buy, and the more buying drives the price up'—that's the engine of the bubble.</Ask>
+
+<Ask n={12}>Everyone believes they can sell before the peak. If everyone thinks this, who ends up taking the hit at the end?</Ask>
+
+## Check Your Understanding
+
+<Accordions>
+<Accordion title="What is a bubble?">
+
+An asset's price is far above its intrinsic value, and the main reason for the rise is the belief that 'the price will continue to rise'.
+
+</Accordion>
+<Accordion title="Why does leverage make a bubble more dangerous?">
+
+Buying with borrowed money causes prices to rise faster; during a downturn, borrowers are forced to repay, leading to forced selling and faster price drops; if banks lend heavily to these buyers, the collapse can also collapse the banks.
+
+</Accordion>
+<Accordion title="How does loss aversion cause people to lose more money?">
+
+The pain of a loss is about twice as strong as the pleasure of an equal gain, so people don't want to sell when losing—they keep holding hoping to break even, and as a result, often end up losing more over time.
+
+</Accordion>
+<Accordion title="&quot;The internet will change the world&quot; became true later, so were the internet stocks in 2000 still considered a bubble?">
+
+Yes. The direction of the story being correct does not mean the price was reasonable at the time. Many companies ultimately failed, and even among the survivors, stock prices dropped by over 90%. Prices reflect specific expectations about the future, not just the direction.
+
+</Accordion>
+</Accordions>
+
+<KeyIdea id={24} />

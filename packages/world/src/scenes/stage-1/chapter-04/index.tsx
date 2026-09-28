@@ -5,6 +5,7 @@ import { chapter04Defaults, market, runChapter04, type Chapter04Result, type Goo
 import type { AssetId } from '../../../engine/asset-ids.ts';
 import { Asset } from '../../../engine/assets.tsx';
 import { orbitShot } from '../../../engine/shots.ts';
+import { useWorldLocale, WorldText } from '../../../engine/i18n.tsx';
 import { behindStall, marketAzimuth, marketCenter, marketTarget, stallAt } from '../../../island/market.ts';
 import { StageIsland } from '../../../island/StageIsland.tsx';
 import { spots, terrain } from '../../../island/stage-one.ts';
@@ -41,16 +42,17 @@ function tiles(r: Chapter04Result) {
 
 /** 集市上每个人有什么、想要什么；阿渔走的路线高亮 */
 function MarketTable({ result, params }: ExtraProps<Params, Chapter04Result>) {
+  const locale = useWorldLocale();
   const traders = Object.entries(market) as [CharacterId, { has: Good; wants: Good }][];
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-xs">
         <thead className="text-fd-muted-foreground">
           <tr>
-            <th className="py-1 pr-3 font-medium">谁</th>
-            <th className="py-1 pr-3 font-medium">手里有</th>
-            <th className="py-1 pr-3 font-medium">想要</th>
-            <th className="py-1 font-medium">阿渔的路线</th>
+            <th className="py-1 pr-3 font-medium"><WorldText source="谁" /></th>
+            <th className="py-1 pr-3 font-medium"><WorldText source="手里有" /></th>
+            <th className="py-1 pr-3 font-medium"><WorldText source="想要" /></th>
+            <th className="py-1 font-medium"><WorldText source="阿渔的路线" /></th>
           </tr>
         </thead>
         <tbody>
@@ -59,10 +61,10 @@ function MarketTable({ result, params }: ExtraProps<Params, Chapter04Result>) {
             const wants = params.everyoneWantsFish && id !== 'ayu' ? 'fish' : t.wants;
             return (
               <tr key={id} className={step >= 0 ? 'text-fd-primary' : ''}>
-                <td className="border-t border-fd-border py-1 pr-3">{cast.find((c) => c.id === id)!.name}</td>
-                <td className="border-t border-fd-border py-1 pr-3">{goodNames[t.has]}</td>
-                <td className="border-t border-fd-border py-1 pr-3">{goodNames[wants]}</td>
-                <td className="border-t border-fd-border py-1">{step >= 0 ? `第 ${step + 1} 站` : ''}</td>
+                <td className="border-t border-fd-border py-1 pr-3"><WorldText source={cast.find((c) => c.id === id)!.name} /></td>
+                <td className="border-t border-fd-border py-1 pr-3"><WorldText source={goodNames[t.has]} /></td>
+                <td className="border-t border-fd-border py-1 pr-3"><WorldText source={goodNames[wants]} /></td>
+                <td className="border-t border-fd-border py-1">{step >= 0 ? locale === 'en' ? `Stop ${step + 1}` : locale === 'ja' ? `第${step + 1}地点` : `第 ${step + 1} 站` : ''}</td>
               </tr>
             );
           })}

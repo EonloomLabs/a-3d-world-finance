@@ -1,0 +1,22 @@
+{
+  "chapter": "第{n}章",
+  "station": "{n} / {total} ステップ",
+  "back": "← 前へ",
+  "continue": "続ける →",
+  "next": "次へ →",
+  "options": "選択肢",
+  "if": "もし",
+  "oneCondition": "一度に一つの条件だけ変えると、変化の原因が分かりやすくなります。",
+  "fullText": "章の全文を読む",
+  "lookAhead": "この先へ",
+  "modeLabel": "読書モード",
+  "modes": {
+    "story": { "short": "物語", "description": "物語、葛藤、選択を中心に読む。" },
+    "standard": { "short": "標準", "description": "章の全文を読む。" },
+    "deep": { "short": "発展", "description": "全文と実世界の事例を詳しく読む。" }
+  },
+  "steps": {
+    "story": "物語", "conflict": "葛藤", "decide": "あなたが決める", "observe": "結果を観察する",
+    "terms": "概念の名前", "real": "現実の世界", "whatif": "変数を一つ変える", "activity": "活動", "end": "読み終わり"
+  }
+}

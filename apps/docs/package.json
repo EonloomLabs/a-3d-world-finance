@@ -10,6 +10,7 @@
     "typecheck": "fumadocs-mdx && next typegen && tsc --noEmit",
     "test": "node scripts/check-content.mts",
     "content:check": "node scripts/check-content.mts",
+    "i18n:check": "node scripts/check-i18n.mts",
     "postinstall": "fumadocs-mdx",
     "lint": "eslint",
     "bundle:check": "node scripts/check-bundle.mts"

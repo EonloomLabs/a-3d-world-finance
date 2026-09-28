@@ -21,6 +21,8 @@ export const stepTitles = ['一个故事', '冲突', '你来决定', '观察结�
 export type StepTitle = (typeof stepTitles)[number];
 
 export interface ScriptChoice {
+  /** Stable source label for scene matching when the visible title is translated. */
+  key?: string;
   title: string;
   body: Block[];
 }
@@ -39,6 +41,8 @@ export interface ScriptCase {
 }
 
 export interface ScriptWhatIf {
+  /** Stable source condition for scene matching when the visible change is translated. */
+  key?: string;
   change: string;
   body: Block[];
 }

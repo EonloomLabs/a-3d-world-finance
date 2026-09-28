@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import {
   analysisQuestions,
@@ -33,6 +32,7 @@ import {
   type WorldLayerId,
 } from '@world-os/curriculum';
 import { hasScene } from '@world-os/world/catalog';
+import { LocalizedCastDescription, LocalizedChapterCount, LocalizedChapterLabel, LocalizedLink as Link, LocalizedStageLabel, LocalizedText as T } from './localized-text';
 
 /*
  * 课程页面用到的展示组件。全部是服务端组件，数据统一从 @world-os/curriculum 读取，
@@ -63,24 +63,24 @@ function DynamicsHeader({ id }: { id: DynamicsChapterId }) {
   return (
     <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/40 px-5 py-2.5 text-xs text-fd-muted-foreground">
-        <span>增补册 · 世界现在怎么样</span>
+        <span><T source="增补册 · 世界现在怎么样" /></span>
         <span>{chapter.id}</span>
       </div>
       <dl className="grid gap-4 px-5 py-4 text-sm sm:grid-cols-2">
         <div>
-          <dt className="mb-1.5 text-xs text-fd-muted-foreground">出场人物</dt>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground"><T source="出场人物" /></dt>
           <dd className="flex flex-wrap gap-1.5">
             {chapter.cast.map((c) => (
-              <Chip key={c}>{getCharacter(c).name}</Chip>
+              <Chip key={c}><T source={getCharacter(c).name} /></Chip>
             ))}
           </dd>
         </div>
         <div>
-          <dt className="mb-1.5 text-xs text-fd-muted-foreground">本章命名的变量</dt>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground"><T source="本章命名的变量" /></dt>
           <dd className="flex flex-wrap gap-1.5">
             {chapter.factors.map((f) => (
               <Chip key={f} tone="primary">
-                {getFactor(f).name}
+                <T source={getFactor(f).name} />
               </Chip>
             ))}
           </dd>
@@ -106,33 +106,33 @@ export function ChapterHeader({ id }: { id: number | DynamicsChapterId }) {
     <div className="not-prose my-6 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fd-border bg-fd-muted/40 px-5 py-2.5 text-xs text-fd-muted-foreground">
         <Link href={stagePath(stage.id)} className="hover:text-fd-primary">
-          {stageLabel(stage.id)} · {stage.title}
+          <LocalizedStageLabel id={stage.id} /> · <T source={stage.title} />
         </Link>
-        <span>岛的样子：{stage.setting}</span>
+        <span><T source="岛的样子：" /><T source={stage.setting} /></span>
       </div>
       <dl className="grid gap-4 px-5 py-4 text-sm sm:grid-cols-3">
         <div>
-          <dt className="mb-1.5 text-xs text-fd-muted-foreground">出场人物</dt>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground"><T source="出场人物" /></dt>
           <dd className="flex flex-wrap gap-1.5">
             {chapter.cast.map((c) => (
-              <Chip key={c}>{getCharacter(c).name}</Chip>
+              <Chip key={c}><T source={getCharacter(c).name} /></Chip>
             ))}
           </dd>
         </div>
         <div>
-          <dt className="mb-1.5 text-xs text-fd-muted-foreground">涉及学科</dt>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground"><T source="涉及学科" /></dt>
           <dd className="flex flex-wrap gap-1.5">
             {chapter.disciplines.map((d) => (
-              <Chip key={d}>{d}</Chip>
+              <Chip key={d}><T source={d} /></Chip>
             ))}
           </dd>
         </div>
         <div>
-          <dt className="mb-1.5 text-xs text-fd-muted-foreground">World OS 层</dt>
+          <dt className="mb-1.5 text-xs text-fd-muted-foreground"><T source="World OS 层" /></dt>
           <dd className="flex flex-wrap gap-1.5">
             {chapter.layers.map((l) => (
               <Chip key={l} tone="primary">
-                {getWorldLayer(l).name}
+                <T source={getWorldLayer(l).name} />
               </Chip>
             ))}
           </dd>
@@ -148,8 +148,8 @@ export function KeyIdea({ id }: { id: number | DynamicsChapterId }) {
 
   return (
     <div className="not-prose my-8 rounded-xl border border-fd-primary/30 bg-fd-primary/[0.06] px-5 py-4">
-      <p className="text-xs font-semibold text-fd-primary">一句话带走</p>
-      <p className="mt-1.5 text-base font-medium leading-relaxed text-fd-foreground">{keyIdea}</p>
+      <p className="text-xs font-semibold text-fd-primary"><T source="一句话带走" /></p>
+      <p className="mt-1.5 text-base font-medium leading-relaxed text-fd-foreground"><T source={keyIdea} /></p>
     </div>
   );
 }
@@ -163,16 +163,16 @@ export function FactorCard({ id, children }: { id: FactorId; children: ReactNode
       <div className="flex flex-wrap items-baseline gap-x-2">
         <span className="text-base font-semibold text-fd-card-foreground">
           <span className="mr-1.5 text-fd-muted-foreground tabular-nums">{factor.order}</span>
-          {factor.name}
+          <T source={factor.name} />
         </span>
         <span className="text-xs text-fd-muted-foreground">{factor.en}</span>
       </div>
-      <p className="mt-1 text-sm font-medium text-fd-foreground">{factor.coreQuestion}</p>
+      <p className="mt-1 text-sm font-medium text-fd-foreground"><T source={factor.coreQuestion} /></p>
       <div className={`mt-1.5 text-sm leading-relaxed ${trimEdges}`}>{children}</div>
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="mr-0.5 text-xs text-fd-muted-foreground">看什么</span>
+        <span className="mr-0.5 text-xs text-fd-muted-foreground"><T source="看什么" /></span>
         {factor.watch.map((item) => (
-          <Chip key={item}>{item}</Chip>
+          <Chip key={item}><T source={item} /></Chip>
         ))}
       </div>
     </div>
@@ -221,7 +221,7 @@ export function WhatIf({ change, children }: { change: string; children: ReactNo
   return (
     <div className="my-3 grid overflow-hidden rounded-xl border border-fd-border sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <div className="border-b border-fd-border bg-fd-muted/40 px-4 py-3 sm:border-r sm:border-b-0">
-        <span className="block text-xs text-fd-muted-foreground">如果</span>
+        <span className="block text-xs text-fd-muted-foreground"><T source="如果" /></span>
         <span className="mt-0.5 block text-sm font-medium text-fd-foreground">{change}</span>
       </div>
       <div className={`px-4 py-3 text-sm leading-relaxed ${trimEdges}`}>{children}</div>
@@ -240,7 +240,7 @@ export function Ask({ n, children }: { n: number; children: ReactNode }) {
         {n}
       </span>
       <div className="min-w-0">
-        <span className="block font-medium text-fd-card-foreground">{question}</span>
+        <span className="block font-medium text-fd-card-foreground"><T source={question} /></span>
         <div className={`mt-1 text-sm leading-relaxed text-fd-muted-foreground ${trimEdges}`}>{children}</div>
       </div>
     </div>
@@ -339,7 +339,8 @@ export function Loop({ nodes, center, caption }: { nodes: string[]; center?: str
 
   return (
     <Figure caption={caption}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`反馈循环：${nodes.join(' → ')}`} className="max-w-[440px]">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" className="max-w-[440px]">
+        <title><T source="反馈循环" />: {nodes.join(' → ')}</title>
         <defs>
           <marker id={markerId} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
             <path d="M0,0 L8,4 L0,8 z" className="fill-fd-primary" />
@@ -387,12 +388,12 @@ function SheetColumn({ title, groups }: { title: string; groups: { name?: string
   return (
     <div className="flex flex-col">
       <div className="border-b border-fd-border bg-fd-muted/40 px-4 py-2 text-xs font-semibold text-fd-muted-foreground">
-        {title}
+        <T source={title} />
       </div>
       <div className="flex-1 px-4 py-2">
         {groups.map((g, gi) => (
           <div key={gi} className={gi > 0 ? 'mt-2 border-t border-dashed border-fd-border pt-2' : ''}>
-            {g.name ? <div className="mb-1 text-xs text-fd-muted-foreground">{g.name}</div> : null}
+            {g.name ? <div className="mb-1 text-xs text-fd-muted-foreground"><T source={g.name} /></div> : null}
             {g.rows.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-3 py-0.5 text-sm">
                 <span>{label}</span>
@@ -403,7 +404,7 @@ function SheetColumn({ title, groups }: { title: string; groups: { name?: string
         ))}
       </div>
       <div className="flex justify-between border-t border-fd-border px-4 py-2 text-sm font-semibold">
-        <span>合计</span>
+        <span><T source="合计" /></span>
         <span className="tabular-nums">{total}</span>
       </div>
     </div>
@@ -456,11 +457,11 @@ export function WorldOSStack({ highlight }: { highlight?: WorldLayerId[] }) {
         >
           <span className="w-24 shrink-0 text-sm font-semibold">
             <span className="mr-1 text-fd-muted-foreground tabular-nums">{layer.order}</span>
-            {layer.name}
+            <T source={layer.name} />
           </span>
           <span className="flex flex-wrap gap-1.5">
             {layer.items.map((item) => (
-              <Chip key={item}>{item}</Chip>
+              <Chip key={item}><T source={item} /></Chip>
             ))}
           </span>
         </div>
@@ -480,13 +481,13 @@ export function StageChapters({ stage }: { stage: StageId }) {
           className="group rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40"
         >
           <div className="flex items-baseline gap-2">
-            <span className="shrink-0 text-xs text-fd-muted-foreground tabular-nums">第 {chapter.id} 章</span>
-            <span className="font-semibold text-fd-card-foreground group-hover:text-fd-primary">{chapter.title}</span>
+            <span className="shrink-0 text-xs text-fd-muted-foreground tabular-nums"><LocalizedChapterLabel id={chapter.id} /></span>
+            <span className="font-semibold text-fd-card-foreground group-hover:text-fd-primary"><T source={chapter.title} /></span>
           </div>
-          <p className="mt-1 text-sm text-fd-muted-foreground">{chapter.coreQuestion}</p>
+          <p className="mt-1 text-sm text-fd-muted-foreground"><T source={chapter.coreQuestion} /></p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {chapter.concepts.map((c) => (
-              <Chip key={c}>{c}</Chip>
+              <Chip key={c}><T source={c} /></Chip>
             ))}
           </div>
         </Link>
@@ -508,10 +509,10 @@ export function StageList() {
             className="group rounded-xl border border-fd-border bg-fd-card px-4 py-3 transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40"
           >
             <div className="text-xs text-fd-muted-foreground">
-              {stageLabel(stage.id)} · 第 {list[0].id}–{list[list.length - 1].id} 章 · {stage.setting}
+              <LocalizedStageLabel id={stage.id} /> · <LocalizedChapterLabel id={list[0].id} />–<LocalizedChapterLabel id={list[list.length - 1].id} /> · <T source={stage.setting} />
             </div>
-            <div className="mt-1 font-semibold text-fd-card-foreground group-hover:text-fd-primary">{stage.title}</div>
-            <p className="mt-1 text-sm text-fd-muted-foreground">{stage.goal}</p>
+            <div className="mt-1 font-semibold text-fd-card-foreground group-hover:text-fd-primary"><T source={stage.title} /></div>
+            <p className="mt-1 text-sm text-fd-muted-foreground"><T source={stage.goal} /></p>
           </Link>
         );
       })}
@@ -526,9 +527,9 @@ export function ChapterIndex() {
       <table className="w-full text-sm">
         <thead className="bg-fd-muted/40 text-left text-xs text-fd-muted-foreground">
           <tr>
-            <th className="px-3 py-2 font-medium">章</th>
-            <th className="px-3 py-2 font-medium">标题</th>
-            <th className="px-3 py-2 font-medium">核心问题</th>
+            <th className="px-3 py-2 font-medium"><T source="章" /></th>
+            <th className="px-3 py-2 font-medium"><T source="标题" /></th>
+            <th className="px-3 py-2 font-medium"><T source="核心问题" /></th>
           </tr>
         </thead>
         <tbody>
@@ -537,10 +538,10 @@ export function ChapterIndex() {
               <td className="px-3 py-2 tabular-nums text-fd-muted-foreground">{c.id}</td>
               <td className="px-3 py-2">
                 <Link href={chapterPath(c.id)} className="font-medium hover:text-fd-primary">
-                  {c.title}
+                  <T source={c.title} />
                 </Link>
               </td>
-              <td className="px-3 py-2 text-fd-muted-foreground">{c.coreQuestion}</td>
+              <td className="px-3 py-2 text-fd-muted-foreground"><T source={c.coreQuestion} /></td>
             </tr>
           ))}
         </tbody>
@@ -559,14 +560,14 @@ export function SceneTable({ stage }: { stage: StageId }) {
             <tr key={c.id} className="border-t border-fd-border first:border-t-0">
               <td className="w-40 px-3 py-2 align-top">
                 <Link href={chapterPath(c.id)} className="font-medium hover:text-fd-primary">
-                  {c.id}. {c.title}
+                  {c.id}. <T source={c.title} />
                 </Link>
               </td>
-              <td className="px-3 py-2 text-fd-muted-foreground">{c.scene}</td>
+              <td className="px-3 py-2 text-fd-muted-foreground"><T source={c.scene} /></td>
               <td className="w-20 px-3 py-2 text-right align-top">
                 {hasScene(c.id) ? (
                   <Link href={worldChapterPath(c.id)} className="whitespace-nowrap text-xs font-medium text-fd-primary hover:underline">
-                    进入 3D
+                    <T source="进入 3D" />
                   </Link>
                 ) : null}
               </td>
@@ -584,9 +585,9 @@ export function CastList() {
     <div className="not-prose my-6 grid gap-2 sm:grid-cols-2">
       {cast.map((c) => (
         <div key={c.id} className="flex items-baseline gap-3 rounded-lg border border-fd-border bg-fd-card px-4 py-2.5">
-          <span className="w-14 shrink-0 font-semibold">{c.name}</span>
+          <span className="w-14 shrink-0 font-semibold"><T source={c.name} /></span>
           <span className="text-sm text-fd-muted-foreground">
-            擅长{c.skill}。{c.role}。
+            <LocalizedCastDescription skill={c.skill} role={c.role} />
           </span>
         </div>
       ))}
@@ -604,13 +605,13 @@ export function PathCards() {
           href={learningPathPath(path.id)}
           className="group flex flex-col rounded-xl border border-fd-border bg-fd-card p-4 transition-colors hover:border-fd-primary/40 hover:bg-fd-accent/40"
         >
-          <span className="font-semibold group-hover:text-fd-primary">{path.title}</span>
-          <span className="mt-0.5 text-xs text-fd-muted-foreground">{path.audience}</span>
-          <span className="mt-2 flex-1 text-sm text-fd-muted-foreground">{path.goal}</span>
+          <span className="font-semibold group-hover:text-fd-primary"><T source={path.title} /></span>
+          <span className="mt-0.5 text-xs text-fd-muted-foreground"><T source={path.audience} /></span>
+          <span className="mt-2 flex-1 text-sm text-fd-muted-foreground"><T source={path.goal} /></span>
           <span className="mt-3 flex flex-wrap gap-1.5">
-            <Chip>{path.chapters.length} 章</Chip>
-            {path.dynamics?.length ? <Chip>增补册 {path.dynamics.length} 章</Chip> : null}
-            <Chip tone="primary">{getReadingMode(path.mode).name}</Chip>
+            <Chip><LocalizedChapterCount count={path.chapters.length} /></Chip>
+            {path.dynamics?.length ? <Chip><T source="增补册" />{' '}<LocalizedChapterCount count={path.dynamics.length} /></Chip> : null}
+            <Chip tone="primary"><T source={getReadingMode(path.mode).name} /></Chip>
           </span>
         </Link>
       ))}
@@ -625,9 +626,9 @@ export function ReadingModeList() {
       <table className="w-full text-sm">
         <thead className="bg-fd-muted/40 text-left text-xs text-fd-muted-foreground">
           <tr>
-            <th className="px-3 py-2 font-medium">模式</th>
-            <th className="px-3 py-2 font-medium">对应</th>
-            <th className="px-3 py-2 font-medium">显示什么</th>
+            <th className="px-3 py-2 font-medium"><T source="模式" /></th>
+            <th className="px-3 py-2 font-medium"><T source="对应" /></th>
+            <th className="px-3 py-2 font-medium"><T source="显示什么" /></th>
           </tr>
         </thead>
         <tbody>
@@ -635,11 +636,11 @@ export function ReadingModeList() {
             const layer = teachingLayers.find((l) => l.id === m.layer);
             return (
               <tr key={m.id} className="border-t border-fd-border">
-                <td className="px-3 py-2 font-medium whitespace-nowrap">{m.name}</td>
+                <td className="px-3 py-2 font-medium whitespace-nowrap"><T source={m.name} /></td>
                 <td className="px-3 py-2 whitespace-nowrap text-fd-muted-foreground">
-                  {layer?.name} · {layer?.age}
+                  {layer?.name ? <T source={layer.name} /> : null} · {layer?.age ? <T source={layer.age} /> : null}
                 </td>
-                <td className="px-3 py-2 text-fd-muted-foreground">{m.description}</td>
+                <td className="px-3 py-2 text-fd-muted-foreground"><T source={m.description} /></td>
               </tr>
             );
           })}
@@ -663,20 +664,20 @@ export function StateSnapshot({
       <table className="w-full text-sm">
         <thead className="bg-fd-muted/40 text-left text-xs text-fd-muted-foreground">
           <tr>
-            <th className="px-3 py-2 font-medium">变量</th>
-            <th className="px-3 py-2 font-medium">当前水平</th>
-            <th className="px-3 py-2 font-medium">变化方向</th>
-            <th className="px-3 py-2 font-medium">关键事件</th>
+            <th className="px-3 py-2 font-medium"><T source="变量" /></th>
+            <th className="px-3 py-2 font-medium"><T source="当前水平" /></th>
+            <th className="px-3 py-2 font-medium"><T source="变化方向" /></th>
+            <th className="px-3 py-2 font-medium"><T source="关键事件" /></th>
           </tr>
         </thead>
         <tbody>
           {factors.map((factor) => {
             const row = rows?.[factor.id];
             const cell = (value?: string) =>
-              value ? <span>{value}</span> : <span className="text-fd-muted-foreground/50">—</span>;
+              value ? <span><T source={value} /></span> : <span className="text-fd-muted-foreground/50">—</span>;
             return (
               <tr key={factor.id} className="border-t border-fd-border">
-                <td className="px-3 py-2 font-medium whitespace-nowrap">{factor.name}</td>
+                <td className="px-3 py-2 font-medium whitespace-nowrap"><T source={factor.name} /></td>
                 <td className="px-3 py-2">{cell(row?.level)}</td>
                 <td className="px-3 py-2">{cell(row?.momentum)}</td>
                 <td className="px-3 py-2 text-fd-muted-foreground">{cell(row?.note)}</td>
@@ -698,16 +699,16 @@ export function RegimeTable() {
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="font-semibold text-fd-card-foreground">
               <span className="mr-1.5 text-fd-muted-foreground uppercase">{regime.id}</span>
-              {regime.name}
+              <T source={regime.name} />
             </span>
-            <span className="text-xs text-fd-muted-foreground">{regime.era}</span>
+            <span className="text-xs text-fd-muted-foreground"><T source={regime.era} /></span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {regime.features.map((feature) => (
-              <Chip key={feature}>{feature}</Chip>
+              <Chip key={feature}><T source={feature} /></Chip>
             ))}
           </div>
-          <p className="mt-2 text-sm text-fd-muted-foreground">{regime.feel}</p>
+          <p className="mt-2 text-sm text-fd-muted-foreground"><T source={regime.feel} /></p>
         </div>
       ))}
     </div>
@@ -723,7 +724,7 @@ export function Tradeoffs() {
           key={t}
           className="rounded-lg border border-fd-primary/30 bg-fd-primary/[0.06] px-3 py-2.5 text-center text-sm font-semibold"
         >
-          {t}
+          <T source={t} />
         </div>
       ))}
     </div>
@@ -740,7 +741,7 @@ export function QuestionList({ set }: { set: 'core' | 'analysis' }) {
           <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fd-primary/10 text-xs font-semibold text-fd-primary">
             {i + 1}
           </span>
-          {q}
+          <T source={q} />
         </li>
       ))}
     </ol>

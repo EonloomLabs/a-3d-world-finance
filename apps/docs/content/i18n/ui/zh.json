@@ -1,0 +1,92 @@
+{
+  "common": {
+    "courseTitle": "现代文明底层课程",
+    "courseSubtitle": "从 10 个人的荒岛，到 AI、机器人与未来文明",
+    "chapter": "章",
+    "stage": "阶段",
+    "worldName": "3D 荒岛",
+    "backToDocs": "回到文档",
+    "loadingIsland": "正在登岛…",
+    "loadingScene": "正在搭场景…",
+    "readDocs": "阅读文档"
+  },
+  "home": {
+    "intro": "这不是一门经济学课。它试图回答一个更大的问题：人类创造的这个世界，究竟是怎样运行的？从一座只有 10 个人的荒岛出发，36 章，走到金融市场、国家、互联网与 AI。",
+    "start": "从第 1 章开始",
+    "enterWorld": "走进 3D 荒岛",
+    "allChapters": "查看全部 36 章",
+    "pathsTitle": "选一条学习路径",
+    "pathsDescription": "同一套课程，四种读法。每一章都可以随时切换故事、标准、深入三种阅读模式。",
+    "stagesTitle": "六个阶段",
+    "islandSetting": "岛的样子：",
+    "afterTitle": "36 章之后",
+    "afterDescription": "正课解释世界为什么是今天这样；增补册教你看世界现在是什么样。",
+    "coreTitle": "九个底层问题",
+    "coreDescription": "学完以后不要求背下定义，而是遇到任何事，都会自然地问出这九个问题。",
+    "roadmapTitle": "版本路线",
+    "roadmapLink": "三个版本怎样共用同一份课程数据",
+    "online": "已上线",
+    "planned": "规划中",
+    "after": [
+      {
+        "title": "增补册 · 世界现在怎么样",
+        "description": "四章：世界的六个读数、一件事怎样传遍世界、现实与预期、格局与循环。"
+      },
+      {
+        "title": "World OS Lab",
+        "description": "十个反直觉的问题，每个都用六个读数和传导链走一遍。"
+      },
+      {
+        "title": "三个观察模板",
+        "description": "每日透镜、每周世界状态、格局。把方法变成长期习惯。"
+      }
+    ],
+    "versions": [
+      {
+        "name": "V1 文档版",
+        "description": "36 章全文，每章七步结构、三种讲法和自测；增补册四章与 World OS Lab；分析工具箱与毕业项目手册。"
+      },
+      {
+        "name": "V2 3D 荒岛",
+        "description": "36 章各是一个 3D 场景：看岛民的故事，替他们做决定，改一个变量，当场看到结果。岛随六个阶段从荒岛长成数字岛。"
+      },
+      {
+        "name": "V3 文明模拟器",
+        "description": "毕业项目的可玩版本：设计一个 1000 人星球的全部制度，然后面对危机不断修改。"
+      }
+    ]
+  },
+  "world": {
+    "readChapter3d": "在 3D 岛上体验这一章",
+    "noWebGLTitle": "这个浏览器打不开 3D 岛屿",
+    "noWebGLDescription": "3D 版需要浏览器支持 WebGL 2。可以换一个较新的浏览器，或者先读文档版，内容是同一套。",
+    "chooseChapter": "选一章（{n} 章已上岛）",
+    "closeChapters": "收起章节",
+    "directory": "章节目录",
+    "enterIsland": "走进岛上",
+    "allAvailable": "{n} 章都可以在 3D 岛上体验。",
+    "someAvailable": "已有 {n} 章可以在 3D 岛上体验，其余章节先读文档版。",
+    "docsBadge": "文档"
+  },
+  "reader": {
+    "mode": "阅读模式",
+    "hidden": "当前的阅读模式收起了这一节。",
+    "expand": "展开",
+    "reading": "你正在读",
+    "exit": "退出路径",
+    "previous": "上一站",
+    "next": "下一站",
+    "complete": "这条路径读完了",
+    "audience": "适合谁",
+    "pace": "节奏",
+    "goal": "目标",
+    "recommendedMode": "推荐阅读模式",
+    "restart": "从头再读一遍",
+    "startWithMode": "用{mode}开始",
+    "alreadyReading": "你正在读这条路径。每章底部会显示上一站和下一站。",
+    "switchesMode": "会同时切换到{mode}，之后随时可以在页面顶部改。",
+    "supplement": "增补册 · 世界现在怎么样",
+    "station": "第 {n} / {total} 站",
+    "directory": "路径导航"
+  }
+}

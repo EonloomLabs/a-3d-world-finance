@@ -1,0 +1,22 @@
+{
+  "chapter": "Chapter {n}",
+  "station": "Step {n} of {total}",
+  "back": "← Previous",
+  "continue": "Continue →",
+  "next": "Next →",
+  "options": "Options",
+  "if": "If ",
+  "oneCondition": "Change one condition at a time to see what caused the difference.",
+  "fullText": "Read the full chapter",
+  "lookAhead": "Looking ahead",
+  "modeLabel": "Reading mode",
+  "modes": {
+    "story": { "short": "Story", "description": "Follow the story, conflict, and decision." },
+    "standard": { "short": "Standard", "description": "Read the full chapter." },
+    "deep": { "short": "Deep", "description": "Read the full chapter and all real world cases." }
+  },
+  "steps": {
+    "story": "A Story", "conflict": "The Conflict", "decide": "Your Decision", "observe": "See What Happens",
+    "terms": "Name the Idea", "real": "In the Real World", "whatif": "Change One Variable", "activity": "Activity", "end": "Finished"
+  }
+}

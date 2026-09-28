@@ -1,0 +1,15 @@
+{
+  "A：今天的 {0} 元存 {1} 年（{2}）": "A: Deposit {0} yuan for {1} years ({2})",
+  "{0} 元": "{0} yuan",
+  "B：{0} 年后拿": "B: To be retrieved after {0} years",
+  "存进 {0}，账户里约 {1}": "Deposit {0}, approximately {1} yuan in the account",
+  "今天 {0}": "Today {0}",
+  "{0} 年后 {1}": "{0} years later {1}",
+  "{0}？银行还在吗": "{0}？Is the bank still open?",
+  "B：{0} 年后 {1}": "B: {0} years later {1}",
+  "存进银行，年利率 {0}": "Deposit in the bank, annual interest rate {0}",
+  "名义利率 {0}，物价也涨 {1}": "Nominal interest rate {0}, inflation also rises {1}",
+  "每年 {0}，利息也生利息": "Each year {0}, interest earns interest",
+  "存进 {0}": "Deposit into {0}",
+  "65 岁时 {0}": "65 years old {0}"
+}

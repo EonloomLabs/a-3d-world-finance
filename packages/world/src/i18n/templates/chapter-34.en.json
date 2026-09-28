@@ -1,0 +1,15 @@
+{
+  "{0} 个": "{0} units",
+  "{0} 分钟（原来 {1} 个人一个月）": "{0} minutes (formerly {1} people working for a month)",
+  "下单 {0} 个，不是 {1} 个": "Order {0}, not {1}",
+  "便宜 {0} 成，快 {1} 倍": "{0}0% cheaper and {1} times as fast",
+  "采购部 {0} 人": "Purchasing Department {0} people",
+  "市场部 {0} 人": "Marketing Department {0} people",
+  "分析部 {0} 人": "Analysis Department {0} people",
+  "仓库 {0} 人": "Warehouse {0} people",
+  "目标：{0} 元以内，不断货": "Goal: stay under {0} yuan without stockouts",
+  "{0} 个人": "{0} people",
+  "超过 {0} 元要人看一眼": "Any amount exceeding {0} yuan requires supervision",
+  "Agent：{0} 种零件、{1} 家供应商、问 {2} 家、选 {3} 家": "Agent: {0} types of parts, {1} suppliers, inquiries to {2} suppliers, selection of {3} suppliers",
+  "下单了 {0} 个零件": "Ordered {0} parts"
+}
