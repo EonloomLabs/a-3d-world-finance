@@ -1,4 +1,5 @@
 import { chapterSections } from '@world-os/curriculum';
+import { canonicalChapterHeading } from './chapter-headings.ts';
 
 // 只用到 hast 的一小部分结构，这里就地声明，不额外引入类型包
 type HastNode = {
@@ -11,7 +12,7 @@ type HastNode = {
 };
 
 // 正课的 stage-N/chapter-NN.mdx，以及增补册的 dynamics/dN.mdx
-const chapterFile = /(stage-\d+[\\/]chapter-\d+|dynamics[\\/]d\d+)\.mdx$/;
+const chapterFile = /(stage-\d+[\\/]chapter-\d+|dynamics[\\/]d\d+)(?:\.[a-zA-Z-]+)?\.mdx$/;
 
 function textOf(node: HastNode): string {
   return typeof node.value === 'string' ? node.value : (node.children ?? []).map(textOf).join('');
@@ -42,8 +43,8 @@ export function rehypeStepSections() {
       out.push(node);
       if (node.type !== 'element' || node.tagName !== 'h2') continue;
 
-      const title = textOf(node).trim();
-      if (!chapterSections.includes(title)) continue;
+      const title = canonicalChapterHeading(textOf(node).trim());
+      if (!title || !chapterSections.includes(title)) continue;
 
       const body: HastNode[] = [];
       while (i < source.length && !isBoundary(source[i])) body.push(source[i++]);

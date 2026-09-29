@@ -1,0 +1,124 @@
+---
+title: "Graduation Project: Re-create a Civilization"
+description: "A new planet with no existing systems, 1000 people, limited resources. You design everything from scratch and then face one crisis after another."
+---
+
+## Setting
+
+You receive a new planet.
+
+- **Population**: 1000 people.
+- **Resources**: Limited. There is a flat area suitable for farming, a sea, a mountain mine, and a river—nothing else.
+- **Institutions**: None. No money, no market, no government, no laws.
+
+Like Chapter 1's island scenario, but this time you've completed Chapters 1–36. You know what will happen next, so you must **design in advance**.
+
+## Systems You Need to Design
+
+The following 16 institutional areas—each one requires a clear design and justification. Keep it simple, but ensure internal consistency.
+
+| Domain | Institution | Chapters to Refer to |
+| --- | --- | --- |
+| Economy | Currency | Chapters 6, 26, 29, and 33 |
+| | market | Chapter 4, 5, 31 |
+| | property rights | Chapter 7, 32, 35 |
+| | corporation | Chapter 18, 34 |
+| | international trade | Chapter 3, 30 |
+| finance | bank | Chapter 19, 20 |
+| | central bank | Chapter 27 |
+| politics | government | Chapter 9, 12 |
+| | election | Chapter 9 |
+| | judiciary | Chapter 8 |
+| | taxation | Chapters 12, 28 |
+| society | welfare | Chapters 2, 25, 35 |
+| | education | Chapters 14, 17 |
+| numbers | data system | Chapter 32 |
+| | AI system | Chapter 34 |
+| | Robot ownership | Chapter 35 |
+
+A simple design sheet can look like this:
+
+```text
+System: monetary
+My design: digital currency issued by the Planet Reserve Bank, with annual issuance not exceeding 2%.
+Reason: (Chapters 6, 26) Money must be stable to be trusted; too little causes deflation, too much causes inflation.
+what problems did it solve: exchange and accounting.
+what new problems might it introduce: excessive central bank power; who will supervise it?
+Who benefits / who bears the cost:
+Effective under the following conditions:
+```
+
+## Event card
+
+After the design is completed, the system begins continuously generating events. Every time you draw an event card, you must:
+
+1. Use the seven-layer model to determine which layers are impacted by this event;
+2. Simulate what would happen under your current system;
+3. Decide whether to revise the system and record the rationale for the change.
+
+| Event | What happened | Primary impact | Can be reviewed |
+| --- | --- | --- | --- |
+| **Food Shortage** | Two consecutive years of poor harvest, 40% reduction in grain production | Physical, economic, social | Chapters 2, 5, 13 |
+| **Bank run** | A large bank reports bad debts, and customers line up in long queues | Finance, cognition | Chapters 20, 27 |
+| **Real estate bubble** | Property prices tripled over three years, half of families took loans to buy homes | Finance, cognition, society | Chapters 19, 24 |
+| **War** | A fleet from a neighboring planet appears at the border | Institutions, physics | Chapters 15, 30 |
+| **Technological breakthrough** | A new type of new energy source reduces energy costs by 90% | Technology, economy | Chapters 17, 31 |
+| **Pandemic** | A contagious disease prevents 30% of people from working for three months | Physics, Society, Economics | Chapters 25 and 36 |
+| **AI Job Displacement** | AI eliminates the need for humans in 40% of office work | Technology, Economics, Society | Chapters 34 and 35 |
+| **Energy Crisis** | The sole energy supply source is cut off | Physics, Economics | Chapters 26 and 30 |
+| **Aging Population** | Twenty years later, one-third of the population will be elderly | Society, Institutions, Finance | Chapter 28 |
+| **Currency Crisis** | People suddenly lose faith in their own currency and rush to exchange it for foreign currencies | Finance, cognition, institutions | Chapters 6, 26, 29 |
+
+If you've read the [Supplemental Volume](/en/docs/dynamics/d1), every time you draw an event card, you can take an extra step: first determine which of the six metrics it changes first, then trace the chain of effects. This turns the analysis from 'I think it will go like this' to 'Because A, therefore B.'
+
+Suggested gameplay:
+
+- **Personal Version**: Draw one event card per week, write one page of analysis and revision notes, continuing for ten weeks.
+- **Group Version**: Each group manages one planet, with members taking on roles of government, central bank, enterprise, household, and media. Each class, the teacher releases one event card, and groups discuss responses; in the next class, the 'state' of each planet is revealed.
+- **Chain Version**: Events are not independent. The response to one card affects the severity of the next. For example, if you fully rescue all banks during a 'bank run' event, the scale of the 'real estate bubble' event will double.
+
+## No Perfect System
+
+After several rounds of events, you'll notice one thing: **There is no perfect system.**
+
+Each time you adjust the system, you're reweighing among the following six goals:
+
+<Tradeoffs />
+
+- To enhance **safety**, increasing regulation may sacrifice **efficiency** and **innovation**.
+- To promote **fairness**, raising taxes may reduce **efficiency** and spark debates about **freedom**.
+- To ensure **stability**, bailing out banks may harm long-term **fairness** and sow the seeds of the next crisis.
+
+Each time you revise the system, please note in your record: which goal improved and which one worsened.
+
+## Evaluation Criteria
+
+| Dimension | What to look for |
+| --- | --- |
+| **Consistency** | Do the various systems work together cohesively, rather than contradicting one another? |
+| **Multi-layer Analysis** | When analyzing an event, does it consider at least three layers and their interrelationships? |
+| **Feedback Awareness** | Does it identify positive and negative feedback mechanisms within the system? |
+| **Conditional Thinking** | Does it clearly specify under what conditions each design works, and what happens when conditions change? |
+| **Distribution Awareness** | Does it clearly explain who benefits and who bears the cost in each modification? |
+| **Reflection** | In the final revision, compared to the first design, what changes in your thinking? |
+
+Here, there is **no** 'correct answer'. Two completely different designs can both receive high praise, as long as they have both undergone careful reasoning.
+
+## The Most Important Lesson
+
+A person who truly understands the world does not simply ask: 'Which viewpoint is correct?'
+
+Instead, they ask:
+
+- What problem does it solve?
+- What new problems does it create?
+- Who benefits from it?
+- Who bears the cost?
+- Under what conditions does it work?
+- Does it still work if conditions change?
+
+When a child develops this way of thinking, what they've learned goes beyond economics, history, or political science—they begin to possess a genuine operating system for understanding modern civilization.
+
+<Callout title="V3 Civilization Simulator">
+This capstone project was originally a paper-based manual in the V1 document version. In the planned V3 version, it will become an interactive simulator: you adjust institutional parameters, and the system automatically simulates the impact of events. See details in [version roadmap](/en/docs/roadmap).
+</Callout>

@@ -4,6 +4,7 @@ import { cast, type CharacterId } from '@world-os/curriculum';
 import { chapter03Defaults, plans, runChapter03, type Chapter03Result, type Plan03 } from '@world-os/sim';
 import { castColors } from '../../../art/palette.ts';
 import { orbitShot } from '../../../engine/shots.ts';
+import { useWorldText, WorldText } from '../../../engine/i18n.tsx';
 import { StageIsland } from '../../../island/StageIsland.tsx';
 import { spots, terrain } from '../../../island/stage-one.ts';
 import { createScene } from '../../../kit/createScene.tsx';
@@ -55,6 +56,7 @@ function tiles(r: Chapter03Result) {
 
 /** 两个人的 4 小时怎么分，画成两条时间条；右边是各自做工具的机会成本 */
 function TimeBars({ result, choice, params, sandbox }: ExtraProps<Params, Chapter03Result>) {
+  const translate = useWorldText();
   const hours = sandbox ? params : plans[(choice as Plan03) ?? 'split'];
   const rows: { id: CharacterId; tools: number; cost: number; hoursTotal: number }[] = [
     { id: 'ajiang', tools: hours.ajiangToolHours, cost: result.toolCost.ajiang, hoursTotal: params.ajiangSick ? 0 : 4 },
@@ -68,9 +70,9 @@ function TimeBars({ result, choice, params, sandbox }: ExtraProps<Params, Chapte
         return (
           <div key={row.id} className="flex items-center gap-2">
             <span className="w-10 shrink-0 font-medium" style={{ color: castColors[row.id].main }}>
-              {name}
+              <WorldText source={name} />
             </span>
-            <div className="flex h-5 flex-1 overflow-hidden rounded-md border border-fd-border" role="img" aria-label={`${name}：捕鱼 ${row.hoursTotal - tools} 小时，做工具 ${tools} 小时`}>
+            <div className="flex h-5 flex-1 overflow-hidden rounded-md border border-fd-border" role="img" aria-label={`${translate(name)}: ${translate('捕鱼')} ${row.hoursTotal - tools} ${translate('小时')}, ${translate('做工具')} ${tools} ${translate('小时')}`}>
               {Array.from({ length: 4 }, (_, h) => (
                 <span
                   key={h}
@@ -78,18 +80,18 @@ function TimeBars({ result, choice, params, sandbox }: ExtraProps<Params, Chapte
                 />
               ))}
             </div>
-            <span className="w-36 shrink-0 text-fd-muted-foreground">做 1 件工具少捕 {row.cost} 条鱼</span>
+            <span className="w-36 shrink-0 text-fd-muted-foreground"><WorldText source="做 1 件工具少捕" /> {row.cost} <WorldText source="条鱼" /></span>
           </div>
         );
       })}
       <p className="flex gap-3 text-fd-muted-foreground">
         <span className="flex items-center gap-1">
           <span className="size-2.5 rounded-sm bg-sky-500/70" />
-          捕鱼
+          <WorldText source="捕鱼" />
         </span>
         <span className="flex items-center gap-1">
           <span className="size-2.5 rounded-sm bg-amber-700/60" />
-          做工具
+          <WorldText source="做工具" />
         </span>
       </p>
     </div>

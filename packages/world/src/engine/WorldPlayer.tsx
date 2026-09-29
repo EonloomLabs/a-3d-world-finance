@@ -1,7 +1,7 @@
 'use client';
 
 import { OrbitControls } from '@react-three/drei';
-import { getChapter, type ReadingModeId } from '@world-os/curriculum';
+import { getChapter, localizeCurriculum, type Locale, type ReadingModeId } from '@world-os/curriculum';
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import type { ChapterScript } from '../script.ts';
 import { CameraDirector } from './CameraDirector.tsx';
@@ -12,7 +12,6 @@ import {
   changeMode,
   createStepState,
   currentStep,
-  getSceneStep,
   goToStep,
   isFirst,
   isLast,
@@ -23,6 +22,7 @@ import {
   type StepState,
 } from './step-machine.ts';
 import { WorldCanvas } from './WorldCanvas.tsx';
+import { fill, getWorldUi, useWorldUi, worldText, WorldLocaleProvider } from './i18n.tsx';
 
 export interface PlayerLinks {
   /** 本章的文档页 */
@@ -41,6 +41,7 @@ export interface WorldPlayerProps<S> {
   onModeChange: (mode: ReadingModeId) => void;
   links: PlayerLinks;
   narration?: NarrationSource;
+  locale?: Locale;
 }
 
 /** 这些站在读字或做选择，画面有变化时才渲染（省电）；其余的站一直在演 */
@@ -55,8 +56,9 @@ function isTyping(target: EventTarget | null) {
  * 3D 章节的播放器：画布 + 文字叠层 + 七步流程。
  * 字幕、术语卡、档案馆、小活动和结束页按剧本统一呈现；「你来决定」「观察结果」「改一个变量」交给场景自己的面板。
  */
-export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narration }: WorldPlayerProps<S>) {
+export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narration, locale = 'zh' }: WorldPlayerProps<S>) {
   const animate = !usePrefersReducedMotion();
+  const m = getWorldUi(locale);
   const chapter = getChapter(scene.chapterId);
   const deep = mode === 'deep';
 
@@ -150,7 +152,7 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
     return () => audio.pause();
   }, [narration, step, part]);
 
-  const title = getSceneStep(step).title;
+  const title = m.steps[step];
   const panelProps = { script, state, setState, deep };
 
   let body: ReactNode;
@@ -188,13 +190,14 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
       body = <Blocks blocks={script.activity} />;
       break;
     case 'end':
-      body = <EndCard keyIdea={chapter.keyIdea} links={links} />;
+      body = <EndCard keyIdea={localizeCurriculum(locale, chapter.keyIdea)} links={links} />;
       break;
   }
 
-  const nextTitle = !isLast(steps) ? getSceneStep(steps.steps[steps.index + 1]).title : undefined;
+  const nextTitle = !isLast(steps) ? m.steps[steps.steps[steps.index + 1]] : undefined;
 
   return (
+    <WorldLocaleProvider locale={locale} chapterId={scene.chapterId}>
     <div ref={frame} className="relative h-full w-full overflow-hidden">
       <div className="absolute inset-0">
         <WorldCanvas shadows frameloop={staticSteps.includes(step) ? 'demand' : 'always'}>
@@ -210,8 +213,8 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
           href={links.docs}
           className="pointer-events-auto max-w-[60vw] truncate rounded-full border border-fd-border bg-fd-background/90 px-3.5 py-1.5 text-sm shadow-sm backdrop-blur hover:text-fd-primary"
         >
-          <span className="font-semibold">第 {chapter.id} 章</span>
-          <span className="text-fd-muted-foreground"> · {chapter.title}</span>
+          <span className="font-semibold">{fill(m.chapter, { n: chapter.id })}</span>
+          <span className="text-fd-muted-foreground"> · {localizeCurriculum(locale, chapter.title)}</span>
         </a>
         <div className="pointer-events-auto hidden md:block">
           <StepProgress steps={steps.steps} index={steps.index} onJump={jump} />
@@ -232,7 +235,7 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
               {title}
             </h2>
             <span>
-              {parts > 1 ? `${part + 1} / ${parts} · ` : ''}第 {steps.index + 1} / {steps.steps.length} 站
+              {parts > 1 ? `${part + 1} / ${parts} · ` : ''}{fill(m.station, { n: steps.index + 1, total: steps.steps.length })}
             </span>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[15px]">{body}</div>
@@ -243,9 +246,9 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
               disabled={isFirst(steps) && part === 0}
               className="rounded-full px-3 py-1.5 text-sm text-fd-muted-foreground hover:text-fd-foreground disabled:invisible"
             >
-              ← 上一步
+              {m.back}
             </button>
-            {!canAdvance && scene.blockedHint ? <span className="text-xs text-fd-muted-foreground">{scene.blockedHint(step)}</span> : null}
+            {!canAdvance && scene.blockedHint ? <span className="text-xs text-fd-muted-foreground">{worldText(locale, scene.chapterId, scene.blockedHint(step))}</span> : null}
             {atEnd ? null : (
               <button
                 type="button"
@@ -253,27 +256,29 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
                 disabled={!canAdvance}
                 className="rounded-full bg-fd-primary px-4 py-1.5 text-sm font-medium text-fd-primary-foreground disabled:opacity-40"
               >
-                {part < parts - 1 ? '继续 →' : `${nextTitle ?? '下一步'} →`}
+                {part < parts - 1 ? m.continue : nextTitle ? `${nextTitle} →` : m.next}
               </button>
             )}
           </nav>
         </section>
       </div>
     </div>
+    </WorldLocaleProvider>
   );
 }
 
 function EndCard({ keyIdea, links }: { keyIdea: string; links: PlayerLinks }) {
+  const m = useWorldUi();
   return (
     <div className="space-y-4">
       <p className="rounded-xl border border-fd-primary/30 bg-fd-primary/[0.06] p-3.5 font-medium text-fd-foreground">{keyIdea}</p>
       <div className="flex flex-wrap gap-2 text-sm">
         <a href={links.docs} className="rounded-full border border-fd-border px-3.5 py-1.5 hover:text-fd-primary">
-          读这一章的全文
+          {m.fullText}
         </a>
         {links.lookAhead ? (
           <a href={links.lookAhead} className="rounded-full border border-fd-border px-3.5 py-1.5 hover:text-fd-primary">
-            往后看
+            {m.lookAhead}
           </a>
         ) : null}
         {links.next ? (

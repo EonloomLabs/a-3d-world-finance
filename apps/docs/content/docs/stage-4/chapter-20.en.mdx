@@ -1,0 +1,250 @@
+---
+title: "Chapter 20 · What do banks actually do?"
+description: "Does a bank simply lend Person A's money to Person B?"
+---
+
+<ChapterHeader id={20} />
+
+## A Story
+
+The history of Xiaosuan Bank goes back many years.
+
+At that time, people on the island would hand over their collected shells to Xiaosuan for safekeeping, because his house was the most solid and he kept the best records. Xiaosuan issued each person a receipt, which could be used at any time to retrieve their shells.
+
+Soon, Xiaosuan noticed one important fact: **Few people came to retrieve shells at the same time**. On any given day, no more than one-tenth of the people would come. The rest of the shells remained in his warehouse.
+
+So he began lending these 'idle' shells to those who needed them—like Ayu, who wanted to buy a new boat—and charged a little interest.
+
+Over time, shells gradually became paper money, and paper money eventually became digital numbers on ledgers.
+
+Today, when Mai Mai applies for the 80-yuan loan (see [Chapter 19](/en/docs/stage-4/chapter-19)), the Xiaosuan Bank staff does not count out 80 yuan in cash from the vault. Instead, they simply type a few keys on the computer: **80 yuan is now added to Mai Mai's deposit account.**
+
+Mai Mai pays the Ajiang family 80 yuan for the oven. The Ajiang family deposits the money into Xiaosuan's bank, and the account now has 80 yuan more.
+
+## The Conflict
+
+One day, a rumor spreads at the port: 'Xiaosuan Bank has lent out all its money; the treasury has only a few yuan left!'
+
+The rumor grows more alarming. The next morning, a long line forms at the bank's door, as everyone wants to withdraw their deposits.
+
+Is the rumor true? Has Xiaosuan Bank really collapsed?
+
+## Your Decision
+
+Let's first look at Xiaosuan Bank's ledger. Before lending to Mai Mai, it looked like this:
+
+<BalanceSheet
+  title="Before lending"
+  assets={[['Cash in vaults', 20], ['Loan to Ayu', 80]]}
+  liabilities={[['people\'s deposits', 90]]}
+  equity={[['Xiaosuan family equity', 10]]}
+/>
+
+After lending 80 yuan to Mai Mai:
+
+<BalanceSheet
+  title="After lending to Mai Mai"
+  assets={[['Cash in vaults', 20], ['Loan to Ayu', 80], ['Loan to Mai Mai', 80]]}
+  liabilities={[['Original deposits', 90], ['New deposits added to Mai Mai account', 80]]}
+  equity={[['Xiaosuan family equity', 10]]}
+  caption="Note: Both assets and liabilities increased by 80 yuan. The bank did not take anyone&#x27;s money, yet suddenly had 80 yuan more in deposits."
+/>
+
+Now, people at the door want to withdraw all 170 yuan in deposits, but the treasury only holds 20 yuan in cash. What do you do as Xiaosuan?
+
+<Choices>
+<Choice title="Close the doors and suspend withdrawals">
+Today's run on the bank has stopped. But once the news spreads, people believe the bank is in trouble. The next day, long lines form at the doors of two other banks.
+
+**Panics can spread.** When one bank closes, people begin to doubt all banks.
+</Choice>
+<Choice title="Sell the loans quickly to others and convert them into cash">
+You find a wealthy merchant and want to sell the loans to him—those of Mai Mai and Ayu. Knowing you urgently need money, the merchant only offers 60% of the value: 160 yuan in loans, only fetching 96 yuan in cash.
+
+You pay off part of the deposits, but your books suddenly show a loss of 64 yuan—far exceeding Xiaosuan family's 10 yuan in equity. **Selling off assets turns a cash-strapped bank into one that is insolvent.**
+</Choice>
+<Choice title="Public ledger: inform everyone that assets are safe">
+You hang the ledger by the door: the bank has 180 yuan in assets, owing only 170 yuan to the community, and both Mai Mai and Ayu are repaying on time.
+
+Some people understood and went home; but many others thought: 'What if something goes wrong? Let's just withdraw first.' **In panic, truth often doesn't outpace rumors.**
+</Choice>
+<Choice title="Borrow a sum of cash from the island&#x27;s council of elders">
+The council reviews your ledger and confirms all loans are sound. Thus, they use your loans as collateral and lend you a large amount of cash, at a slightly higher interest rate.
+
+You display stacks of cash at the door, so anyone who wants to withdraw can take what they need. Seeing the money actually there, the crowd quickly dispersed. **Someone who can provide cash at a critical moment stops a bank run.** This role later became known as the 'lender of last resort' ([Chapter 27](/en/docs/stage-5/chapter-27)).
+</Choice>
+</Choices>
+
+## See What Happens
+
+From this story, we can see three secrets of banks.
+
+**First, banks are not just 'lending person A's money to person B'.** When lending to Mai Mai, the bank didn't draw on anyone's deposits—it simply wrote 80 yuan into her account. **A loan creates a deposit.** Most money in today's society is created this way by banks.
+
+**Second, banks are inherently engaged in a risky activity: borrowing short and lending long.**
+
+- Deposits are **short-term**: depositors can withdraw at any time.
+- Loans are **long-term**: Mai Mai will repay in two years, and Ayu's ship loan might take five years.
+
+Normally, only a few people withdraw money each day, and everything runs smoothly. But if everyone suddenly tries to withdraw, the bank won't have enough cash—even if all its loans are sound.
+
+**Third, banks can face two different kinds of problems:**
+
+| | Lack of cash | Insolvency |
+| --- | --- | --- |
+| meaning | Assets are good, but they can't be converted into cash at once | The value of assets has fallen below the amount owed to others |
+| Example | During a run on the bank, the vault only had 20 yuan | Ayu's boat sank, and only 30 yuan was recovered from an 80-yuan loan |
+| Can we save the situation? | Having access to cash can help overcome the crisis | Someone must bear the loss |
+
+Therefore, **the most important issue for banks is not how much money is in the safe, but whether the assets and liabilities are safe relative to each other.**
+
+## Name the Idea
+
+<Term name="Balance sheet" en="Balance Sheet">
+A record of "what I own" and "where the money for these things came from." It always satisfies the equation:
+
+**Assets = Liabilities + Equity**
+
+This is exactly what [Chapter 16](/en/docs/stage-3/chapter-16) mentioned: double-entry bookkeeping, where every transaction is recorded on both sides, and the two sides are always equal.
+</Term>
+
+<Term name="Assets" en="Assets">
+The things I own, and the things others owe me. For banks, this mainly includes cash and loans disbursed.
+</Term>
+
+<Term name="Liabilities" en="Liabilities">
+The things I owe to others. For banks, this mainly includes deposits: depositors can withdraw them at any time.
+</Term>
+
+<Term name="Rights" en="Equity">
+Assets minus liabilities, the portion that belongs to the owner. It serves as a bank's 'safety net': when loan losses occur, the rights absorb the losses first. The thicker the rights, the more resilient the bank is to losses.
+</Term>
+
+<Term name="Deposit creation" en="Money Creation">
+When a bank issues a loan, it simultaneously creates a new deposit in the borrower's account. Most money in society is created this way by commercial banks.
+
+Conversely, when banks are unwilling to lend or when people rush to repay their loans, credit contracts. **Whether the entire society's credit is expanding or contracting** is one of the most important indicators when observing the state of an economy (see [D1](/en/docs/dynamics/d1)).
+</Term>
+
+<Term name="Maturity mismatch" en="Maturity Mismatch">
+Money borrowed has a short term (deposits can be withdrawn at any time), while money lent has a long term (loans are repaid over several years). This is how banks earn profits, and also the root of their fragility.
+</Term>
+
+<Term name="Run on banks" en="Bank Run">
+A large number of depositors simultaneously withdraw their money from the bank. Runs are often self-fulfilling: people fear bank failure and rush to withdraw money, which ultimately collapses the bank.
+</Term>
+
+## In the Real World
+
+<Case title="An article by the Bank of England" where="England" when="2014">
+In 2014, the central bank of the UK, the Bank of England, published an article titled 'Money Creation in the Modern Economy.' The article clearly stated that in the modern economy, most money is created by commercial banks when they issue loans, rather than through the traditional model of 'first having deposits, then lending out the deposits.'
+
+Many people are surprised upon first reading this, as textbooks often present the story in reverse.
+</Case>
+
+<Case title="Northern Rock Bank" where="England" when="2007">
+Northern Rock Bank was a UK-based mortgage bank, with a significant portion of its funding not coming from deposits but from short-term borrowing in financial markets. In 2007, during global financial market stress, short-term borrowing became difficult, and Northern Rock Bank faced serious difficulties.
+
+The news spread, and depositors lined up in long queues at the branch to withdraw money. This was the first time in over a hundred years that such a scene had occurred in Britain. In the end, the British government took ownership of it.
+</Case>
+
+<Case title="Silicon Valley Bank" where="United States" when="March 2023">
+The majority of Silicon Valley Bank's deposits came from tech startups. It used a large portion of these deposits to purchase long-term bonds. Later, interest rates rose rapidly, causing the value of these long-term bonds to plummet (**[Chapter 23](/en/docs/stage-4/chapter-23)** will explain why).
+
+The news spread, and customers transferred approximately $42 billion in one day via mobile phones. The next day, the bank was shut down by regulatory authorities. **Mobile phones reduced the speed of bank runs from days to just a few hours.**
+</Case>
+
+<Case title="Deposit insurance" when="1933">
+The United States established the Federal Deposit Insurance Corporation in 1933: even if a bank fails, deposits up to a certain amount are guaranteed by an insurance body. China implemented a deposit insurance system starting in 2015, with a maximum compensation limit of 500,000 RMB per individual per bank.
+
+With deposit insurance, ordinary depositors no longer need to queue up just hearing rumors. **The best way to eliminate runs is to make people believe that runs are unnecessary.**
+</Case>
+
+## Change One Variable
+
+<WhatIf change="Xiaosuan Bank lent all its money to Ayu alone">
+When Ayu's boat sank, the bank was ruined.
+
+**Do not put all loans on one person, one industry, or one region.** Risk diversification is the fundamental skill in bank management.
+</WhatIf>
+
+<WhatIf change="Xiaosuan&#x27;s own money increased from 10 yuan to 40 yuan">
+In both cases, the loan loss was 30 yuan: when equity was 10 yuan, equity turned to -20 yuan, and the bank became insolvent; when equity was 40 yuan, 10 yuan remained, and the bank held on.
+
+That's why regulatory authorities require banks to have sufficient **capital**. The thicker the safety cushion, the safer the bank, though profits will also be lower.
+</WhatIf>
+
+<WhatIf change="A deposit insurance system was established on the island, ensuring that everyone&#x27;s deposits are protected">
+Run-off has basically disappeared.
+
+But a new problem has emerged: depositors no longer care what banks are doing, and banks are now more willing to take risks, because if they lose money, the insurance covers it. This is called **moral hazard**. Therefore, in places with deposit insurance, there must also be stricter bank supervision.
+</WhatIf>
+
+<WhatIf change="Xiaosuan&#x27;s bank took short-term deposits to buy 30-year bonds, then interest rates surged">
+The market value of the bonds plummeted. No issues are visible under normal conditions, but when depositors come to withdraw money, the bank can only sell the bonds at a loss.
+
+This is exactly what happened at Silicon Valley Bank. The risk of 'borrowing short and lending long' does not only come from borrowers defaulting—it also comes from changes in interest rates.
+</WhatIf>
+
+## Three Ways to Teach
+
+<AgeLayers>
+<Tab>
+
+**Ask your child**: If you save your New Year's money in the bank, does the bank keep it locked in a safe all the time? If not, what does it do with the money instead?
+
+**Simple game**: You become the 'bank'. Have three family members each save 5 candies, and give each one a receipt. Then lend 10 candies to a fourth person. Then have all three people try to withdraw their money at the same time. What happens?
+
+</Tab>
+<Tab>
+
+**Hands-on accounting**: Draw out the balance sheet before and after the loan, just like in this chapter. Then draw a new one after 'Ayu's boat sinks, only 30 yuan is recovered from an 80-yuan loan'. See how the equity changes. (Answer: -40 yuan, the bank is insolvent.)
+
+**Find the cause-and-effect**: Deposits can be withdrawn at any time + loans are repaid over a long period → mismatch in maturity → earns money normally, but runs out of cash during a run → sells assets at a loss → may turn from a cash shortage into insolvency.
+
+**Discussion**: Why is a bank run 'self-fulfilling'?
+
+</Tab>
+<Tab>
+
+**Analysis**: Read the summary of the Bank of England's 2014 article. What's the difference between 'loans create deposits' and 'deposits become loans'? Can banks create money infinitely? (Hint: What limits exist? Capital requirements, borrower demand, central bank interest rates.)
+
+**Discussion**: Was the Silicon Valley Bank's collapse due to a lack of cash, insolvency, or both? How much should deposit insurance cover? What are the advantages and disadvantages of full coverage?
+
+</Tab>
+</AgeLayers>
+
+## Questions to Take Away
+
+<Ask n={7}>Depositors believe their money is safe. The bank bears the risk of borrower default, while its shareholders bear the loss first, using equity as a buffer.</Ask>
+
+<Ask n={8}>A bank can operate only if people believe deposits can be withdrawn at any time. Once that belief is shaken, even a good bank can collapse.</Ask>
+
+<Ask n={12}>It's normal for one person to withdraw money. But if everyone withdraws at the same time, the bank will fail—even if it was originally healthy.</Ask>
+
+## Check Your Understanding
+
+<Accordions>
+<Accordion title="Where did the 80-yuan loan to Mai Mai come from?">
+
+It's not taken from someone else's deposit. The bank directly records 80 yuan in deposits under Mai Mai's account, and simultaneously records 80 yuan in loans on the assets side. Loans create deposits.
+
+</Accordion>
+<Accordion title="What is the basic equation of a balance sheet?">
+
+Assets = Liabilities + Equity. Everything I own is either borrowed or my own.
+
+</Accordion>
+<Accordion title="What&#x27;s the difference between a bank being &#x27;short on cash&#x27; and being &#x27;undercapitalized&#x27;?">
+
+Being short on cash means the assets are valuable, just temporarily unconvertible into cash; borrowing money can get the bank through the crisis. Being undercapitalized means the value of assets is less than liabilities, and someone must bear the loss.
+
+</Accordion>
+<Accordion title="Why is it that a bank&#x27;s most important issue isn&#x27;t how much money is in its safe?">
+
+Because banks only keep a small amount of cash on hand; most of their assets are loans. What truly determines a bank's safety is the quality of its loans, whether the maturities of assets and liabilities match, and whether there's sufficient equity to absorb losses.
+
+</Accordion>
+</Accordions>
+
+<KeyIdea id={20} />

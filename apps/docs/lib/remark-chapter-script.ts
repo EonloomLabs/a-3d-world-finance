@@ -5,6 +5,7 @@ import {
   type Inline,
   type StepTitle,
 } from '@world-os/world/script';
+import { canonicalChapterHeading } from './chapter-headings.ts';
 
 // 只用到 mdast 的一小部分结构，这里就地声明，不额外引入类型包
 type MdastNode = {
@@ -20,7 +21,7 @@ type MdastNode = {
 
 type VFileLike = { path?: string; data: Record<string, unknown> };
 
-const chapterFile = /stage-\d+[\\/]chapter-(\d+)\.mdx$/;
+const chapterFile = /stage-\d+[\\/]chapter-(\d+)(?:\.[a-zA-Z-]+)?\.mdx$/;
 
 /**
  * 从正课章节的 MDX 抽出 3D 场景用的剧本，放进 `file.data.chapterScript`，
@@ -49,8 +50,8 @@ export function extractChapterScript(tree: MdastNode, chapterId: number): Chapte
   let step: StepTitle | null = null;
   for (const node of tree.children ?? []) {
     if (node.type === 'heading' && node.depth === 2) {
-      const title = textOf(node);
-      step = (stepTitles as readonly string[]).includes(title) ? (title as StepTitle) : null;
+      const title = canonicalChapterHeading(textOf(node));
+      step = title && (stepTitles as readonly string[]).includes(title) ? (title as StepTitle) : null;
       continue;
     }
     if (node.type === 'mdxJsxFlowElement') {

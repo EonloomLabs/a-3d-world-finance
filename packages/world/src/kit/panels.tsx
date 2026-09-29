@@ -4,9 +4,11 @@ import { useEffect, useEffectEvent } from 'react';
 import { Blocks } from '../engine/overlay.tsx';
 import type { ScenePanelProps } from '../engine/scene-types.ts';
 import type { Control, KitConfig, KitState, Params, Tile } from './types.ts';
+import { useWorldText, useWorldUi } from '../engine/i18n.tsx';
 
 /** 数字卡片 */
 export function Tiles({ tiles }: { tiles: Tile[] }) {
+  const translate = useWorldText();
   return (
     <div className={`grid gap-2 ${tiles.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : tiles.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
       {tiles.map((t) => (
@@ -14,8 +16,8 @@ export function Tiles({ tiles }: { tiles: Tile[] }) {
           key={t.label}
           className={`rounded-xl border px-3 py-2 ${t.changed ? 'border-fd-primary/50 bg-fd-primary/[0.06]' : 'border-fd-border bg-fd-card'}`}
         >
-          <div className="text-xs text-fd-muted-foreground">{t.label}</div>
-          <div className="text-lg font-semibold tabular-nums text-fd-card-foreground">{t.value}</div>
+          <div className="text-xs text-fd-muted-foreground">{translate(t.label)}</div>
+          <div className="text-lg font-semibold tabular-nums text-fd-card-foreground">{translate(t.value)}</div>
         </div>
       ))}
     </div>
@@ -33,12 +35,13 @@ function ControlView({
   value: boolean | number;
   onChange: (value: boolean | number) => void;
 }) {
+  const translate = useWorldText();
   if (control.kind === 'slider') {
     return (
       <label className="flex shrink-0 items-center gap-2 text-xs">
         <input
           type="range"
-          aria-label={label}
+          aria-label={translate(label)}
           min={control.min}
           max={control.max}
           step={control.step}
@@ -46,12 +49,12 @@ function ControlView({
           onChange={(e) => onChange(Number(e.target.value))}
           className="w-32 accent-[var(--color-fd-primary)]"
         />
-        <span className="min-w-14 tabular-nums">{control.format(Number(value))}</span>
+        <span className="min-w-14 tabular-nums">{translate(control.format(Number(value)))}</span>
       </label>
     );
   }
   return (
-    <div role="group" aria-label={label} className="flex shrink-0 rounded-full border border-fd-border p-0.5 text-xs">
+    <div role="group" aria-label={translate(label)} className="flex shrink-0 rounded-full border border-fd-border p-0.5 text-xs">
       {control.options.map((text, i) => {
         const on = Boolean(value) === (i === 1);
         return (
@@ -62,7 +65,7 @@ function ControlView({
             onClick={() => onChange(i === 1)}
             className={`rounded-full px-2.5 py-1 ${on ? 'bg-fd-primary text-fd-primary-foreground' : 'text-fd-muted-foreground'}`}
           >
-            {text}
+            {translate(text)}
           </button>
         );
       })}
@@ -76,8 +79,9 @@ export function makePanels<P extends Params, R>(config: KitConfig<P, R>) {
   const choiceIds = config.keys.choices;
 
   function Decide({ script, state, setState }: Props) {
+    const m = useWorldUi();
     // 选项按 V1 里的顺序排
-    const options = script.choices.filter((c) => c.title in choiceIds).map((c) => ({ id: choiceIds[c.title], choice: c }));
+    const options = script.choices.filter((c) => (c.key ?? c.title) in choiceIds).map((c) => ({ id: choiceIds[c.key ?? c.title], choice: c }));
     const picked = options.find((o) => o.id === state.choice)?.choice;
 
     const onKey = useEffectEvent((event: KeyboardEvent) => {
@@ -93,7 +97,7 @@ export function makePanels<P extends Params, R>(config: KitConfig<P, R>) {
     return (
       <div className="space-y-3">
         <Blocks blocks={script.steps['你来决定']} />
-        <div role="group" aria-label="选项" className={`grid gap-2 ${options.length > 4 ? 'sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
+        <div role="group" aria-label={m.options} className={`grid gap-2 ${options.length > 4 ? 'sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
           {options.map(({ id, choice }, i) => (
             <button
               key={id}
@@ -131,6 +135,8 @@ export function makePanels<P extends Params, R>(config: KitConfig<P, R>) {
   }
 
   function Sandbox({ script, state, setState, deep }: Props) {
+    const m = useWorldUi();
+    const translate = useWorldText();
     const result = config.simulate(state.choice, state.params, true);
     const baseline = config.tiles(config.simulate(state.choice, config.defaults, true), state.choice, config.defaults);
     const tiles = config.tiles(result, state.choice, state.params).map((t, i) => ({ ...t, changed: t.value !== baseline[i]?.value }));
@@ -143,8 +149,8 @@ export function makePanels<P extends Params, R>(config: KitConfig<P, R>) {
         <Blocks blocks={script.steps['改一个变量']} />
         <div className="space-y-2.5">
           {specs.map((spec) => {
-            const whatIf = spec.whatIf ? script.whatIfs.find((w) => w.change.includes(spec.whatIf!)) : undefined;
-            const label = whatIf ? `如果${whatIf.change}` : (spec.label ?? spec.key);
+            const whatIf = spec.whatIf ? script.whatIfs.find((w) => (w.key ?? w.change).includes(spec.whatIf!)) : undefined;
+            const label = whatIf ? `${m.if}${whatIf.change}` : translate(spec.label ?? spec.key);
             const active = state.params[spec.key] !== config.defaults[spec.key];
             return (
               <div key={spec.key} className={`rounded-xl border p-3 ${active ? 'border-fd-primary/40 bg-fd-primary/[0.05]' : 'border-fd-border'}`}>
@@ -166,7 +172,7 @@ export function makePanels<P extends Params, R>(config: KitConfig<P, R>) {
             );
           })}
         </div>
-        {changed > 1 ? <p className="text-xs text-fd-muted-foreground">一次只改一个条件，更容易看清变化是它造成的。</p> : null}
+        {changed > 1 ? <p className="text-xs text-fd-muted-foreground">{m.oneCondition}</p> : null}
         <Tiles tiles={tiles} />
         {Extra ? <Extra result={result} choice={state.choice} params={state.params} deep={deep} sandbox /> : null}
       </div>

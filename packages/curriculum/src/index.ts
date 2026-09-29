@@ -23,6 +23,8 @@ import type {
 } from './types.ts';
 
 export * from './types.ts';
+export * from './locale.ts';
+export * from './localize.ts';
 export * from './dynamics.ts';
 export * from './framework.ts';
 export * from './reader.ts';

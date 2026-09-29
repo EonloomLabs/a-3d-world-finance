@@ -1,0 +1,273 @@
+---
+title: "Chapter 21 · Why Time Has a Price"
+description: "Are 100 yuan today and 100 yuan ten years later the same?"
+---
+
+<ChapterHeader id={21} />
+
+## A Story
+
+Old Captain's great-grandson just turned eighteen and is preparing to become a sailor. Before leaving, the old head of the bank, Xiaosuan, called him to the counter and gave him a choice:
+
+> **A**: Take 100 yuan today.
+>
+> **B**: Return ten years later and take 200 yuan.
+
+The young sailor didn't even think: 'Of course, I'll pick B—200 is double 100!'
+
+The old head of the bank smiled and asked again: 'What if B is 100 yuan ten years later?'
+
+'Then I'd definitely pick A—no one knows what the future holds.'
+
+'What about 150 yuan? What about 120 yuan?'
+
+The young sailor froze.
+
+## The Conflict
+
+It's the same 100 yuan. But getting it today versus getting it 10 years later—seems different. How different, though?
+
+Is 200 yuan 10 years from now more or less than 100 yuan today?
+
+## Your Decision
+
+You are the young sailor. Choose A or B?
+
+<Choices>
+<Choice title="Choose A: Get 100 yuan today">
+You deposit 100 yuan into Xiaosuan Bank, with an annual interest rate of 5%. The interest earned each year stays in the account and earns interest too.
+
+Ten years later, the account will have **163 yuan**. Less than B's 200 yuan. But if the bank offers an 8% annual interest rate, it will grow to **216 yuan**, more than 200 yuan.
+</Choice>
+<Choice title="Choose B: Get 200 yuan 10 years later">
+That's like putting 100 yuan into savings for 10 years and ending up with 200 yuan. That works out to roughly a 7.2% annual interest rate.
+
+If the bank only offers 5%, then B is better. If it offers 8%, then A is better.
+</Choice>
+<Choice title="It depends on the interest rate">
+You've grasped the key point. Today's 100 yuan can be saved, invested, or lent out—so it can grow. To compare money today and money in the future, we must first know how fast it grows each year.
+</Choice>
+<Choice title="It depends on whether you can actually get the money 10 years later">
+You've grasped another key point. If Xiaosuan Bank might go out of business 10 years from now, the promise of 200 yuan must be discounted. The less certain the future, the less valuable it is.
+</Choice>
+</Choices>
+
+## See What Happens
+
+Today's 100 yuan is almost always worth more than 100 yuan in the future. There are at least four reasons for this:
+
+1. **Today's money can grow**: By saving it, lending it out, or investing it in business, it can generate more money.
+2. **The future is uncertain** : Promises may be broken, people may be gone, and banks may fail.
+3. **Prices may rise** : 100 yuan ten years from now might only buy what 80 yuan can buy today (Chapter 26: [Chapter 26](/en/docs/stage-5/chapter-26)).
+4. **People are naturally impatient** : For the same cake, most people would like to eat it right now.
+
+Therefore, when lending money to others and letting them use it first, compensation should be given. This compensation is called **interest**; the amount of interest per year is called **interest rate**.
+
+**Interest rate is the price of time.**
+
+Now let's see how money grows over time. If the interest earned each year is left in the account, it will earn interest again in the second year, along with the principal. This is called **compound interest**. Try it by dragging the slider below:
+
+<CompoundGrowth />
+
+Reversing the same calculation can answer the question: 'How much is 200 yuan ten years from now worth today?' This is called **discounting**: bringing future money back to today's value using the interest rate.
+
+<Figure caption="The same interest rate — looking forward is compound interest, looking backward is discounting. They are two sides of the same coin.">
+<svg viewBox="0 0 440 130" role="img" aria-label="Diagram of compound and discounting">
+  <line x1="40" y1="65" x2="400" y2="65" strokeWidth="2" className="stroke-fd-border" />
+  <circle cx="60" cy="65" r="6" className="fill-fd-primary" />
+  <circle cx="380" cy="65" r="6" className="fill-fd-primary" />
+  <text x="60" y="95" textAnchor="middle" fontSize="12" className="fill-fd-foreground">100 yuan today</text>
+  <text x="380" y="95" textAnchor="middle" fontSize="12" className="fill-fd-foreground">163 yuan in 10 years</text>
+  <text x="60" y="115" textAnchor="middle" fontSize="11" className="fill-fd-muted-foreground">Present value</text>
+  <text x="380" y="115" textAnchor="middle" fontSize="11" className="fill-fd-muted-foreground">Future value</text>
+  <path d="M80,50 Q220,5 360,50" fill="none" strokeWidth="1.5" className="stroke-fd-primary" markerEnd="url(#ch21-arrow)" />
+  <text x="220" y="22" textAnchor="middle" fontSize="12" className="fill-fd-primary">Compound interest: multiply by 1.05 each year</text>
+  <path d="M360,80 Q220,125 80,80" fill="none" strokeWidth="1.5" strokeDasharray="4 3" className="stroke-fd-muted-foreground" markerEnd="url(#ch21-arrow-muted)" />
+  <text x="220" y="80" textAnchor="middle" fontSize="12" className="fill-fd-muted-foreground">Discounting: divide by 1.05 each year</text>
+  <defs>
+    <marker id="ch21-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" className="fill-fd-primary" /></marker>
+    <marker id="ch21-arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" className="fill-fd-muted-foreground" /></marker>
+  </defs>
+</svg>
+</Figure>
+
+## Name the Idea
+
+<Term name="Interest rate" en="Interest Rate">
+The cost of using someone else's money for a period of time is usually calculated annually. It is the **price of time**, and also includes compensation for risk and inflation.
+</Term>
+
+<Term name="Simple interest vs. compound interest" en="Simple and Compound Interest">
+**Simple interest** : Only the principal earns interest. 100 yuan, 5% annual interest, 5 yuan interest each year, totaling 150 yuan after 10 years.
+
+**Compound interest**: Interest earns interest. In year one: 105 yuan; in year two: 105 × 1.05 = 110.25 yuan... After 10 years, it reaches 163 yuan. The longer the time, the greater the difference: after 50 years, simple interest yields 350 yuan, while compound interest reaches 1,147 yuan.
+</Term>
+
+<Term name="Future value" en="Future Value">
+The value of a sum of money today, grown at a certain interest rate to a future date.
+</Term>
+
+<Term name="Present value" en="Present Value">
+The value of a future sum of money converted to today's value. For example, 163 yuan received in 10 years, at a 5% interest rate, has a present value of 100 yuan today.
+</Term>
+
+<Term name="Discounting" en="Discounting">
+The process of converting future money into its present value. **The higher the interest rate, the less valuable future money becomes when discounted to today; the further into the future, the less valuable it becomes.**
+</Term>
+
+<Term name="Rule of 72" en="Rule of 72">
+A mental math trick: divide 72 by the annual interest rate to estimate how many years it takes for money to double. At a 6% interest rate, it takes about 12 years to double; at a 9% interest rate, it takes about 8 years to double.
+</Term>
+
+<Term name="Real interest rate" en="Real Interest Rate">
+The number on the bank's sign is the **nominal interest rate**. Subtract the rate of inflation to get the **real interest rate**.
+
+The example in this chapter about changing one variable—deposit interest rate at 5%, inflation also at 5%—results in a real interest rate of exactly 0: the account balance increases, but the amount of goods one can buy remains unchanged.
+
+What truly determines whether people borrow or lend, and whether businesses invest, is the real interest rate, not the number on the bank's sign.
+</Term>
+
+<Term name="Term premium" en="Term Premium">
+The price of borrowing for one day versus borrowing for thirty years are different. Long-term interest rates can generally be broken down into several components:
+
+- Market expectations of the average future short-term interest rates
+- Expectations of future inflation
+- The compensation for locking money up for such a long period of time—this is the term premium
+- Compensation for the risk that borrowers might default
+
+Among these, only the first one is closely related to the central bank. **Long-term interest rates are built up piece by piece by the market**, so when the central bank cuts interest rates, long-term rates don't necessarily follow (see [Chapter 27](/en/docs/stage-5/chapter-27)).
+</Term>
+
+**Financial markets are continuously pricing the future.** The price of a bond, a stock, or a house today essentially reflects the future cash flows discounted back to today (see [Chapter 22](/en/docs/stage-4/chapter-22)).
+
+## In the Real World
+
+<Case title="Franklin&#x27;s 200-year will" where="United States" when="1790">
+When Benjamin Franklin, one of America's founding fathers, passed away, in his will he left £1,000 to Boston and £1,000 to Philadelphia, instructing that these funds be lent to young artisans with interest, and compounded over 200 years.
+
+He wanted to personally demonstrate the power of compound interest. Two centuries later, these two sums each grew into several million dollars, which were then used for local education and public welfare.
+</Case>
+
+<Case title="Interest on a 30-year mortgage" when="Today">
+If you borrow 1 million yuan to buy a house with an annual interest rate of 4%, and pay it back in equal monthly installments over 30 years, you would pay approximately 47,740 yuan per month. Over 30 years, the total repayment would be about 1.72 million yuan, of which **the interest amounts to about 720,000 yuan**.
+
+The interest rate may seem low, but over a period of 30 years, it becomes a huge sum. This is the price of time.
+</Case>
+
+<Case title="Negative interest rate" where="Europe, Japan" when="Around 2014–2024">
+Normally, lending money to others earns interest. However, starting in 2014, the European Central Bank lowered its policy interest rate below zero; the Bank of Japan implemented negative interest rates from 2016, continuing until 2024.
+
+A negative interest rate means: keeping money at the central bank actually incurs a cost. It occurs when the economy is extremely weak and inflation is nearly absent, and the central bank aims to 'push' money into circulation, encouraging lending and investment (see [Chapter 27](/en/docs/stage-5/chapter-27)). **The price of time can also be negative.**
+</Case>
+
+<Case title="The cotton candy experiment" where="United States" when="1960–1970s">
+A psychologist gives a child a cotton candy and tells them: eat it now, only one piece; wait 15 minutes, you can eat two. Some children eat it immediately, others hold off.
+
+This experiment is often used to illustrate the value of patience. Later research found that whether a child waits or not is related to their family environment: **if a child grows up believing that adults' promises are frequently broken, eating now becomes the rational choice.** Trust in the future determines how long people are willing to wait for the future.
+</Case>
+
+## Change One Variable
+
+<WhatIf change="The interest rate drops from 5% to 0">
+Today's 100 yuan and 100 yuan ten years later (without considering risk or inflation) are exactly the same. Saving has no return, and borrowing incurs no cost.
+
+**With a zero interest rate, time has no value.** People will be more willing to borrow and less likely to save.
+</WhatIf>
+
+<WhatIf change="Inflation rises 5% per year, and the deposit interest rate is also 5%">
+Your deposit amount increases, but the things it can buy remain unchanged.
+
+After deducting inflation, the remaining interest rate is called the **real interest rate**. A nominal interest rate of 5% and inflation of 5% results in a real interest rate of 0.
+</WhatIf>
+
+<WhatIf change="The Xiaosuan Bank is reported to possibly go bankrupt">
+Depositors will demand a higher interest rate before putting money into this bank.
+
+**The greater the risk, the higher the required return.** For the same lending, interest rates for government loans are usually lower than for companies, and loans to large companies are typically lower than those to small businesses, because the risks differ.
+</WhatIf>
+
+<WhatIf change="A young sailor saves 10 yuan per year, from age 18 to 65">
+At an annual interest rate of 5% compounded, after 47 years, he deposits a total of 470 yuan, with approximately 1800 yuan in his account. The additional 1,300 yuan is entirely created by time.
+
+Compound interest is especially sensitive to **time**: the same amount of money, starting ten years earlier can result in a result that is up to double.
+</WhatIf>
+
+## Looking Ahead
+
+**Interest rates are actually not just one.**
+
+This chapter has focused solely on 'interest rate' to explain the value of time. In reality, on the same day and in the same country, at least four different interest rates are operating:
+
+| Name | Who is borrowing | For how long | Who has the greatest impact |
+| --- | --- | --- | --- |
+| Policy interest rate | Banks to the central bank | Extremely short | The central bank almost decides it |
+| Short-term interest rate | Between banks and enterprises for short-term turnover | A few days to one year | Follows the policy interest rate |
+| Long-term interest rate | Government issues 10-year and 30-year bonds; families borrow for home loans | Many years | Formed piece by piece in the market |
+| Real interest rate | —— | —— | Nominal interest rate minus inflation |
+
+This distinction is very important. When the news says 'the central bank cut interest rates,' it usually refers to the first one; whereas what determines how much a family pays each month on a mortgage or whether a company should build a new factory is the third and fourth ones.
+
+**The central bank can strongly influence short-term rates, but cannot arbitrarily set the prices of all long-term capital.** Why this is the case will be explained in [Chapter 27](/en/docs/stage-5/chapter-27) and [D1](/en/docs/dynamics/d1).
+
+## Three Ways to Teach
+
+<AgeLayers>
+<Tab>
+
+**The cotton candy game**: Give a child a candy and say, 'You can only eat one now, but if you wait 10 minutes, you can eat two.' Then ask: Why did you choose to wait (or not wait)? What if I said, 'Wait one month and get two candies'?
+
+The moment the child hesitates, they begin to understand that 'time has a price.'
+
+</Tab>
+<Tab>
+
+**Do the math**: Start with 100 yuan, an annual interest rate of 10%. Calculate the amounts after 1, 2, and 3 years using simple interest and compound interest. (Simple interest: 110, 120, 130; Compound interest: 110, 121, 133.1.)
+
+**Use the 72 rule**: For annual interest rates of 3%, 6%, and 12%, approximately how many years does it take to double?
+
+**Find the cause-and-effect**: Today's money can earn money, future is uncertain, inflation occurs, and people lack patience → today's money is worth more than future money → borrowing requires interest → interest is the price of time.
+
+</Tab>
+<Tab>
+
+**Calculation and analysis**: Using the mortgage example in this chapter, if the interest rate drops from 4% to 3%, how much less would the total interest be over 30 years? (Monthly about 4,216 yuan, total interest about 520,000 yuan, saving about 200,000 yuan. What does a one-percentage-point change in interest rate mean for homebuyers?)
+
+**Discussion**: 'Financial markets are constantly pricing the future.' When interest rates drop significantly, why do assets like stocks and real estate — which generate future income — often rise in value? (Hint: As the discount rate decreases, future money is worth more when converted to today's value.)
+
+</Tab>
+</AgeLayers>
+
+## Questions to Take Away
+
+<Ask n={11}>This is the most direct question about time. Interest rates are the exchange rate that converts 'money 10 years in the future' into 'money today'.</Ask>
+
+<Ask n={7}>Bank failures or broken promises are possible. The more uncertain the future, the higher the required interest rate.</Ask>
+
+<Ask n={8}>The cotton candy experiment shows us: how long people are willing to wait for the future depends on whether they believe in the future promise.</Ask>
+
+## Check Your Understanding
+
+<Accordions>
+<Accordion title="Why is 100 yuan today generally worth more than 100 yuan ten years in the future?">
+
+Today's money can be invested to earn returns; the future is uncertain; prices may rise; and people naturally value what's immediate. These four reasons all reduce the value of future money.
+
+</Accordion>
+<Accordion title="What is the difference between compound interest and simple interest?">
+
+Simple interest earns interest only on the principal; compound interest earns interest on both principal and interest. The longer the time, the greater the difference between compound and simple interest.
+
+</Accordion>
+<Accordion title="What is discounting? If the interest rate is higher, is money from the future worth more or less when discounted to today&#x27;s value?">
+
+Discounting is converting future money into today's value. The higher the interest rate, the less valuable future money becomes when discounted to today's value.
+
+</Accordion>
+<Accordion title="Is 200 yuan ten years from now better than 100 yuan today?">
+
+It depends on the interest rate and risk. If a stable return above about 7.2% per year can be achieved, 100 yuan today is better; if below this level and the promise of 200 yuan ten years from now is reliable, then 200 yuan in the future is better.
+
+</Accordion>
+</Accordions>
+
+<KeyIdea id={21} />

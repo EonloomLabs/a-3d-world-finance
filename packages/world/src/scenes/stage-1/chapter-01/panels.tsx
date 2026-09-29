@@ -5,6 +5,7 @@ import { runChapter01, type Activity, type Chapter01Result } from '@world-os/sim
 import { useEffect, useEffectEvent } from 'react';
 import { castColors } from '../../../art/palette.ts';
 import { Blocks } from '../../../engine/overlay.tsx';
+import { useWorldText, useWorldUi, WorldText } from '../../../engine/i18n.tsx';
 import type { ScenePanelProps } from '../../../engine/scene-types.ts';
 import { chapter01Keys } from './keys.ts';
 import { observeInput, sandboxInput, type Chapter01State } from './layout.ts';
@@ -16,9 +17,10 @@ const verbs: Record<Activity, string> = { fish: '捕鱼', build: '搭房子', wa
 
 /** 「你来决定」：以阿渔的身份，四件事里选一件。选完显示 V1 里这个选项的后果，可以换一个再看。 */
 export function Decide({ script, state, setState }: Props) {
+  const translate = useWorldText();
   const options = Object.entries(chapter01Keys.choices).map(([title, activity]) => ({
     activity,
-    choice: script.choices.find((c) => c.title === title),
+    choice: script.choices.find((c) => (c.key ?? c.title) === title),
   }));
   const picked = options.find((o) => o.activity === state.choice)?.choice;
 
@@ -36,7 +38,7 @@ export function Decide({ script, state, setState }: Props) {
   return (
     <div className="space-y-3">
       <Blocks blocks={script.steps['你来决定']} />
-      <div role="group" aria-label="阿渔的 10 分钟" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div role="group" aria-label={translate('阿渔的 10 分钟')} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {options.map(({ activity, choice }, i) => (
           <button
             key={activity}
@@ -59,13 +61,14 @@ export function Decide({ script, state, setState }: Props) {
           <Blocks blocks={picked.body} />
         </div>
       ) : (
-        <p className="text-xs text-fd-muted-foreground">也可以直接点岛上的地点。</p>
+        <p className="text-xs text-fd-muted-foreground"><WorldText source="也可以直接点岛上的地点。" /></p>
       )}
     </div>
   );
 }
 
 function Tiles({ result }: { result: Chapter01Result }) {
+  const translate = useWorldText();
   const tiles = [
     { label: '今晚的鱼', value: `${result.fish} 条` },
     { label: '搭好的房子', value: `${result.shelters} 间` },
@@ -76,8 +79,8 @@ function Tiles({ result }: { result: Chapter01Result }) {
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {tiles.map((t) => (
         <div key={t.label} className="rounded-xl border border-fd-border bg-fd-card px-3 py-2">
-          <div className="text-xs text-fd-muted-foreground">{t.label}</div>
-          <div className="text-lg font-semibold tabular-nums text-fd-card-foreground">{t.value}</div>
+          <div className="text-xs text-fd-muted-foreground">{translate(t.label)}</div>
+          <div className="text-lg font-semibold tabular-nums text-fd-card-foreground">{translate(t.value)}</div>
         </div>
       ))}
     </div>
@@ -85,26 +88,28 @@ function Tiles({ result }: { result: Chapter01Result }) {
 }
 
 function Badge({ ok, yes, no }: { ok: boolean; yes: string; no: string }) {
+  const translate = useWorldText();
   return (
     <span className={`rounded-full px-1.5 py-0.5 text-[11px] ${ok ? 'bg-fd-primary/10 text-fd-primary' : 'bg-fd-muted text-fd-muted-foreground'}`}>
-      {ok ? yes : no}
+      {translate(ok ? yes : no)}
     </span>
   );
 }
 
 /** 每个人今天做了什么、今晚怎么样 */
 function People({ result }: { result: Chapter01Result }) {
+  const translate = useWorldText();
   return (
     <ul className="grid gap-1.5 sm:grid-cols-2">
       {cast
         .filter((c) => result.people[c.id])
         .map((c) => {
           const day = result.people[c.id]!;
-          const did = day.tasks.map((t) => (t.done ? verbs[t.activity] : `${verbs[t.activity]}（${t.minutes} 分钟，没做完）`));
+          const did = day.tasks.map((t) => (t.done ? translate(verbs[t.activity]) : `${translate(verbs[t.activity])} (${t.minutes} ${translate('分钟')}, ${translate('没做完')})`));
           return (
             <li key={c.id} className="flex flex-wrap items-center gap-1.5 text-sm">
               <span className="size-2 shrink-0 rounded-full" style={{ background: castColors[c.id].main }} />
-              <span className="font-medium">{c.name}</span>
+              <span className="font-medium">{translate(c.name)}</span>
               <span className="text-xs text-fd-muted-foreground">{did.join('、')}</span>
               <span className="flex gap-1">
                 <Badge ok={day.fed} yes="吃饱" no="饿着" />
@@ -141,8 +146,9 @@ function Toggle({
   value: boolean;
   onChange: (value: boolean) => void;
 }) {
+  const translate = useWorldText();
   return (
-    <div role="group" aria-label={label} className="flex shrink-0 rounded-full border border-fd-border p-0.5 text-xs">
+    <div role="group" aria-label={translate(label)} className="flex shrink-0 rounded-full border border-fd-border p-0.5 text-xs">
       {options.map((text, i) => (
         <button
           key={text}
@@ -151,7 +157,7 @@ function Toggle({
           onClick={() => onChange(i === 1)}
           className={`rounded-full px-2.5 py-1 ${value === (i === 1) ? 'bg-fd-primary text-fd-primary-foreground' : 'text-fd-muted-foreground'}`}
         >
-          {text}
+          {translate(text)}
         </button>
       ))}
     </div>
@@ -163,8 +169,9 @@ function Toggle({
  * 深入模式下，时间可以用滑块在 10 到 60 分钟之间调。
  */
 export function Sandbox({ script, state, setState, deep }: Props) {
+  const m = useWorldUi();
   const result = runChapter01(sandboxInput(state));
-  const whatIf = (keyword: string) => script.whatIfs.find((w) => w.change.includes(keyword));
+  const whatIf = (keyword: string) => script.whatIfs.find((w) => (w.key ?? w.change).includes(keyword));
   const changed = [state.minutes !== 10, state.alone, state.hasNet].filter(Boolean).length;
 
   const rows = [
@@ -182,7 +189,7 @@ export function Sandbox({ script, state, setState, deep }: Props) {
             onChange={(e) => setState((s) => ({ ...s, minutes: Number(e.target.value) }))}
             className="w-28 accent-[var(--color-fd-primary)]"
           />
-          <span className="w-12 tabular-nums">{state.minutes} 分钟</span>
+          <span className="w-12 tabular-nums">{state.minutes} <WorldText source="分钟" /></span>
         </label>
       ) : (
         <Toggle
@@ -214,7 +221,7 @@ export function Sandbox({ script, state, setState, deep }: Props) {
           return (
             <div key={row.key} className={`rounded-xl border p-3 ${row.active ? 'border-fd-primary/40 bg-fd-primary/[0.05]' : 'border-fd-border'}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-medium">如果{w?.change}</span>
+                <span className="text-sm font-medium">{m.if}{w?.change}</span>
                 {row.control}
               </div>
               {row.active && w ? (
@@ -226,7 +233,7 @@ export function Sandbox({ script, state, setState, deep }: Props) {
           );
         })}
       </div>
-      {changed > 1 ? <p className="text-xs text-fd-muted-foreground">一次只改一个条件，更容易看清变化是它造成的。</p> : null}
+      {changed > 1 ? <p className="text-xs text-fd-muted-foreground"><WorldText source="一次只改一个条件，更容易看清变化是它造成的。" /></p> : null}
       <Tiles result={result} />
       <People result={result} />
     </div>

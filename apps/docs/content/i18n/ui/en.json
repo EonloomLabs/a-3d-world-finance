@@ -1,0 +1,92 @@
+{
+  "common": {
+    "courseTitle": "A Course on the Foundations of Modern Civilization",
+    "courseSubtitle": "From ten people on an island to AI, robots, and the future of civilization",
+    "chapter": "Chapter",
+    "stage": "Stage",
+    "worldName": "3D Island",
+    "backToDocs": "Back to the text edition",
+    "loadingIsland": "Entering the island…",
+    "loadingScene": "Building the scene…",
+    "readDocs": "Read the text edition"
+  },
+  "home": {
+    "intro": "This course asks a larger question than economics alone: how does the world we have built actually work? Starting with ten people on a deserted island, its 36 chapters lead to financial markets, nations, the internet, and AI.",
+    "start": "Start with Chapter 1",
+    "enterWorld": "Enter the 3D island",
+    "allChapters": "Explore all 36 chapters",
+    "pathsTitle": "Choose a learning path",
+    "pathsDescription": "One course, four ways through it. In every chapter, switch between story, standard, and deep reading modes whenever you like.",
+    "stagesTitle": "Six stages",
+    "islandSetting": "The island becomes: ",
+    "afterTitle": "After the 36 chapters",
+    "afterDescription": "The main course explains why the world became what it is. The supplement helps you read the world as it is now.",
+    "coreTitle": "Nine foundational questions",
+    "coreDescription": "The goal is to ask these questions naturally when you meet a new problem, rather than memorize definitions.",
+    "roadmapTitle": "Edition roadmap",
+    "roadmapLink": "How the three editions share one curriculum",
+    "online": "Available",
+    "planned": "Planned",
+    "after": [
+      {
+        "title": "Supplement · The world today",
+        "description": "Four chapters on six readings of the world, transmission, reality and expectations, and regimes and cycles."
+      },
+      {
+        "title": "World OS Lab",
+        "description": "Ten counterintuitive cases, each examined through six readings and a chain of effects."
+      },
+      {
+        "title": "Three observation templates",
+        "description": "A daily lens, a weekly world snapshot, and a regime map for turning the method into a habit."
+      }
+    ],
+    "versions": [
+      {
+        "name": "V1 · Text edition",
+        "description": "All 36 chapters with seven steps, three teaching approaches, and self checks; a four chapter supplement and World OS Lab; an analysis toolkit and capstone guide."
+      },
+      {
+        "name": "V2 · 3D Island",
+        "description": "Each chapter is an interactive 3D scene. Follow the islanders, make decisions for them, change one variable, and see the result. Across six stages, the island grows into a digital society."
+      },
+      {
+        "name": "V3 · Civilization simulator",
+        "description": "A playable capstone: design the institutions of a planet with 1,000 people, then revise them as crises arise."
+      }
+    ]
+  },
+  "world": {
+    "readChapter3d": "Experience this chapter on the 3D island",
+    "noWebGLTitle": "This browser cannot open the 3D island",
+    "noWebGLDescription": "The 3D edition requires WebGL 2. Try a newer browser, or read the same course in the text edition.",
+    "chooseChapter": "Choose a chapter ({n} available in 3D)",
+    "closeChapters": "Close chapters",
+    "directory": "Chapter directory",
+    "enterIsland": "Explore the island",
+    "allAvailable": "All {n} chapters are available in 3D.",
+    "someAvailable": "{n} chapters are available in 3D. Read the others in the text edition.",
+    "docsBadge": "Text"
+  },
+  "reader": {
+    "mode": "Reading mode",
+    "hidden": "This section is collapsed in your current reading mode.",
+    "expand": "Expand",
+    "reading": "You are reading",
+    "exit": "Leave this path",
+    "previous": "Previous stop",
+    "next": "Next stop",
+    "complete": "You have finished this path",
+    "audience": "Who it is for",
+    "pace": "Pace",
+    "goal": "Goal",
+    "recommendedMode": "Recommended reading mode",
+    "restart": "Start this path again",
+    "startWithMode": "Start in {mode} mode",
+    "alreadyReading": "You are following this path. Each chapter shows the previous and next stops at the bottom.",
+    "switchesMode": "This also switches to {mode} mode. You can change it any time at the top of the page.",
+    "supplement": "Supplement · The world today",
+    "station": "Stop {n} of {total}",
+    "directory": "Path navigation"
+  }
+}

@@ -93,7 +93,7 @@ for (const stage of stages) {
   const known = new Set(expected.map((p) => `${p}.mdx`));
   if (existsSync(dir)) {
     for (const file of readdirSync(dir)) {
-      if (file.endsWith('.mdx') && !known.has(file)) errors.push(`${stage.slug}/${file} 不在课程数据里`);
+      if (file.endsWith('.mdx') && !/\.[a-zA-Z-]+\.mdx$/.test(file) && !known.has(file)) errors.push(`${stage.slug}/${file} 不在课程数据里`);
     }
   }
 }

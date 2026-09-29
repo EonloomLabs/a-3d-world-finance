@@ -1,0 +1,92 @@
+{
+  "common": {
+    "courseTitle": "現代文明のしくみを学ぶコース",
+    "courseSubtitle": "10人の無人島から、AI・ロボット・未来の文明まで",
+    "chapter": "章",
+    "stage": "段階",
+    "worldName": "3Dの島",
+    "backToDocs": "テキスト版に戻る",
+    "loadingIsland": "島へ向かっています…",
+    "loadingScene": "シーンを準備しています…",
+    "readDocs": "テキスト版を読む"
+  },
+  "home": {
+    "intro": "このコースが問いかけるのは、経済学だけではありません。人間がつくった世界は、どのように動いているのでしょうか。10人だけの無人島から出発し、36章を通して金融市場、国家、インターネット、AIまで学びます。",
+    "start": "第1章から始める",
+    "enterWorld": "3Dの島へ入る",
+    "allChapters": "全36章を見る",
+    "pathsTitle": "学習ルートを選ぶ",
+    "pathsDescription": "一つのコースに、四つの読み進め方。どの章でも、物語・標準・発展の三つの読書モードを切り替えられます。",
+    "stagesTitle": "六つの段階",
+    "islandSetting": "島の姿：",
+    "afterTitle": "36章を読み終えたら",
+    "afterDescription": "本編では世界が現在の姿になった理由を学び、補冊では今の世界を読み解きます。",
+    "coreTitle": "九つの基本的な問い",
+    "coreDescription": "定義を暗記するより、新しい問題に出会ったとき、この九つの問いを自然に立てられるようになることが目標です。",
+    "roadmapTitle": "各版のロードマップ",
+    "roadmapLink": "三つの版が一つのカリキュラムを共有するしくみ",
+    "online": "公開中",
+    "planned": "構想中",
+    "after": [
+      {
+        "title": "補冊 · いまの世界",
+        "description": "世界を読む六つの指標、出来事の波及、現実と予想、局面と循環を扱う四章。"
+      },
+      {
+        "title": "World OS Lab",
+        "description": "直感に反する十の事例を、六つの指標と影響の連鎖から考えます。"
+      },
+      {
+        "title": "三つの観察テンプレート",
+        "description": "毎日の視点、毎週の世界の状態、局面の見取り図を使い、考え方を習慣にします。"
+      }
+    ],
+    "versions": [
+      {
+        "name": "V1 · テキスト版",
+        "description": "全36章の本文、七つのステップ、三つの教え方と確認問題。四章の補冊、World OS Lab、分析ツール、卒業プロジェクトの手引きも収録。"
+      },
+      {
+        "name": "V2 · 3Dの島",
+        "description": "各章が操作できる3Dシーンです。島民の物語を見て、判断し、変数を一つ変え、その結果を確かめます。島は六つの段階を経てデジタル社会へ育ちます。"
+      },
+      {
+        "name": "V3 · 文明シミュレーター",
+        "description": "卒業プロジェクトのゲーム版。1000人の惑星の制度を設計し、危機に直面しながら見直します。"
+      }
+    ]
+  },
+  "world": {
+    "readChapter3d": "この章を 3D の島で体験する",
+    "noWebGLTitle": "このブラウザーでは3Dの島を開けません",
+    "noWebGLDescription": "3D版にはWebGL 2対応ブラウザーが必要です。新しいブラウザーを使うか、同じ内容のテキスト版をお読みください。",
+    "chooseChapter": "章を選ぶ（{n}章が3D対応）",
+    "closeChapters": "章一覧を閉じる",
+    "directory": "章一覧",
+    "enterIsland": "島を探検する",
+    "allAvailable": "全{n}章を3Dの島で体験できます。",
+    "someAvailable": "{n}章が3Dに対応しています。ほかの章はテキスト版でお読みください。",
+    "docsBadge": "文書"
+  },
+  "reader": {
+    "mode": "読書モード",
+    "hidden": "現在の読書モードでは、この節を折りたたんでいます。",
+    "expand": "開く",
+    "reading": "読書中",
+    "exit": "このルートを終了",
+    "previous": "前の項目",
+    "next": "次の項目",
+    "complete": "このルートを読み終えました",
+    "audience": "対象",
+    "pace": "進め方",
+    "goal": "目標",
+    "recommendedMode": "おすすめの読書モード",
+    "restart": "最初からもう一度読む",
+    "startWithMode": "{mode}モードで始める",
+    "alreadyReading": "このルートを読んでいます。各章の下に前後の項目が表示されます。",
+    "switchesMode": "読書モードも{mode}に切り替わります。ページ上部でいつでも変更できます。",
+    "supplement": "補冊 · いまの世界",
+    "station": "{n} / {total} 項目",
+    "directory": "ルート案内"
+  }
+}

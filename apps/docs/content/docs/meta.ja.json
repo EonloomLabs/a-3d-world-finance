@@ -1,0 +1,26 @@
+{
+  "title": "World OS",
+  "pages": [
+    "index",
+    "guide",
+    "---学習ルートを選ぶ---",
+    "...paths",
+    "---6段階 · 36章---",
+    "stage-1",
+    "stage-2",
+    "stage-3",
+    "stage-4",
+    "stage-5",
+    "stage-6",
+    "---補冊 · いまの世界---",
+    "...dynamics",
+    "---ツールとプロジェクト---",
+    "toolkit",
+    "lab",
+    "lens",
+    "state",
+    "regime",
+    "capstone",
+    "roadmap"
+  ]
+}

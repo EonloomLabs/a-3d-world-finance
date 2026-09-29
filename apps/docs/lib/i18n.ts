@@ -1,4 +1,12 @@
 import type { Translations } from 'fumadocs-ui/i18n';
+import { defineI18n } from 'fumadocs-core/i18n';
+import { defaultLocale, locales } from './locales';
+
+export const i18n = defineI18n({
+  defaultLanguage: defaultLocale,
+  languages: [...locales],
+  fallbackLanguage: defaultLocale,
+});
 
 /** fumadocs 界面文案的中文翻译。键名来自 fumadocs-ui 的 Translations 类型。 */
 export const zhCN: Partial<Translations> = {
@@ -34,4 +42,39 @@ export const zhCN: Partial<Translations> = {
   'Toggle Menu(home layout header)(aria-label)': '切换菜单',
   'Toggle Theme(theme switcher)(aria-label)': '切换主题',
   'View as Markdown(page actions)': '查看 Markdown',
+};
+
+export const jaJP: Partial<Translations> = {
+  'Back to Home(404 not found page)': 'ホームに戻る',
+  'Close Search(search dialog)(aria-label)': '検索を閉じる',
+  'Close Sidebar(sidebar)(aria-label)': 'サイドバーを閉じる',
+  'Collapse Sidebar(sidebar)(aria-label)': 'サイドバーを折りたたむ',
+  'Copied Text(code block)(aria-label)': 'コピーしました',
+  'Copy Anchor Link(heading anchor)(aria-label)': '見出しのリンクをコピー',
+  'Copy Link(accordion)(aria-label)': 'リンクをコピー',
+  'Copy Markdown(page actions)': 'Markdown をコピー',
+  'Copy Text(code block)(aria-label)': 'コピー',
+  'Dark(theme switcher)(aria-label)': 'ダーク',
+  'Last updated on(page footer)': '最終更新日',
+  'Light(theme switcher)(aria-label)': 'ライト',
+  'Next Page(pagination)': '次のページ',
+  'No Headings(table of contents)': '見出しはありません',
+  'No results found(search dialog)': '結果が見つかりません',
+  'On this page(table of contents)': 'このページの目次',
+  'Open Search(search trigger)(aria-label)': '検索を開く',
+  'Open Sidebar(sidebar)(aria-label)': 'サイドバーを開く',
+  'Open in GitHub(page actions)': 'GitHub で開く',
+  'Open(page actions)': '開く',
+  'Page Not Found(404 not found page)': 'ページが見つかりません',
+  'Previous Page(pagination)': '前のページ',
+  'Read {url}, I want to ask questions about it.(page actions)': '{url} を読んで、質問したいです。',
+  'Search(search dialog)': '検索',
+  'Search(search trigger)': '検索',
+  'System(theme switcher)(aria-label)': 'システム設定',
+  'Table of Contents(inline table of contents)': '目次',
+  'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)':
+    'お探しのページは削除、改名されたか、一時的に利用できない可能性があります。',
+  'Toggle Menu(home layout header)(aria-label)': 'メニューを切り替える',
+  'Toggle Theme(theme switcher)(aria-label)': 'テーマを切り替える',
+  'View as Markdown(page actions)': 'Markdown で表示',
 };

@@ -1,0 +1,99 @@
+---
+title: "Version Roadmap"
+description: "V1 Document Version, V2 3D Desert Island, V3 Civilization Simulator: The same course content, presented in three different ways."
+---
+
+World OS is delivered in three versions. All three versions teach the same course: 36 chapters, the same ten islanders, the same seven-step structure. What changes is the presentation—moving from 'reading' to 'walking into it,' and then to 'operating it yourself.'
+
+## Three Versions
+
+| Version | Form | Status |
+| --- | --- | --- |
+| **V1 Document Version** | 36 full chapters (each with a seven-step structure, three teaching styles, and self-assessment), plus the supplementary volume 《How the World Is Now》 with four chapters, World OS Lab with ten case studies, an analysis toolkit and three observation templates, and a graduate project handbook | **Now live** |
+| **V2 3D Desert Island** | Step into the island through your browser. Each of the 36 chapters is a 3D scene where you make decisions for the islanders, adjust variables, and see results instantly | **Now live**: [Step into the 3D Desert Island](/en/world) |
+| **V3 Civilization Simulator** | A playable version of the graduate project. Design the full system of a planet, with the system continuously generating events and you constantly adjusting the system | Under development |
+
+## V1 Document Version
+
+This is the site you're currently reading. It delivers:
+
+- **36 Chapter Main Text**: Six stages, each with a seven-step structure, three teaching approaches (for ages 6+, 12+, and 16+), plus twelve questions as examples and self-assessment tools.
+- **[Supplementary Volume 《How the World Is Now》](/en/docs/dynamics/d1)**: Four chapters covering the world's six key indicators, the transmission of shocks, expectations gaps, and perspectives; paired with [World OS Lab](/en/docs/lab)'s ten case studies and three observation templates.
+- **Interactive Minimum Simulation**: The "You Decide" options can be expanded to see consequences; in Chapter 21, you can drag the interest rate and number of years to observe compound interest. This is the text version of V2's "Change Variables, Re-simulate."
+- **[Toolkit](/en/docs/toolkit)**: Nine foundational questions, Twelve Questions, Seven-Level Model, and six follow-up questions for evaluating viewpoints.
+- **[Capstone Project Manual](/en/docs/capstone)**: 16 institutional design elements, 10 event cards, and evaluation criteria.
+
+## V2 3D Island
+
+Open [3D Island](/en/world) to enter the island—accessible via both desktop and mobile browsers, no installation required. The overview page lists the 36 chapters by stage, with each chapter representing a 3D scene; each chapter's document page also features "Experience this chapter on the 3D Island" beneath the title.
+
+V2 does not rewrite the course; instead, each chapter's seven-step structure is transformed into seven stations within a 3D scene:
+
+| Seven-step structure | In the 3D scene |
+| --- | --- |
+| A story | The camera follows the islanders, with subtitles presenting the story step by step |
+| Conflict | A challenge emerges on the island |
+| You Decide | Make a choice on behalf of the islanders. No progress can be made until a choice is made. |
+| Observe the outcome | The simulation model evolves according to your choices, and the people and objects on the island change accordingly, with numeric cards displaying the results |
+| What is it called | Term cards pop up one by one |
+| Real world | History archive hall, displaying real cases one by one |
+| Change one variable | Sandbox: Every 'if' in the main text can be opened, and the result is recalculated instantly |
+
+Notes:
+
+- **The content is only one version.** Subtitles, options, terms, and cases are all extracted directly from the main text during construction and are not duplicated. The scene code must not copy the main text; automatic validation is enforced.
+- **Numbers come from simulation models.** Each chapter has a simulation model using only the numbers explicitly stated in the main text, and these are locked by testing. Where the main text only specifies direction (e.g., 'more soldiers are needed'), the 3D version will also only specify direction and not invent numbers.
+- **Reading mode and learning path share the same system.** In story mode, only one story, conflict, and your decision are followed, plus a small activity in the story layer. In standard and deep-dive modes, after completing the seven stations, the deep-dive mode's archive hall reveals all cases at once. As you follow the learning path, when a scene ends, you'll be guided to the next station along the path. When there's no 3D scene at the next station (e.g., in the supplementary booklet), you'll return to the document page.
+- **Abstract concepts are drawn on islands.** In stages four and five, topics like credit, interest rates, debt, and exchange rates are hard to demonstrate through character-based storytelling. The 3D version turns ledgers, compound interest, prices, and debt into vertical columns standing on an island, and draws lines between islands to represent exchange and trade routes.
+- You can complete all steps using the keyboard (arrow keys to navigate pages, number keys to select). When the system is set to 'reduce dynamic effects', the camera no longer flies — it directly switches scenes.
+- The browser must support WebGL 2. If it cannot open, the page will explain the reason and guide you back to the document version.
+
+The appearance of the island grows with each stage, always being the same island:
+
+<Chain items={['Island of desolation', 'Village', 'Farmland, cities, and factories', 'the island\'s financial district', 'island nation and the world', 'Digital island']} />
+
+## Scene of each chapter
+
+Below are the conceptual designs for each chapter's scene, derived from course data and representing the starting point for each chapter during V2 development. The actual scenes are based on the 3D version. The 'Enter 3D' link on the right of each line directly takes you to the island.
+
+### Stage One · If the world had only 10 people
+
+<SceneTable stage={1} />
+
+### Stage 2 · Why does society need rules?
+
+<SceneTable stage={2} />
+
+### Stage 3 · Why does civilization keep becoming more complex?
+
+<SceneTable stage={3} />
+
+### Stage 4 · Why does the financial world exist?
+
+<SceneTable stage={4} />
+
+### Stage 5 · How does the modern global economy work?
+
+<SceneTable stage={5} />
+
+### Stage 6 · Digital civilization and the future society
+
+<SceneTable stage={6} />
+
+## V3 Civilization Simulator
+
+Playable version of the graduation project "Reinventing a Civilization":
+
+- 16 institutional mechanisms transformed into adjustable parameter panels.
+- 10 event cards transformed into randomly triggered, interlinked events.
+- Six balancing objectives (efficiency, fairness, freedom, safety, stability, innovation) become real-time dashboards for the planet.
+- Every time you modify a system, you must answer the [Six Questions](/en/docs/toolkit) and record it in your planet's history.
+
+## How do the three versions share the same content?
+
+All three versions read from the same **course data**: chapter numbers, titles, core questions, core concepts, subject areas, World OS layers, character appearances, and 3D scene concepts; ten islanders, seven models, twelve questions.
+
+- The document site's chapter headers, stage navigation, homepage, and scene tables are all directly generated from this data.
+- Each chapter's main body in MDX must match the course data exactly: title, core question, order of the seven-step structure, and the three teaching approaches. There's an automatic validation script in the repository that flags any inconsistency.
+- V2 uses the same chapter numbering and routing convention: Document Chapter N is at `/docs/stage-N/chapter-NN`, and the 3D version is at `/world/stage-N/chapter-NN`. Thus, every chapter on the document site can directly link to its 3D scene, and after the scene ends, it can link back to the document. V3 will follow the same convention.
+- The 3D version of the simulation model is also a standalone data package, independent of visuals, and can be directly reused in V3.

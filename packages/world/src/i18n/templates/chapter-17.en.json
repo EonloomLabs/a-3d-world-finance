@@ -1,0 +1,11 @@
+{
+  "原来的 1/{0}": "the original 1/{0}",
+  "{0} 个": "{0} units",
+  "{0} 匹": "{0} bolts of cloth",
+  "过了 {0} 多年才大幅提高": "Only rises substantially after more than {0} years",
+  "{0} 个人，一周 {1} 匹": "{0} people, {1} bolts of cloth per week",
+  "{0} 个织工，一周 {1} 匹": "{0} weavers, produce {1} bolts per week",
+  "换成电：过了 {0} 多年才见效": "Converted to electricity: took over {0} years to take effect",
+  "一周 {0} 匹布": "{0} bolts of cloth per week",
+  "失业的 {0} 个织工": "{0} unemployed weavers"
+}

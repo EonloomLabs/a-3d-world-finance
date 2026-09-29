@@ -1,0 +1,236 @@
+---
+title: "Chapter 33 · Why did Blockchain emerge?"
+description: "What if we don't trust the people keeping the records?"
+---
+
+<ChapterHeader id={33} />
+
+## A Story
+
+Do you remember [Chapter 6](/en/docs/stage-1/chapter-06)? Before the purple shell appeared, Xiao Suan had already proposed another kind of "money": writing a ledger on a plank, noting who owed whom how much, and the entire island would recognize this ledger.
+
+Centuries have passed, and the money on Qiming Island has long since become numbers on ledgers. The only difference is that the record-keeping is no longer done by just Xiao Suan, but by Xiao Suan's bank, various payment companies, and Qiming Island Reserve Bank.
+
+Most of the time, this system works smoothly. But there are always moments that make people uneasy:
+
+- A merchant from Redstone Island sends money to Qiming Island, which takes several banks to process, three days to arrive, and incurs a huge fee.
+- One year, a payment company's system was hacked, and the account numbers of thousands of households were scrambled, taking a month to sort out.
+- The people of Redstone Island have always been worried: what if Qiming Island suddenly freezes their accounts one day? ([Chapter 29](/en/docs/stage-5/chapter-29))
+- Someone else asked: what if, one day, the person in charge of the ledger secretly adds a few extra entries?
+
+A young programmer from the Xiaosuan family proposed a strange idea:
+
+「**Can we really eliminate the need for a single person to keep the ledger?** Let everyone have an identical copy of the ledger. For every new transaction, broadcast it to all; everyone checks it according to the same rules, and once verified, bundles the transaction into a page, which is then linked page by page. To secretly alter any previous page, one would have to simultaneously alter the ledger in the hands of most people—something that is practically impossible.'
+
+## The Conflict
+
+The older generation shook their heads: 'Without a responsible person in charge, who do we blame when something goes wrong?'
+
+The young person countered: 'If the person in charge makes a mistake, who do they blame?'
+
+**What if we don't trust the person keeping the ledger?**
+
+## Your Decision
+
+Qiming Island needs to design a new ledger for payments between islands. Which option do you support?
+
+<Choices>
+<Choice title="Continue having banks keep the records">
+Safe, mature, and regulated. If money is mistakenly transferred, it can be recovered from the bank; in case of disputes, legal action can be taken in court.
+
+Cross-island transfers remain slow and expensive, and your account might be frozen at any time by one party. **You trust the bank and the system behind it.**
+</Choice>
+<Choice title="Have the reserve bank issue a digital currency">
+The reserve bank directly issues digital Qiming Bei, enabling fast, cheap, and most secure payments.
+
+All transactions are recorded on the reserve bank's ledger, so it can see every cent spent by each person. **Highly efficient, but everything is centralized in one place.**
+</Choice>
+<Choice title="Everyone on the island jointly maintains a public ledger">
+No individual can unilaterally alter the ledger or freeze an account. Anyone can participate, and cross-island transfers arrive in minutes. The ledger can also contain 'programs': for example, 'once goods are delivered, money automatically pays to the seller.'
+
+If money is mistakenly transferred, no one can help you recover it; if you lose your key, the money will be permanently inaccessible. The value of the tokens on the ledger fluctuates wildly and attracts many speculators and scammers.
+</Choice>
+<Choice title="Public ledger + a stablecoin backed by reserves">
+A regulated entity issues a token on a public ledger, with one Qi Ming Be stored in a bank for every token issued. It is as stable as the Qi Ming Be, and can quickly and globally circulate on the public ledger, being programmable and usable.
+
+You're back to the old problem: **You must believe the issuing institution actually holds sufficient reserves.** (Remember the bank run in [Chapter 20](/en/docs/stage-4/chapter-20)?)
+</Choice>
+</Choices>
+
+## See What Happens
+
+From wooden ledger boards on a remote island to today's blockchain, humanity has always been answering the same question: **Who keeps the ledger, and why should we trust it?**
+
+| Ledger system | Object of trust |
+| --- | --- |
+| Xiaosuan's wooden board | The person named Xiaosuan |
+| Yap Island stone money | The shared memory of the entire village |
+| Bank ledger | Banks, law, and regulation |
+| Central bank digital currency | State |
+| Blockchain | Public rules, cryptography, and incentives for participants |
+
+Blockchain does not eliminate trust; instead, it **transfers trust from 'a person or institution' to 'a set of public rules and mathematics'**.
+
+Its most significant meaning is not the price of any particular 'coin,' but two things:
+
+1. **Value can be transmitted globally, like information.** The internet allows an email to cross the globe in seconds; blockchain attempts to enable money to move in the same way, without going through multiple intermediate institutions.
+2. **Value systems are beginning to become programmable.** 'If the goods are delivered, pay automatically'; 'if the interest rate reaches a certain level, repay automatically.' These rules can be directly written into the ledger and executed automatically.
+
+Of course, it also comes with clear costs: speed and efficiency are often inferior to centralized systems; errors cannot be recovered; anonymity may be exploited for criminal activities; and the extreme volatility of prices makes it difficult to use stably as a currency.
+
+## Name the Idea
+
+<Term name="Ledger" en="Ledger">
+A record of who owns what and who gives what to whom. The essence of money is a ledger (see [Chapter 6](/en/docs/stage-1/chapter-06)).
+</Term>
+
+<Term name="Blockchain" en="Blockchain">
+A ledger maintained collectively by many participants. Transactions are grouped into individual 'blocks' and linked in chronological order using cryptographic methods. To alter historical records, one would need to control the majority of participants, which incurs extremely high costs.
+</Term>
+
+<Term name="Bitcoin (Bitcoin)" en="Bitcoin">
+The first successfully operated blockchain system, launched in 2009. Its total supply is fixed by program at 21 million coins, and no central bank can issue additional coins.
+</Term>
+
+<Term name="Ethereum (Ethereum)" en="Ethereum">
+A blockchain platform launched in 2015, distinguished primarily by its ability to run programs—smart contracts.
+</Term>
+
+<Term name="Smart Contract (Smart Contract)" en="Smart Contract">
+A program written on the blockchain that automatically executes when certain conditions are met. It functions like an automated vending machine: insert money, press a button, and receive the product—all without the need for a cashier.
+</Term>
+
+<Term name="Stablecoin (Stablecoin)" en="Stablecoin">
+A digital token whose value is pegged to a fiat currency (such as the US dollar), typically backed by an equivalent amount of cash or government bonds. It combines the stability of fiat currency with the speed of blockchain technology.
+</Term>
+
+<Term name="DeFi (Decentralized Finance)" en="Decentralized Finance">
+Financial services such as lending, trading, and insurance are implemented on the blockchain via smart contracts, eliminating the need for traditional financial intermediaries.
+</Term>
+
+<Term name="Tokenization (Asset Tokenization)" en="Tokenization">
+The ownership of real-world assets (such as bonds, real estate, or fund shares) is converted into tokens on the blockchain, enabling faster and smaller-scale transfers.
+</Term>
+
+## In the Real World
+
+<Case title="The Birth of Bitcoin" when="2008–2009">
+In October 2008, during the height of the global financial crisis, a person known as 'Satoshi Nakamoto' published the Bitcoin whitepaper, describing a system for electronic cash that does not rely on any financial institutions. In January 2009, the first Bitcoin block was created, containing a headline from that day's UK newspaper about the government's decision to rescue banks again.
+
+From the beginning, it was a response to the question of 'who should keep the ledger'.
+</Case>
+
+<Case title="code vulnerability" when="2016">
+In 2016, a smart contract project on Ethereum that had raised substantial funds was exploited due to a programming vulnerability, resulting in approximately $60 million worth of tokens being transferred. The community eventually recovered the losses by modifying the blockchain's history, but this action also split the network into two separate chains.
+
+The ideal of 'code is law' faces real-world challenges: **What do you do when the code is wrong? Who has the right to modify it?**
+</Case>
+
+<Case title="The collapse of the &#x27;stablecoin&#x27; and exchange incidents" when="2022">
+In May 2022, a 'stablecoin' with no sufficient asset reserves, maintained solely by an algorithm, collapsed within days, wiping out tens of billions of dollars in market value. In November of the same year, one of the world's largest cryptocurrency exchanges suddenly collapsed, and its founder later was convicted of fraud.
+
+Ironically, these were all **centralized** institutions and designs that failed—mirroring the logic of bank runs described in [Chapter 20](/en/docs/stage-4/chapter-20)
+</Case>
+
+<Case title="Regulation and new attempts" when="2020s">
+Countries have vastly different attitudes toward blockchain and cryptocurrencies. China banned all virtual currency trading and 'mining' in 2021, while simultaneously advancing pilot programs for digital RMB. In 2025, both the United States and Hong Kong introduced specific regulations for stablecoins, requiring issuers to hold sufficient and high-quality reserve assets. Some large asset management firms have also begun tokenizing U.S. Treasury bond funds for trading on the blockchain.
+
+The future of blockchain remains uncertain, but the concept of 'programmable value' has already entered the mainstream financial landscape.
+</Case>
+
+## Change One Variable
+
+<WhatIf change="You lose the private key for your blockchain account">
+The money remains on the ledger, but no one—including yourself—can retrieve it anymore. There's no customer service, no 'forgot password' option.
+
+**You don't need to trust anyone, which means you're fully responsible for everything.** This is the cost of decentralization.
+</WhatIf>
+
+<WhatIf change="A stablecoin issuer is found to have insufficient reserves">
+Holders will rush to exchange their tokens, triggering a digital-era run on the system.
+
+**Technology has changed, but the fundamental laws of finance have not.** Reserves, liquidity, and trust—all the elements discussed in Stage 4—are still at play.
+</WhatIf>
+
+<WhatIf change="Residents in a country begin converting large amounts of their local currency into US dollar stablecoins">
+For individuals, this is a way to protect their purchasing power; for the country, demand for its own currency is declining.
+
+Pressure on currency depreciation increases, making it harder for the central bank to lower interest rates, and bank deposits are decreasing. Historically, when a local currency loses stability, people tend to shift toward stronger currencies—a phenomenon known as 'currency substitution.' Stablecoins make this transition as simple as sending a message.
+
+How this would reshape the reserve currency landscape as described in [Chapter 29](/en/docs/stage-5/chapter-29) is one of today's most pressing debates.
+</WhatIf>
+
+<WhatIf change="All houses, stocks, and bonds have become tokens on the blockchain">
+You can purchase a tenth of a property share in the middle of the night, with the transaction completed in just a few seconds. The liquidity of assets is greatly improved.
+
+Legally, ownership of a property still depends on official property registration and court rulings. **Blockchain tokens require off-chain systems to recognize and validate them.**
+</WhatIf>
+
+<WhatIf change="AI agents need to make payments on their own">
+An AI Agent that acts on your behalf (as described in [Chapter 34](/en/docs/stage-6/chapter-34)) must process hundreds or thousands of small transactions daily. Traditional banking systems struggle to open accounts for a program, but programmable ledgers and stablecoins are naturally suited for automated, program-to-program payments.
+
+**Programmable money may first be used for programs.**
+</WhatIf>
+
+## Three Ways to Teach
+
+<AgeLayers>
+<Tab>
+
+**Ask your child**: If the entire class keeps a shared notebook of 'who borrowed whose eraser,' with only one person recording it, versus each person keeping their own notebook and cross-verifying, which method is less error-prone? Which is more cumbersome?
+
+**Small game**: Have three family members each take a piece of paper. Every time a 'candy transaction' occurs, everyone must record it on their own paper. After playing for a while, secretly alter one person's record and see if the group can detect the change.
+
+</Tab>
+<Tab>
+
+**Make a table**: Use the table from this chapter 'Accounting Method / Trusted Party,' and add a column for 'Advantages' and another for 'Risks.'
+
+**Find the cause-and-effect chain**: Lack of trust in the record-keeper → leads to many people jointly maintaining records → using rules and cryptography to ensure consistency → eliminating the need for a central authority → enabling global value transfer and programmability → but errors are hard to reverse, efficiency is low, and regulation is difficult.
+
+**Discussion**: Does blockchain truly eliminate the need for trust? What else must you still trust? (Rules, code, majority participants, the stablecoin issuer, etc.)
+
+</Tab>
+<Tab>
+
+**Analysis**: Compare the four payment methods—bank transfers, central bank digital currency, stablecoins, and Bitcoin—across speed, cost, privacy, reversibility, stability, and regulatory oversight.
+
+**Discussion**: "The internet enables global information transmission, while blockchain aims for global native value transfer." Will this goal be realized? What changes might it bring to the international monetary landscape described in [Chapter 29](/en/docs/stage-5/chapter-29)?
+
+</Tab>
+</AgeLayers>
+
+## Questions to Take Away
+
+<Ask n={8}>From Xiao Suan's wooden board to blockchain, every form of money rests on a story of trust. Blockchain's story is: trust in mathematics and rules, not in any individual person.</Ask>
+
+<Ask n={6}>Who keeps the ledger has the power to freeze accounts, issue new money, and see everything. Blockchain attempts to distribute this power among many participants.</Ask>
+
+<Ask n={10}>Cross-border transfers now take minutes instead of days, and the costs of intermediaries are compressed. When costs change, the structure of money and finance may follow.</Ask>
+
+## Check Your Understanding
+
+<Accordions>
+<Accordion title="What is the core problem that blockchain aims to solve?">
+
+What if we don't trust the people keeping the ledger? Blockchain enables many participants to jointly maintain a single ledger, using public rules and cryptography to ensure consistency and immutability.
+
+</Accordion>
+<Accordion title="Why does blockchain not eliminate trust, but rather shifts it?">
+
+You no longer need to trust a specific bank or institution, but you must trust the design of the rules, the code being secure, the majority of participants not colluding to do evil, and that the stablecoin issuer actually holds sufficient reserves.
+
+</Accordion>
+<Accordion title="What is a smart contract?">
+
+A program written on the blockchain that automatically executes when certain conditions are met—such as "pay upon delivery." It makes the value system programmable.
+
+</Accordion>
+<Accordion title="What are the similarities between stablecoins and the banks described in Chapter 20?">
+
+Both promise "instant exchange at face value" and rely on sufficient reserves and the trust of holders. If reserves are insufficient or trust erodes, both are vulnerable to runs.
+
+</Accordion>
+</Accordions>
+
+<KeyIdea id={33} />

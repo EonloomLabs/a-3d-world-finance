@@ -3,7 +3,8 @@
 import { readingModes, type ReadingModeId } from '@world-os/curriculum';
 import { Fragment, type ReactNode } from 'react';
 import type { Block, Inline, ScriptCase, ScriptTerm } from '../script.ts';
-import { getSceneStep, type SceneStepId } from './step-machine.ts';
+import { type SceneStepId } from './step-machine.ts';
+import { useWorldUi } from './i18n.tsx';
 
 /*
  * 3D 版的文字叠层用到的小组件。颜色全部用文档站的主题变量（fd-*），深浅色模式跟着站点走。
@@ -122,20 +123,21 @@ export function CaseCard({ item }: { item: ScriptCase }) {
 
 /** 阅读模式开关：和文档页上的是同一个设置。 */
 export function ModeSwitch({ mode, onChange }: { mode: ReadingModeId; onChange: (mode: ReadingModeId) => void }) {
+  const m = useWorldUi();
   return (
-    <div role="group" aria-label="阅读模式" className="flex rounded-full border border-fd-border bg-fd-background/90 p-0.5 text-xs shadow-sm backdrop-blur">
-      {readingModes.map((m) => (
+    <div role="group" aria-label={m.modeLabel} className="flex rounded-full border border-fd-border bg-fd-background/90 p-0.5 text-xs shadow-sm backdrop-blur">
+      {readingModes.map((modeItem) => (
         <button
-          key={m.id}
+          key={modeItem.id}
           type="button"
-          aria-pressed={m.id === mode}
-          title={m.description}
-          onClick={() => onChange(m.id)}
+          aria-pressed={modeItem.id === mode}
+          title={m.modes[modeItem.id].description}
+          onClick={() => onChange(modeItem.id)}
           className={`rounded-full px-2.5 py-1 transition-colors ${
-            m.id === mode ? 'bg-fd-primary text-fd-primary-foreground' : 'text-fd-muted-foreground hover:text-fd-foreground'
+            modeItem.id === mode ? 'bg-fd-primary text-fd-primary-foreground' : 'text-fd-muted-foreground hover:text-fd-foreground'
           }`}
         >
-          {m.short}
+          {m.modes[modeItem.id].short}
         </button>
       ))}
     </div>
@@ -152,10 +154,11 @@ export function StepProgress({
   index: number;
   onJump: (id: SceneStepId) => void;
 }) {
+  const m = useWorldUi();
   return (
     <ol className="flex items-center gap-1 rounded-full border border-fd-border bg-fd-background/90 px-2 py-1 shadow-sm backdrop-blur">
       {steps.map((id, i) => {
-        const title = getSceneStep(id).title;
+        const title = m.steps[id];
         const done = i < index;
         const current = i === index;
         return (

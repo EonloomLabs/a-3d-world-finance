@@ -1,0 +1,15 @@
+{
+  "收起": "Collapse",
+  "会怎样？": "What happens?",
+  "年利率": "annual interest rate",
+  "年数": "number of years",
+  "年": "year",
+  "今天": "today",
+  "年后": "in the future",
+  "往前看 · 复利": "looking forward · compound interest",
+  "今天的 100 元 →": "100 yuan today →",
+  "元": "yuan",
+  "往回看 · 折现": "looking back · discounting",
+  "年后的 100 元 → 今天只值": "100 yuan in the future → today is worth",
+  "利率为 0 时，时间没有价格：今天的 100 元和将来的 100 元一样。": "when the interest rate is 0, time has no value: 100 yuan today and 100 yuan in the future are equal."
+}

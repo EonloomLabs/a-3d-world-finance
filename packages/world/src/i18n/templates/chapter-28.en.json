@@ -1,0 +1,10 @@
+{
+  "{0} 元": "{0} yuan",
+  "{0} 元（税收的 {1}）": "{0} yuan (taxes' {1})",
+  "收 {0}，花 {1}": "Receive {0}, spend {1}",
+  "已经欠了 {0}！": "Already in debt {0}!",
+  "借 {0} 修深水港": "Borrow {0} to repair the deep-water port",
+  "利息从 {0} 涨到 {1}": "Interest rises from {0} to {1}",
+  "产出 {0}": "Output {0}",
+  "欠 {0}{1}": "Owing {0}{1}"
+}

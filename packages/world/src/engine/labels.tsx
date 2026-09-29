@@ -3,6 +3,7 @@
 import { useFrame, useThree } from '@react-three/fiber';
 import { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 import { Vector3 } from 'three';
+import { useWorldText } from './i18n.tsx';
 
 /**
  * 跟随 3D 物体的文字标签（岛民的名字、地点的名字）。
@@ -87,6 +88,7 @@ export function LabelProjector() {
 /** 放在画布外面、同一个定位容器里：渲染所有标签的 DOM。 */
 export function LabelLayer() {
   const store = useContext(LabelContext);
+  const translate = useWorldText();
   useSyncExternalStore(
     (listener) => {
       store?.listeners.add(listener);
@@ -112,7 +114,7 @@ export function LabelLayer() {
           }`}
         >
           {label.color ? <span className="size-2 rounded-full" style={{ background: label.color }} /> : null}
-          {label.text}
+          {label.text.split(' · ').map(translate).join(' · ')}
         </span>
       ))}
     </div>

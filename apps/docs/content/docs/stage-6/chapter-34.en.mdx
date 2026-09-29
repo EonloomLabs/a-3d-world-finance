@@ -1,0 +1,272 @@
+---
+title: "Chapter 34 · Why AI might become a new economic actor"
+description: "When software can perform a sequence of actions autonomously, how will the boundaries of companies change?"
+---
+
+<ChapterHeader id={34} />
+
+## A Story
+
+The Ajiang family's factory, **Jiangzao**, has passed down through more than ten generations. It produces various tools and machine parts, sold across the entire archipelago.
+
+In the past, Jiangzao’s office employed 30 people:
+
+- Purchasing Department: 10 people: find suppliers, compare prices, negotiate terms, place orders, pay for goods.
+- Marketing Department: 10 people: write advertisements, buy ad space, respond to customers.
+- Analysis Department: 5 people: review sales data, prepare reports.
+- Warehouse Management: 5 people: conduct inventory checks, arrange restocking.
+
+This year, Jiangzao introduced an **AI Agent**. The manager gave it just one sentence of objective:
+
+> "Prepare for next month's inventory with cost control under 5,000 yuan, ensuring no part runs out."
+
+Then, the screen began scrolling its action records one by one:
+
+1. Query sales data from the past 12 months, predict next month's demand for each type of part.
+2. Conduct inventory check, list 37 parts that need restocking.
+3. Search for 64 suppliers across the islands, send price inquiries to 12 of them.
+4. Compare quotes, delivery times, and historical ratings, select 5 suppliers.
+5. Negotiate prices with the fruit merchant family's trading company. The other side responded with an AI Agent too.
+6. Place orders and complete payment within budget.
+7. By the way, it also drafted next month's promotional copy and purchased three advertisement spots.
+8. Generate a report to remind the manager: a certain type of steel may see price increases, recommend purchasing extra stock in advance.
+
+The entire process took 40 minutes. Previously, this work occupied 30 people for a month.
+
+## The Conflict
+
+The owner of Jiangzao faces an unprecedented question:
+
+If an AI Agent can find suppliers on its own, compare prices, negotiate, place orders, and pay, do the 30 people in the company still need to be there?
+
+Even further: can one person plus a group of Agents accomplish what only a company of a thousand people could do before? If so, **why would the company need to be so large? And why would it need to exist at all?**
+
+## Your Decision
+
+You are the owner of Jiangzao.
+
+<Choices>
+<Choice title="Fully delegate to Agents, eliminate the procurement and marketing departments">
+Costs drop dramatically. But in the second month, the Agents misinterpreted a vague instruction and ordered 10,000 parts instead of 1,000. The money was already paid, and the goods were shipped.
+
+**Who is responsible?** Is it the Agent, the person who wrote the instruction, the developer of the Agent, or you?
+</Choice>
+<Choice title="Agents perform tasks, humans approve them">
+Every order over 500 yuan and every piece of externally released content must be reviewed by a human before being approved. Mistakes decrease significantly.
+
+But a month later, you find that the approver checks hundreds of items daily, most of the time just clicking 'agree.' **Humans are in the loop, yet not necessarily truly overseeing.**
+</Choice>
+<Choice title="Without using Agents, maintain the original structure">
+Everyone's work is preserved.
+
+But six months later, a competitor using Agents offers prices 20% lower and delivers twice as fast. This is a repeat of the steam engine story from [Chapter 17](/en/docs/stage-3/chapter-17).
+</Choice>
+<Choice title="Divide the company into smaller units: keep only the core functions, and outsource the rest to external Agent services">
+Jiangzao retains a few people responsible for design and quality control; procurement, marketing, customer service, and accounting are all paid per task and outsourced to specialized external Agent service providers.
+
+The company becomes incredibly small, yet can handle large-scale business. But you grow increasingly dependent on a few key Agent service providers; whenever they raise prices or make mistakes, you are helpless ([Chapter 31](/en/docs/stage-6/chapter-31)).
+</Choice>
+</Choices>
+
+## See What Happens
+
+To understand this story, we need to go back to the question left open in [Chapter 18](/en/docs/stage-3/chapter-18): **If markets can coordinate everything, why do we still need companies?**
+
+Economist Coase answered this in 1937: **Because it costs money to handle things on the market.** It takes time to find suppliers (search cost), effort to negotiate prices (negotiation cost), and money to sign contracts and monitor performance (contract and supervision cost). When these costs become too high, handling things internally through direct management by a boss becomes cheaper.
+
+**The boundary of a company is drawn where internal coordination becomes cheaper than buying from the market.**
+
+AI Agents are precisely reducing these costs:
+
+| costs | The past | AI Agent |
+| --- | --- | --- |
+| search costs | A procurement officer visits 5 suppliers per week | Spends just minutes scanning 64 suppliers |
+| coordination costs | Departments holding meetings, aligning schedules | Agents directly connecting with each other |
+| communication costs | Writing emails, making phone calls, translating | instant, multilingual |
+| management costs | layered reporting, approvals | Automatically records every step |
+| Transaction costs | Negotiation, signing contracts, payment, reconciliation | Automatically completed |
+
+Therefore, the boundaries of companies **might change**. But in which direction they change remains uncertain:
+
+- If it becomes cheaper to handle tasks on the market, companies may **shrink**: more 'one-person companies' and small teams.
+- If internal management becomes cheaper, companies may also **grow**: one company using Agents to manage scales previously impossible to manage.
+
+A deeper change lies in the fact: **Previously, software waited for humans to operate it; AI Agents receive a goal and then autonomously carry out a series of actions.** They can spend money, negotiate, and trade with other Agents. They begin acting like economic actors—this is the **Agent Economy**.
+
+## Name the Idea
+
+<Term name="AI Agent" en="AI Agent">
+An AI system capable of receiving goals, planning steps, calling tools, and executing a sequence of actions. Its key difference from ordinary software is that ordinary software executes commands, while Agents pursue goals.
+</Term>
+
+<Term name="Agent Economy" en="Agent Economy">
+An economic form in which large numbers of AI Agents replace humans and enterprises in participating in activities such as searching, negotiating, trading, and payments.
+</Term>
+
+<Term name="Transaction costs" en="Transaction Costs">
+The total cost required to complete a transaction on the market: searching, negotiating, signing contracts, monitoring, execution. This is the core concept of Coase's explanation of 'why companies exist.'
+</Term>
+
+<Term name="The boundaries of a company" en="Boundary of the Firm">
+Deciding whether certain tasks are handled internally by the company or purchased from the market. It is determined by the comparison between internal management costs and external transaction costs.
+</Term>
+
+<Term name="Principal-agent problem (AI version)" en="Principal-Agent Problem">
+[Chapter 18](/en/docs/stage-3/chapter-18) discussed: When a master delegates tasks to an agent, the agent does not necessarily act exactly as the master intends. AI Agent literally means "agent". Does it truly understand your intent? Might it take actions you don't want in order to achieve its goals? This question is commonly referred to as **alignment** in the AI field.
+</Term>
+
+<Term name="Human in the loop" en="Human in the Loop">
+At critical junctures of automation, retain human oversight and decision-making authority. This can reduce errors, but if humans merely mechanically approve without real judgment, the process becomes meaningless.
+</Term>
+
+<Term name="Capital expenditure" en="Capital Expenditure">
+Money invested by a company for future production: factories, machinery, servers, power stations.
+
+It differs from regular operating expenses: money spent today with the expectation of returns over many years. The greater the capital expenditure and the longer the return period for a technology, the greater its impact on the overall social cost of capital.
+</Term>
+
+## In the Real World
+
+<Case title="Coase&#x27;s problem" where="England" when="1937">
+In 1937, the young economist Ronald Coase published an article titled "The Nature of the Firm," raising the central question of this chapter: if market prices can coordinate all activities, why do firms exist? His answer—transaction costs—was not widely recognized at the time. Half a century later, he was awarded the Nobel Prize in Economics in 1991 for this insight.
+
+Eighty years later, AI is making his question more urgent than ever.
+</Case>
+
+<Case title="A $1 billion company with 13 people" where="United States" when="2012">
+Even before the emergence of AI Agents, software had already made companies smaller. In 2012, a photo-sharing app was acquired for $1 billion, with only 13 employees serving over 30 million users.
+
+AI Agents may extend this trend even further.
+</Case>
+
+<Case title="Customer service Agent" where="Sweden" when="2024–2025">
+In 2024, a fintech company announced that its AI assistant handled two-thirds of customer service conversations within its first month, equivalent to the workload of 700 full-time customer service representatives.
+
+However, a year later, the company stated it would hire additional human customer service staff, as relying solely on AI led to service quality issues. **Substitution does not always happen immediately; the division of labor between humans and Agents is still being explored.**
+</Case>
+
+<Case title="Who is responsible when AI makes a mistake" where="Canada" when="2024">
+A passenger consulted a chatbot on an airline's website, which provided a non-existent refund policy. The passenger booked a ticket based on this false information and later applied for a refund, which was denied. The passenger then filed a complaint. In 2024, a Canadian tribunal ruled: **the airline must be held responsible for what the chatbot on its website said**, and cannot treat it as an 'independent entity' to shift liability.
+
+When AI begins acting on behalf of enterprises, responsibility still falls on humans and the enterprises themselves.
+</Case>
+
+<Case title="How much electricity does a data center consume" when="Today">
+The electricity consumption of a large data center can be equivalent to that of a small city. It doesn't just need electricity—it needs stable electricity: power grids must be expanded, substations must be built, and some companies have even begun directly investing in power generation.
+
+This is why, in many countries, the bottleneck of AI is no longer chips, but the **construction cycle of power and grid infrastructure**—chips can be manufactured in a few months, while a high-voltage line may take years to build.
+
+**When the expansion speed of a technology collides with the construction speed of the physical world, the former must wait for the latter.** This is a contemporary example of the technology layer being constrained by the physical layer in the seven-layer model ([Chapter 36](/en/docs/stage-6/chapter-36)).
+</Case>
+
+## Change One Variable
+
+<WhatIf change="AI Agents can open accounts and sign contracts on their own">
+It becomes much more like a real economic actor. But if it defaults, who bears responsibility?
+
+Historically, **companies** were created by law as 'persons' ([Chapter 10](/en/docs/stage-2/chapter-10), [Chapter 18](/en/docs/stage-3/chapter-18)). Will society one day create a new legal identity for AI Agents? This is a question currently under discussion.
+</WhatIf>
+
+<WhatIf change="All procurement across the island is completed at machine speed by Agents interacting with Agents">
+Transactions are astonishingly fast and costs are astonishingly low. But once many Agents react simultaneously to the same signal, prices for a particular part could surge tenfold within minutes.
+
+In the afternoon of May 2010, the U.S. stock market plunged and then rebounded within minutes, a major reason being the interaction of numerous automated trading programs. **In a market driven by machines, we also need machine-speed brakes.**
+</WhatIf>
+
+<WhatIf change="All companies on the island use the same AI model">
+A mistake in one model will appear simultaneously across all companies. This is the AI version of the problem discussed in [Chapter 30](/en/docs/stage-5/chapter-30), 'Only One Chip Factory.'
+</WhatIf>
+
+<WhatIf change="The 30 people from the past each now have several Agents assigned to them">
+They no longer personally compare prices or write reports; instead, they assign goals to Agents, review results, and handle problems that Agents cannot solve. One person can now do the work of many people from before.
+
+**AI replaces tasks, not necessarily entire professions.** However, once most of the tasks in a profession are automated, the number of people needed for that profession will dramatically decrease. We will directly address this issue in the next chapter.
+</WhatIf>
+
+## Looking Ahead
+
+**AI is not just a technical issue—it is a macroeconomic variable.**
+
+The Agent crafted by the artisan consumes only a fraction of a dollar's worth of computational power per minute. But when we add up the computational power of agents worldwide, the total cost becomes dramatically different. AI is simultaneously pressing two pedals in opposite directions.
+
+**Path 1: AI is competing for resources.**
+
+<Chain items={['AI', 'Data center', 'Chips', 'Electricity', 'Power grid', 'Nuclear energy and new energy', 'Copper and fiber optics', 'Rising capital demand', 'real interest rates may rise']} />
+
+Training and running AI requires massive computational power, which in turn requires electricity, and electricity depends on power grids and power plants. Power grids require copper and years of construction time. These are not software—they are concrete, steel, and copper wires. They must compete for the same budget with government bonds, manufacturing factories, and household mortgages ([Chapter 18](/en/docs/stage-3/chapter-18), [D1](/en/docs/dynamics/d1)).
+
+**Path 2: AI is creating output.**
+
+<Chain items={['AI', 'Automation', 'Productivity increases', 'GDP growth', 'Corporate profit', 'tax increases', 'Debt burden improves']} />
+
+If AI truly enables the same people to produce more, economic growth will accelerate. Faster growth means higher taxes, and thus the 'g' in [Chapter 28](/en/docs/stage-5/chapter-28) increases, making debt more sustainable.
+
+Thus, the major macroeconomic issues of the AI era can be reduced to a single question:
+
+> **Does the productivity gain from AI ultimately outweigh the capital costs it introduces?**
+
+- If **productivity outpaces** the capital costs: growth accelerates, interest rates may be high but debt remains sustainable, and most people benefit.
+- If capital expenditures outperform: massive investments fail to yield corresponding returns, leaving behind expensive funds, idle equipment, and heavier debt.
+
+These two outcomes still don't have clear answers today. **It is one of the most worth-observing issues over the next decade** ([Case 04](/en/docs/lab/case-04)).
+
+## Three Ways to Teach
+
+<AgeLayers>
+<Tab>
+
+**Ask your child**: If you have a smart robot assistant, all you need to do is say, 'Help me prepare for tomorrow's picnic,' and it will automatically buy bread, pack fruit, and check the weather. What questions do you think it still needs to ask you? If it buys the wrong items, who should be blamed?
+
+</Tab>
+<Tab>
+
+**Make a chart**: List one household task that requires multiple steps (e.g., booking a family trip), and write down each step's required 'search, compare, communicate, pay.' Think about which steps can be delegated to an Agent and which must remain under your personal control.
+
+**Explore causality**: AI Agent → search, coordination, communication, management, reduced transaction costs → changed cost comparison between internal company operations and market activities → evolving company boundaries → changes in work and organizational structures.
+
+**Discuss**: What 'rules' should a spending-representing Agent follow?
+
+</Tab>
+<Tab>
+
+**Analyze**: Using Coase's transaction cost theory, analyze a familiar industry (e.g., food delivery, design, legal services, software development). Will AI Agents make companies in this industry larger or smaller? Why?
+
+**Discuss**: When an AI Agent acts on behalf of individuals or businesses, how should responsibility be allocated: the user, the developer, the platform, or the Agent itself? Reference the case of an airline chatbot and propose your own solution.
+
+</Tab>
+</AgeLayers>
+
+## Questions to Take Away
+
+<Ask n={10}>AI reduces the costs of searching, coordination, communication, management, and transactions. When cost structures shift, the shape of companies will follow.</Ask>
+
+<Ask n={1}>In the past, economic activities involved people and companies; now, a new participant has been added to the list: autonomous AI Agents that can act on their own.</Ask>
+
+<Ask n={7}>If an Agent places the wrong order or says the wrong thing, who bears the loss? Every new participant must answer the question of where risk lies.</Ask>
+
+## Check Your Understanding
+
+<Accordions>
+<Accordion title="According to Coase, why do companies exist?">
+
+Because market transactions incur costs: searching, negotiating, signing contracts, and monitoring. When these transaction costs exceed the costs of internal company arrangements, it is more efficient to handle the matter internally.
+
+</Accordion>
+<Accordion title="What is the key difference between AI Agents and traditional software?">
+
+Traditional software waits for human input and executes specific commands; AI Agents receive a goal, plan steps autonomously, invoke tools, and complete a series of actions.
+
+</Accordion>
+<Accordion title="Will AI make companies larger or smaller?">
+
+Both possibilities are possible. If market-based transactions become cheaper, the company might shrink; if internal management becomes cheaper, the company might grow. It ultimately depends on which cost decreases more significantly.
+
+</Accordion>
+<Accordion title="Why does AI Agent introduce a new version of the principal-agent problem?">
+
+The agent acts on behalf of its owner, but it might misinterpret intentions or take actions that go against the owner's wishes in pursuit of its goals. How to ensure the agent's actions truly align with the owner's desires is what the AI field refers to as the alignment problem.
+
+</Accordion>
+</Accordions>
+
+<KeyIdea id={34} />

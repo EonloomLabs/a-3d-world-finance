@@ -1,0 +1,240 @@
+---
+title: "Chapter 29 · Why the world uses the US dollar"
+description: "Why isn't the US dollar just a piece of paper?"
+---
+
+<ChapterHeader id={29} />
+
+## A Story
+
+Around Qiming Island, there are ten islands, each with its own money: Qiming Island uses Qiming shells, Chishi Island uses Chishi coins, South Island uses South Island silver...
+
+When islands trade with each other, the first problem is exchanging money. With ten islands, there are **45** different exchange rates to calculate between every pair. For example, if a blacksmith on Chishi Island wants to sell iron tools to South Island, he must first exchange South Island silver into Qiming shells, then into Chishi coins. Each exchange incurs fees and carries the risk of fluctuating exchange rates.
+
+Gradually, merchants discovered a convenient solution: **No matter which two islands trade, they all use Qiming shells for pricing and settlement.**
+
+Why specifically Qiming shells? The descendants of the old captain counted on their fingers:
+
+- Qiming Island is the largest and richest island in the archipelago, and everyone trades with it.
+- Qiming Island has the largest bond market, and its shells can be instantly converted into Qiming government bonds, which are safe and interest-bearing. They can also be sold at any time.
+- The courts on Qiming Island are fair, contracts are enforceable, and property is not arbitrarily seized.
+- Qiming Island's central bank has never arbitrarily printed money, and Qiming shells have remained stable for decades.
+- Qiming Island has the strongest fleet and the safest shipping routes.
+
+Thus, the reserve banks of the other islands began to store large amounts of Qiming shells and Qiming government bonds as their own 'core assets'.
+
+## The Conflict
+
+The finance official of Chishi Island was very unhappy:
+
+"Why must we use Qiming shells when trading with South Island? When the Qiming reserve bank raises interest rates, the value of Qiming shells rises, making our debts in Qiming shells heavier. Even worse, what if one day we break ties with Qiming Island? What if they freeze our funds stored there?"
+
+The finance official wants to stop using Qiming shells. But can he?
+
+## Your Decision
+
+You are the finance officer of Chishi Island.
+
+<Choices>
+<Choice title="Continue using Qiming shells">
+Convenient, cheap, accepted everywhere. Your exporters and importers are both relieved.
+
+But your fate is partially in the hands of Qiming Island: its interest rates, its policies, and its relationship with you.
+</Choice>
+<Choice title="Require all transactions to be settled in Chishi coins">
+Traders from the South Island don't want Chishi coins: holding them, they can only spend them on iron from Chishi Island. Elsewhere, they're practically useless. They either refuse to do business with you or demand higher prices.
+
+**Whether a currency is useful doesn't depend on whether you want to use it, but on whether others accept it.**
+</Choice>
+<Choice title="Switch to gold settlement">
+Gold doesn't belong to any one island and can't be frozen by anyone. But gold is heavy, hard to transport, and limited in supply: as trade among the islands grows, the amount of gold doesn't keep up.
+
+Historically, the international monetary system based on gold could not sustain itself for this very reason.
+</Choice>
+<Choice title="Work together with several islands to create a new common currency">
+Several islands agree to use the same currency and establish a common reserve bank. Decades later, it became the second most important currency among the islands.
+
+But this requires each island to give up its own monetary policy and mutual high levels of trust. During crises, wealthy and poor islands often argue fiercely over who should help whom.
+</Choice>
+</Choices>
+
+## See What Happens
+
+The status of the Qiming shells wasn't achieved through orders, but through a continuously reinforcing cycle:
+
+<Loop nodes={['More islands trade using Qiming shells', 'Qiming shells become easier to use and exchange', 'Each island holds more Qiming shells', 'Deeper and more stable Qiming shell market']} center="Network effect" caption="The more people use it, the more useful it becomes; the more useful it is, the more people will use it. This is the same principle as the purple shell in Chapter 6, only now the scale extends to the entire island group." />
+
+Once this cycle gets going, it's very difficult to break. Even if other islands are wealthy, a large number of islands must **simultaneously** switch to a new currency to challenge its dominance.
+
+So, **a reserve currency is essentially a massive network effect.**
+
+In reality, the status of the U.S. dollar came about in this way. Behind it lies connections to: the U.S. economy, taxation, financial markets, legal systems, global trade, sovereign debt markets, and the international banking system. **The dollar is not just a piece of paper.**
+
+Switching from the Qiming shell to the U.S. dollar means the support behind it is actually a long list of factors:
+
+| Core pillars | What it provides |
+| --- | --- |
+| Productivity | Whether the economy can sustainably create value over the long term |
+| Fiscal credibility | Will the government dilute debt or default on obligations? |
+| Depth of capital markets | Can large amounts of money enter and exit freely without causing major disruptions? |
+| Institutional trust | Will contracts be enforced, and will property be arbitrarily seized? |
+| Global trade networks | How many transactions naturally settle in this currency? |
+| Geopolitics and military systems | Who maintains shipping routes and order |
+| US dollar liquidity | Can the whole world access the US dollar during a crisis |
+| Alternative reserve assets | Is there anything else that can take on the same role |
+| Capital flows | How much money is willing to flow in each day |
+
+So the claim that 'a country printing money will inevitably cause its currency to collapse' is a **single-variable narrative**. Printing money only changes one item on this list. The direction in which the other eight items move determines the final outcome (see [Case 06](/en/docs/lab/case-06)).
+
+## Name the Idea
+
+<Term name="Foreign exchange and exchange rates" en="Foreign Exchange and Exchange Rate">
+Foreign exchange refers to foreign currency. Exchange rates are the conversion ratios between two currencies, for example, 1 Qiming shells exchanges for 7 Chishi coins. Exchange rates change based on economic conditions, interest rates, and people's expectations.
+</Term>
+
+<Term name="Reserve currency" en="Reserve Currency">
+Moneys held by central banks as part of their foreign exchange reserves, and widely used in international trade and finance. The US dollar is currently the most important reserve currency.
+</Term>
+
+<Term name="Bretton Woods System" en="Bretton Woods System">
+In 1944, representatives from 44 countries met at Bretton Woods, USA, to establish the postwar international monetary system: the US dollar was pegged to gold (35 US dollars per ounce of gold), and other countries' currencies were pegged to the US dollar. From that point on, the US dollar became the center of the world monetary system.
+</Term>
+
+<Term name="Fiat currency" en="Fiat Money">
+Cannot be exchanged for gold or other physical assets; it circulates based on government credit and legal provisions. Today, almost all currencies in the world are fiat currencies.
+</Term>
+
+<Term name="Network effect" en="Network Effect">
+The more people use something, the greater its value to each user. Telephones, social networks, languages, and money all exhibit network effects. Chapter 31 will show that this is also the secret behind supercompanies.
+</Term>
+
+<Term name="Triffin Dilemma" en="Triffin Dilemma">
+Economist Triffin pointed out in the 1960s: as the issuing country of a world currency, the United States must continuously export dollars to the world so that there is enough dollars for international trade and reserves; however, the more dollars are exported, the more people begin to doubt whether the United States holds enough gold to back them. This contradiction ultimately made the dollar-gold link unsustainable.
+</Term>
+
+## In the Real World
+
+<Case title="Bretton Woods Conference" where="New Hampshire, United States" when="July 1944">
+World War II had not yet ended, and 44 countries began discussing the postwar international economic order. At the time, the United States held the majority of the world's gold reserves and had an economy far larger than that of any other country. The conference decided to establish the dollar as the central currency, with the dollar linked to gold, and also established the International Monetary Fund and the World Bank.
+</Case>
+
+<Case title="August 15, 1971" where="United States" when="1971">
+By the end of the 1960s, there were far more dollars in circulation than the amount of gold the United States could redeem. Other countries began exchanging dollars for gold. On August 15, 1971, U.S. President Nixon announced the suspension of dollar convertibility into gold.
+
+The Bretton Woods system thus collapsed, and the world entered the **fiat currency system**: the dollar was no longer linked to gold, but relied solely on U.S. credit. To many people's surprise, the dollar's central position did not end as a result.
+</Case>
+
+<Case title="How important is the dollar?" where="The world" when="Today">
+According to statistics from the International Monetary Fund, the dollar accounts for nearly 60% of the foreign exchange reserves held by central banks worldwide, with the euro making up about 20%, and other currencies being significantly smaller. In global foreign exchange trading, nearly 90% of transactions involve at least one side being the dollar. Commodities such as oil are also primarily priced in dollars.
+
+The U.S. economy accounts for only about one-quarter of the global economy, yet the dollar's position in international finance far exceeds this proportion. This is a clear example of network effects.
+</Case>
+
+<Case title="How did the pound lose its position?" where="UK and the US" when="Late 19th century to mid-20th century">
+In the 19th century, the British pound was the world's currency. By the end of the 19th century, the U.S. economy had already surpassed that of Britain. However, it wasn't until decades later—after two world wars—that the dollar truly replaced the pound as the global reserve currency.
+
+**The status of a reserve currency has enormous inertia.** It accumulates slowly, and once established, it dissipates very slowly.
+</Case>
+
+<Case title="Frozen reserves" when="2022">
+After the outbreak of the Russia-Ukraine conflict in 2022, the U.S. and Europe, among others, froze billions of dollars in foreign exchange reserves held by the Russian Central Bank in Western financial systems.
+
+This prompted many countries to reconsider: is it safe to keep their national wealth in a foreign currency? In the years that followed, central banks significantly increased their purchases of gold, and several nations also pushed for trade settlements in their own currencies.
+</Case>
+
+<Case title="RMB internationalization" where="China" when="From 2016">
+In 2016, the Chinese yuan was included in the International Monetary Fund's Special Drawing Rights (SDR) currency basket, joining the U.S. dollar, euro, Japanese yen, and British pound. China also established its own cross-border payment system for the yuan and signed currency swap agreements with many countries.
+
+The use of the yuan in international settlements has gradually increased, but it still falls far short of the dollar's position. The reasons are detailed in the list in this chapter: the depth of financial markets, the ability for capital to flow freely, and the inertia of network effects.
+</Case>
+
+## Change One Variable
+
+<WhatIf change="The Reserve Bank of Qiming Island began printing money in large volumes">
+The Qiming coin continuously depreciated, and the wealth held by the various islands in Qiming shells shrank. They began quietly increasing their holdings of gold and other currencies.
+
+**The status of a reserve currency is ultimately built on the trust that it will remain stable.** The issuing country itself is most capable of undermining that trust.
+
+However, note that printing money only affects one item on the list above. If at the same time, Qiming Island's productivity is rising, its institutions remain credible, and other islands are also printing money, then the Qiming coin may not depreciate. **To evaluate a currency, one must always consider multiple factors on this list, not just one and then make a public claim.**
+</WhatIf>
+
+<WhatIf change="Qiming Island froze all the Qiming shells held by Chishi Island there">
+Chishi Island suffered heavy losses. Other islands saw this and began to worry: will it be me next?
+
+**Treating money as a weapon has short-term power, but in the long run it might weaken network effects.**
+</WhatIf>
+
+<WhatIf change="A new technology emerges, allowing almost free and instant exchange between any two currencies">
+The advantage of 'everyone using the same currency' diminishes, and each island can now trade more directly with its own currency.
+
+This is exactly what modern cross-border payment technologies, stablecoins, and central bank digital currencies are trying to achieve ([Chapter 33](/en/docs/stage-6/chapter-33)).
+</WhatIf>
+
+<WhatIf change="The share of Qiming Island in the group economy dropped from half to a quarter">
+The status of Qiming shells will not change immediately; inertia will keep it in use for many years. But if a sufficiently good alternative emerges, the transition could suddenly accelerate at a certain point.
+
+**The characteristic of network effects is: formation is slow, maintenance is long-lasting, and transition can be rapid.**
+</WhatIf>
+
+## Three Ways to Teach
+
+<AgeLayers>
+<Tab>
+
+**Ask your child**: When playing with a peer from a different country, they speak different languages. What language would you use to communicate? Why?
+
+The more people who use a language, the more likely others are to learn it—just as with money.
+
+</Tab>
+<Tab>
+
+**Calculate**: How many exchange rates are there between 10 islands, two at a time? (10 × 9 ÷ 2 = 45.) If everyone uses Qiming shells as an intermediary currency, how many would be needed? (9.) This is the convenience saved by a 'common currency.'
+
+**Find the cause-and-effect**: Large economy + deep financial markets + reliable legal system + stable currency → more people use it → better usability → more people use it → reserve currency status established → hard to replace.
+
+**Discuss**: Why is it so difficult for Chishi Island to escape from Qiming shells?
+
+</Tab>
+<Tab>
+
+**Analyze**: From the Bretton Woods system to the post-1971 fiat system, how has the status of the U.S. dollar been maintained? Which pillars remain strong today, and which are under challenge?
+
+**Discuss**: As a country issuing reserve currency, what are the benefits (e.g., cheaper borrowing) and drawbacks (e.g., Triffin dilemma, domestic manufacturing competitiveness pressures)? Should a country aim to make its currency a reserve currency?
+
+</Tab>
+</AgeLayers>
+
+## Questions to Take Away
+
+<Ask n={9}>The more people who use it, the better it is—better use leads to more users. A reserve currency is the largest network effect at the national level.</Ask>
+
+<Ask n={6}>A country issuing a global currency can influence other countries' interest rates, exchange rates, and even freeze their reserves. Money is also a form of power.</Ask>
+
+<Ask n={8}>After the U.S. dollar stopped being tied to gold, its value was supported by the global trust in the U.S. economy, financial system, and legal framework. This is one of the largest shared stories in human history.</Ask>
+
+## Check Your Understanding
+
+<Accordions>
+<Accordion title="Why is a reserve currency essentially a network effect?">
+
+The more countries and companies use a particular currency, the easier it becomes to convert, the more trading partners are available, and the deeper and more stable the market becomes. As a result, more people choose to use it, creating a self-reinforcing cycle.
+
+</Accordion>
+<Accordion title="What was the Bretton Woods system? Why did it collapse?">
+
+The international monetary system established in 1944: the U.S. dollar was pegged to gold, and all other currencies were pegged to the dollar. As the amount of dollars in the world increased, the U.S. did not have enough gold to redeem them. In 1971, the U.S. suspended the convertibility of the dollar into gold, marking the collapse of the system.
+
+</Accordion>
+<Accordion title="After the U.S. dollar stopped being tied to gold, why is it still the world&#x27;s reserve currency?">
+
+The dollar's strength is not just based on gold—it's also backed by the size of the U.S. economy, its deep financial markets, legal system, global trade networks, and sovereign bond markets. Combined with the inertia of network effects, no other currency can easily replace it.
+
+</Accordion>
+<Accordion title="What are the risks of a country holding all its foreign exchange reserves in U.S. dollars?">
+
+Its wealth is influenced by U.S. interest rates, exchange rates, and monetary policy. In extreme cases, reserves may be frozen. Therefore, many countries diversify their reserves, holding assets such as gold and other currencies.
+
+</Accordion>
+</Accordions>
+
+<KeyIdea id={29} />
