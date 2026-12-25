@@ -82,6 +82,39 @@ description: 我们现在处在什么时代？
 
 **然后是循环。**
 
+<Figure caption="完整的 World OS 是一横一纵：横着看七层结构（空间切片），纵着看六层动态（时间展开）；七层整体正是动态链条的第一层「结构」。">
+<svg viewBox="0 0 460 150" role="img" aria-label="七层结构与六层动态一横一纵示意图">
+  <rect x="12" y="16" width="436" height="44" rx="8" className="fill-fd-primary/10 stroke-fd-primary/50" />
+  <text x="230" y="34" textAnchor="middle" fontSize="11.5" fontWeight="600" className="fill-fd-foreground">横向 · 七层结构（第 1–36 章）</text>
+  <text x="230" y="51" textAnchor="middle" fontSize="10" className="fill-fd-muted-foreground">物理 · 经济 · 金融 · 制度 · 社会 · 认知 · 技术</text>
+  <line x1="230" y1="60" x2="230" y2="82" strokeWidth="1.5" className="stroke-fd-primary" />
+  <g className="fill-fd-background stroke-fd-border">
+    <rect x="12" y="84" width="66" height="46" rx="7" />
+    <rect x="86" y="84" width="66" height="46" rx="7" />
+    <rect x="160" y="84" width="66" height="46" rx="7" />
+    <rect x="234" y="84" width="66" height="46" rx="7" />
+    <rect x="308" y="84" width="66" height="46" rx="7" />
+    <rect x="382" y="84" width="66" height="46" rx="7" />
+  </g>
+  <g fontSize="11" textAnchor="middle" className="fill-fd-foreground">
+    <text x="45" y="106" fontWeight="600">结构</text>
+    <text x="119" y="106" fontWeight="600">状态</text>
+    <text x="193" y="106" fontWeight="600">冲击</text>
+    <text x="267" y="106" fontWeight="600">传导</text>
+    <text x="341" y="106" fontWeight="600">结果</text>
+    <text x="415" y="106" fontWeight="600">反馈</text>
+  </g>
+  <g fontSize="9.5" textAnchor="middle" className="fill-fd-muted-foreground">
+    <text x="45" y="122">七层</text>
+    <text x="119" y="122">六读数</text>
+    <text x="193" y="122">外生事件</text>
+    <text x="267" y="122">三价格</text>
+    <text x="341" y="122">实体/资产</text>
+    <text x="415" y="122">格局循环</text>
+  </g>
+</svg>
+</Figure>
+
 一个格局之所以能持续，往往是因为里面藏着自我加强的循环。[第 24 章](/docs/stage-4/chapter-24)见过一次（越涨越买），[第 36 章](/docs/stage-6/chapter-36)见过一次（2008 年）。这里再看一个：
 
 <Loop nodes={['债务增加', '利息支出增加', '赤字扩大', '借更多债']} center="债务螺旋" caption="没有外力介入时，这个圈会自己转得越来越快。打断它的方式只有三种：提高增长、削减开支、或者让通胀稀释债务。" />
@@ -173,9 +206,9 @@ description: 我们现在处在什么时代？
 <AgeLayers>
 <Tab>
 
-**问孩子**：夏天和冬天，你穿的衣服一样吗？如果冬天来了，你还穿着夏天的衣服，会怎么样？
+**问孩子**：夏天和冬天，你穿的衣服一样吗？如果冬天已经来了，你还穿着夏天的短袖出门，会怎么样？
 
-**小活动**：让孩子说出三条「在夏天是对的，在冬天就不对了」的规矩。这就是格局和规则的关系。
+**5 分钟小游戏**：在桌上摆两张卡片——「晴天规则」和「雨天规则」。让孩子分别说出 3 条在晴天很聪明、到了雨天却会吃亏的做法（比如出门不带伞、去草地野餐）。格局转换就像换季节：旧规则不是一夜变成坏主意，而是环境变了，继续照搬会越来越贵。
 
 </Tab>
 <Tab>
@@ -207,24 +240,24 @@ description: 我们现在处在什么时代？
 ## 本章自测
 
 <Accordions>
-<Accordion title="什么是格局？">
+<Accordion title="找茬：「现在利率比十年前高，所以世界一定进入了高通胀、资本紧张的格局 B」，对吗？">
 
-六项读数的一种持续组合，以及在这种组合下形成的行为规则。它用来理解时代，不用来预测市场。
+不对。判断格局要看**六个读数的组合**，不能只看单个指标。如果高利率伴随的是高生产率增长与温和通胀，那可能是**格局 C（生产率繁荣）**，而不是格局 B。
 
 </Accordion>
-<Accordion title="怎样区分一次波动和一次格局转换？">
+<Accordion title="找茬：「房价跌 5% 没事，跌 30% 也只是 5% 的六倍，问题不大」，这忽略了复杂系统的什么性质？">
 
-看组合而不是单项，看是否持续多年，看人们的行为规则有没有改变。
+忽略了**非线性与阈值**。在门槛之前，银行资本垫和家庭现金流还能扛住；一旦越过某个阈值，抵押品不足引发银行抽贷和集中抛售，系统反应会突然剧烈放大。
 
 </Accordion>
 <Accordion title="正反馈和负反馈有什么区别？">
 
-正反馈让偏离越来越大（泡沫、债务螺旋），负反馈让系统自动回稳（价格上涨抑制需求）。危险通常来自正反馈。
+正反馈让偏离越来越大（泡沫、债务螺旋），负反馈让系统自动回稳（价格上涨抑制需求）。危险通常来自失控的正反馈。
 
 </Accordion>
 <Accordion title="判断格局时，最该写下来的是什么？">
 
-什么证据会让你改变判断。没有这一条，任何格局判断都会变成信仰。
+什么证据会让你改变判断（以及如何保留可逆的退路）。没有这一条，任何格局判断都会变成信仰。
 
 </Accordion>
 </Accordions>

@@ -44,7 +44,7 @@ The bakery distributes profits to shareholders, averaging 2 yuan per share annua
 
 However, if MmM falls ill or the bakery's business declines, dividends will decrease, and the shares may lose value over time.
 </Choice>
-<Choice title="First, calculate how much it&#x27;s actually worth">
+<Choice title="First, calculate how much it's actually worth">
 Each share earns 2 yuan annually in profit. If the new wharf truly increases profits to 3 yuan per year, and other investments on the island typically yield 10% annually, how much is each share worth?
 
 3 yuan per year, at a 10% return, is approximately worth 30 yuan. So a price of 30 yuan reflects the bet that 'the new wharf will increase the bakery's profits.' **Whether the price makes sense depends on the judgment of future profits behind it.**
@@ -73,7 +73,7 @@ So how much is it worth today? This requires the [Chapter 21](/en/docs/stage-4/c
 
 Now we see that stock prices can change, and there are only three possible reasons:
 
-1. **Expectations of future profits have changed**: the new dock made people believe the bakery will earn more in the future; when Mmama got sick, people worried it would earn less.
+1. **Expectations of future profits have changed**: the new dock made people believe the bakery will earn more in the future; when Maimai got sick, people worried it would earn less.
 2. **The discount rate has changed**: if the interest rate on the island rises, future money is worth less when discounted to today, so the stock price falls; if the interest rate drops, the stock price rises.
 3. **People's emotions and stories have changed**: everyone is saying 'bread is the future,' so the price rises far beyond what the profit can support.
 
@@ -84,6 +84,10 @@ These three possibilities can be summarized into one sentence:
 The numerator is the money the company will earn in the future, and the denominator is the discount rate used to bring future earnings back to today's value ([Chapter 21](/en/docs/stage-4/chapter-21)). The third factor—people's stories and emotions—can both change the numerator (people believe it will earn more) and the denominator (people accept a lower return rate).
 
 This formula applies to houses, bonds, and a bakery. **The price of any asset answers the same two questions: how much money will it generate in the future? And what is that amount worth today, discounted for time?**
+
+Move the sliders below to see how expected profit (numerator) and discount rate (denominator) pull valuation in opposite directions:
+
+<ValuationExplorer />
 
 The bakery sold the same number of loaves this year, but the first two factors changed, so the price fluctuated wildly.
 
@@ -144,19 +148,19 @@ George Graham, known as the "father of value investing," once made an analogy: i
 This sentence refers to the tug-of-war between the first and third reasons for stock price changes.
 </Case>
 
-<Case title="Why would a company that doesn&#x27;t earn money be valuable?" where="United States" when="1997–2001">
+<Case title="Why would a company that doesn't earn money be valuable?" where="United States" when="1997–2001">
 A online bookstore went public in 1997 and lost money for many years, yet its stock price kept rising, as investors believed it would eventually become highly profitable. In 2000, during the internet bubble burst, its stock price dropped by more than 90% within less than two years.
 
 Later, it truly became one of the world's largest companies. **The same company can see its stock price surge due to optimistic future expectations, and plummet due to a collapse in those expectations—even if it ultimately proves itself.** This company is Amazon.
 </Case>
 
-<Case title="Interest rates and stock prices" when="2022">
+<Case title="Interest rates and stock prices" where="United States" when="2022">
 In 2022, the U.S. raised interest rates rapidly to combat inflation, increasing policy rates from near zero to over 5% within a year. Despite little decline in profits for many tech companies, their stock prices dropped by half or more.
 
 The reason lies in the second factor: **the discount rate increased**. The profits of these companies are mostly expected far in the future; when the discount rate rises, future earnings are significantly discounted when converted to present value.
 </Case>
 
-<Case title="China&#x27;s stock exchanges" where="Shanghai, Shenzhen" when="Early 1990s">
+<Case title="China's stock exchanges" where="Shanghai, Shenzhen" when="Early 1990s">
 The Shanghai Stock Exchange and the Shenzhen Stock Exchange were established around 1990. Over the decades, thousands of Chinese companies raised funds by issuing stocks, and tens of millions of ordinary people became shareholders.
 
 Behind every stock lies the same fundamental question as McMc's bread shop: how much money can this business earn in the future?
@@ -164,7 +168,7 @@ Behind every stock lies the same fundamental question as McMc's bread shop: how 
 
 ## Change One Variable
 
-<WhatIf change="The island&#x27;s interest rate rose from 5% to 10%">
+<WhatIf change="The island's interest rate rose from 5% to 10%">
 The bread shop's profit remained unchanged, but when future profits are discounted to today's value, they appear lower—causing the stock price to fall. At the same time, putting money in the bank also yields 10%—so why would anyone take the risk of buying stocks?
 
 **Interest rates are the 'gravitational force' behind all asset prices.** The higher the interest rate, the stronger the pull, and the lower the asset price.
@@ -201,9 +205,11 @@ New shareholders unite and vote at the shareholders' meeting to appoint a new st
 <AgeLayers>
 <Tab>
 
-**Ask your child**: If you and three friends jointly invest in opening a lemonade stand, each contributing equally, how would you divide the profits? And if the lemonade stand closes one day, how would you divide the table and cups?
+**Ask the child**: If you and three friends each put in 10 yuan to open a lemonade stand and make 20 yuan in profit, how should you split it? And if the stand closes one day, how do you divide the leftover table and cups?
 
-When the child says 'one-quarter each,' they already understand the concept of shares.
+**5-minute mini-game (family snack-stand share certificates)**: Cut 4 slips of paper as "share certificates." Parents and children each contribute a few coins (or stickers) to "open" a home snack stand, receiving share certificates in proportion to what they put in. Split the stand's "profits" according to how many certificates each person holds. Then announce: "Lots of guests are visiting tomorrow—sales are about to double!" Ask: If someone wants to buy your share certificate right now, would you still sell it at the original price?
+
+The moment the child says, "Business is about to get better, so this slip is worth more," they have grasped both shares and valuation.
 
 </Tab>
 <Tab>
@@ -226,7 +232,7 @@ When the child says 'one-quarter each,' they already understand the concept of s
 
 ## Questions to Take Away
 
-<Ask n={7}>Shareholders bear the risk of company failure, while creditors receive fixed returns. The one who bears the risk demands a higher return.</Ask>
+<Ask n={1}>Different participants stand behind the same company: founders guarding control, long-term shareholders weighing future profits, short-term traders chasing sentiment, and creditors focused on steady repayment. Reading a stock price starts with asking who is buying, selling, and setting the price right now.</Ask>
 
 <Ask n={8}>Part of the stock price comes from profit, and part comes from stories. How much is the story 'bread is the future' worth?</Ask>
 
@@ -235,9 +241,9 @@ When the child says 'one-quarter each,' they already understand the concept of s
 ## Check Your Understanding
 
 <Accordions>
-<Accordion title="What is the essence of a stock?">
+<Accordion title="A company is losing money this year, so its stock should logically be worthless—right?">
 
-A share of ownership in a company's future profits. Holding a share of stock means owning a small piece of the company: sharing its profits and bearing its risks.
+Wrong. A stock is priced not on this year's profit alone, but on the present value of the cash flows the business is expected to generate over many future years. If investors believe a company is building a lasting advantage that will earn huge profits later (like Amazon in its early years), its stock can still command a high price—though if those future expectations collapse, the stock can fall just as brutally.
 
 </Accordion>
 <Accordion title="The bread sold by the bakery remains unchanged—why does the stock price fluctuate so dramatically?">
@@ -245,9 +251,9 @@ A share of ownership in a company's future profits. Holding a share of stock mea
 Because stock prices reflect expectations of future profits, the discount rate used to bring future money to today's value, and public sentiment. Events like the new wharf and Mai Mai's illness changed people's expectations about the future.
 
 </Accordion>
-<Accordion title="Rising interest rates: why do stock prices often fall?">
+<Accordion title="If a company's revenue is growing rapidly—or if the central bank raises interest rates—you can predict its stock direction from that single fact alone, right?">
 
-When interest rates rise, on one hand, future profits discounted to today's value become less valuable, and on the other hand, savings and bonds—low-risk options—become more attractive.
+Wrong. First, rapid revenue growth actually destroys value if the company's return on capital stays below its cost of capital. Second, since asset price ≈ future cash flows ÷ discount rate, a shock such as a new technology can lift both expected profits (the numerator) and interest rates (the denominator) at the same time—so whether the stock rises or falls depends on which side moves faster.
 
 </Accordion>
 <Accordion title="Are shareholders or bondholders at greater risk?">

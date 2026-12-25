@@ -86,6 +86,6 @@ export const learningPaths: LearningPath[] = [
     mode: 'deep',
     chapters: [21, 22, 26, 27, 28],
     dynamics: ['D1', 'D2', 'D3', 'D4'],
-    next: { label: '去 World OS Lab 练十个案例', href: '/docs/lab' },
+    next: { label: '去 World OS Lab 练十五个案例', href: '/docs/lab' },
   },
 ];

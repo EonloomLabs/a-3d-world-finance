@@ -47,7 +47,7 @@ After lending 80 yuan to Mai Mai:
   assets={[['Cash in vaults', 20], ['Loan to Ayu', 80], ['Loan to Mai Mai', 80]]}
   liabilities={[['Original deposits', 90], ['New deposits added to Mai Mai account', 80]]}
   equity={[['Xiaosuan family equity', 10]]}
-  caption="Note: Both assets and liabilities increased by 80 yuan. The bank did not take anyone&#x27;s money, yet suddenly had 80 yuan more in deposits."
+  caption="Note: Both assets and liabilities increased by 80 yuan. The bank did not take anyone's money, yet suddenly had 80 yuan more in deposits."
 />
 
 Now, people at the door want to withdraw all 170 yuan in deposits, but the treasury only holds 20 yuan in cash. What do you do as Xiaosuan?
@@ -68,7 +68,7 @@ You hang the ledger by the door: the bank has 180 yuan in assets, owing only 170
 
 Some people understood and went home; but many others thought: 'What if something goes wrong? Let's just withdraw first.' **In panic, truth often doesn't outpace rumors.**
 </Choice>
-<Choice title="Borrow a sum of cash from the island&#x27;s council of elders">
+<Choice title="Borrow a sum of cash from the island's council of elders">
 The council reviews your ledger and confirms all loans are sound. Thus, they use your loans as collateral and lend you a large amount of cash, at a slightly higher interest rate.
 
 You display stacks of cash at the door, so anyone who wants to withdraw can take what they need. Seeing the money actually there, the crowd quickly dispersed. **Someone who can provide cash at a critical moment stops a bank run.** This role later became known as the 'lender of last resort' ([Chapter 27](/en/docs/stage-5/chapter-27)).
@@ -96,7 +96,11 @@ Normally, only a few people withdraw money each day, and everything runs smoothl
 | Example | During a run on the bank, the vault only had 20 yuan | Ayu's boat sank, and only 30 yuan was recovered from an 80-yuan loan |
 | Can we save the situation? | Having access to cash can help overcome the crisis | Someone must bear the loss |
 
-Therefore, **the most important issue for banks is not how much money is in the safe, but whether the assets and liabilities are safe relative to each other.**
+Therefore, **the most important issue for banks is not how much money is in the vault, but whether assets and liabilities are safely matched.**
+
+Toggle the four scenarios below to watch Xiaosuan Bank's balance sheet respond in real time:
+
+<BankBalanceSim />
 
 ## Name the Idea
 
@@ -116,8 +120,8 @@ The things I own, and the things others owe me. For banks, this mainly includes 
 The things I owe to others. For banks, this mainly includes deposits: depositors can withdraw them at any time.
 </Term>
 
-<Term name="Rights" en="Equity">
-Assets minus liabilities, the portion that belongs to the owner. It serves as a bank's 'safety net': when loan losses occur, the rights absorb the losses first. The thicker the rights, the more resilient the bank is to losses.
+<Term name="Equity" en="Equity">
+Assets minus liabilities—the portion that belongs to the bank's owners. It serves as the bank's safety cushion: when loans go bad, equity absorbs the loss first. The thicker the equity cushion, the more resilient the bank is.
 </Term>
 
 <Term name="Deposit creation" en="Money Creation">
@@ -154,7 +158,7 @@ The majority of Silicon Valley Bank's deposits came from tech startups. It used 
 The news spread, and customers transferred approximately $42 billion in one day via mobile phones. The next day, the bank was shut down by regulatory authorities. **Mobile phones reduced the speed of bank runs from days to just a few hours.**
 </Case>
 
-<Case title="Deposit insurance" when="1933">
+<Case title="Deposit insurance" where="United States, China" when="1933">
 The United States established the Federal Deposit Insurance Corporation in 1933: even if a bank fails, deposits up to a certain amount are guaranteed by an insurance body. China implemented a deposit insurance system starting in 2015, with a maximum compensation limit of 500,000 RMB per individual per bank.
 
 With deposit insurance, ordinary depositors no longer need to queue up just hearing rumors. **The best way to eliminate runs is to make people believe that runs are unnecessary.**
@@ -168,19 +172,19 @@ When Ayu's boat sank, the bank was ruined.
 **Do not put all loans on one person, one industry, or one region.** Risk diversification is the fundamental skill in bank management.
 </WhatIf>
 
-<WhatIf change="Xiaosuan&#x27;s own money increased from 10 yuan to 40 yuan">
+<WhatIf change="Xiaosuan's own money increased from 10 yuan to 40 yuan">
 In both cases, the loan loss was 30 yuan: when equity was 10 yuan, equity turned to -20 yuan, and the bank became insolvent; when equity was 40 yuan, 10 yuan remained, and the bank held on.
 
 That's why regulatory authorities require banks to have sufficient **capital**. The thicker the safety cushion, the safer the bank, though profits will also be lower.
 </WhatIf>
 
-<WhatIf change="A deposit insurance system was established on the island, ensuring that everyone&#x27;s deposits are protected">
+<WhatIf change="A deposit insurance system was established on the island, ensuring that everyone's deposits are protected">
 Run-off has basically disappeared.
 
 But a new problem has emerged: depositors no longer care what banks are doing, and banks are now more willing to take risks, because if they lose money, the insurance covers it. This is called **moral hazard**. Therefore, in places with deposit insurance, there must also be stricter bank supervision.
 </WhatIf>
 
-<WhatIf change="Xiaosuan&#x27;s bank took short-term deposits to buy 30-year bonds, then interest rates surged">
+<WhatIf change="Xiaosuan's bank took short-term deposits to buy 30-year bonds, then interest rates surged">
 The market value of the bonds plummeted. No issues are visible under normal conditions, but when depositors come to withdraw money, the bank can only sell the bonds at a loss.
 
 This is exactly what happened at Silicon Valley Bank. The risk of 'borrowing short and lending long' does not only come from borrowers defaulting—it also comes from changes in interest rates.
@@ -230,19 +234,19 @@ This is exactly what happened at Silicon Valley Bank. The risk of 'borrowing sho
 It's not taken from someone else's deposit. The bank directly records 80 yuan in deposits under Mai Mai's account, and simultaneously records 80 yuan in loans on the assets side. Loans create deposits.
 
 </Accordion>
-<Accordion title="What is the basic equation of a balance sheet?">
+<Accordion title="When a healthy bank faces a run, quickly selling off its good loans at a 40% discount to raise cash is a safe way to survive—right?">
 
-Assets = Liabilities + Equity. Everything I own is either borrowed or my own.
+Wrong. In Xiaosuan Bank's ledger, fire-selling 160 yuan of sound loans for 96 yuan in cash creates an instant 64-yuan loss that wipes out its 10 yuan of equity, turning a merely cash-short bank into an insolvent one. Stopping a run requires liquidity support against sound collateral (a lender of last resort), not panic fire sales.
 
 </Accordion>
-<Accordion title="What&#x27;s the difference between a bank being &#x27;short on cash&#x27; and being &#x27;undercapitalized&#x27;?">
+<Accordion title="What's the difference between a bank being 'short on cash' and being 'undercapitalized'?">
 
 Being short on cash means the assets are valuable, just temporarily unconvertible into cash; borrowing money can get the bank through the crisis. Being undercapitalized means the value of assets is less than liabilities, and someone must bear the loss.
 
 </Accordion>
-<Accordion title="Why is it that a bank&#x27;s most important issue isn&#x27;t how much money is in its safe?">
+<Accordion title="A bank holds cash in its vault equal to less than 10% of its deposits—so it must already be insolvent, right?">
 
-Because banks only keep a small amount of cash on hand; most of their assets are loans. What truly determines a bank's safety is the quality of its loans, whether the maturities of assets and liabilities match, and whether there's sufficient equity to absorb losses.
+Wrong. Banks normally keep only a small slice of deposits as vault cash while holding most of their assets as loans or bonds. Solvency depends on whether total asset value exceeds total liabilities (deposits), not on vault cash alone. A bank with less than 10% cash can be completely solvent—though its maturity mismatch still leaves it vulnerable to a liquidity crunch during a bank run.
 
 </Accordion>
 </Accordions>

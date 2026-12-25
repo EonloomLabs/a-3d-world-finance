@@ -34,6 +34,7 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
   const stopId = chapter?.id ?? (isDynamicsChapterId(dynamicsId) ? dynamicsId : undefined);
   // 正课章节、增补册和学习路径页都显示阅读模式开关
   const showReader = stopId !== undefined || page.slugs[0] === 'paths';
+  const showStoryHint = (chapter !== undefined && chapter.id >= 13) || isDynamicsChapterId(dynamicsId);
   const worldHref = worldHrefFor(chapter?.id);
   const m = getMessages(params.lang);
 
@@ -63,6 +64,11 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
         ) : null}
       </div>
       <DocsBody>
+        {showStoryHint ? (
+          <aside className="story-advanced-hint not-prose mb-6 rounded-xl border border-fd-primary/30 bg-fd-primary/[0.05] px-4 py-3 text-sm leading-relaxed text-fd-foreground">
+            {m.reader.storyAdvancedHint}
+          </aside>
+        ) : null}
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),

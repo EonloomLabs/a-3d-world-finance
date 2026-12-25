@@ -14,6 +14,8 @@ export const readerBootScript = `(function(){var m=${JSON.stringify(defaultReadi
 /** 按课程数据生成收起规则：某模式下需要收起的小节，隐藏正文、显示「已收起」提示。 */
 export const readerStyles = [
   '.step-note{display:none}',
+  '.story-advanced-hint{display:none}',
+  'html[data-reading-mode="story"] .story-advanced-hint{display:block}',
   ...readingModes
     .filter((m) => m.collapsed.length > 0)
     .flatMap((m) => {

@@ -84,8 +84,8 @@ test('增补册不占用正课的 36 章编号', () => {
   assert.equal(chapters.at(-1)?.id, 36);
 });
 
-test('Lab 十个案例：编号连续、路由与引用有效', () => {
-  assert.equal(labCases.length, 10);
+test('Lab 十五个案例：编号连续、路由与引用有效', () => {
+  assert.equal(labCases.length, 15);
   labCases.forEach((labCase, i) => {
     assert.equal(labCase.id, i + 1);
     assert.equal(labCase.slug, `case-${String(labCase.id).padStart(2, '0')}`);
@@ -95,7 +95,7 @@ test('Lab 十个案例：编号连续、路由与引用有效', () => {
     labCase.chapters.forEach((id) => assert.ok(chapterIds.has(id), `${labCase.title} 引用了不存在的第 ${id} 章`));
   });
   assert.equal(labCasePath(1), '/docs/lab/case-01');
-  assert.equal(labCasePath(10), '/docs/lab/case-10');
+  assert.equal(labCasePath(15), '/docs/lab/case-15');
   assert.equal(getLabCase(4).factors.includes('productivity'), true);
 });
 

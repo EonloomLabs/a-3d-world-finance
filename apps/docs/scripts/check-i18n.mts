@@ -46,6 +46,7 @@ for (const original of files(root)) {
     }
     const content = readFileSync(translated, 'utf8');
     if (locale === 'en' && /[\u4e00-\u9fff]/u.test(content)) errors.push(`${rel}: English page still contains Chinese characters`);
+    if (/&#x?[0-9a-fA-F]+;|&(?:quot|apos);/.test(content)) errors.push(`${rel}: ${locale} contains raw HTML entities`);
     if (/\]\(\/(docs|world)(?:\/|\)|#)/.test(content)) errors.push(`${rel}: ${locale} contains a link without locale prefix`);
     const frontmatter = /^---\n([\s\S]*?)\n---/.exec(content)?.[1];
     if (!frontmatter || !/^title:\s*.+$/m.test(frontmatter)) errors.push(`${rel}: ${locale} frontmatter has no title`);

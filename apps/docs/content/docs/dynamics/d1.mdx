@@ -97,6 +97,39 @@ description: 一个国家，怎么做一次体检？
 
 > **世界的状态，和世界变化的方向，是两件事。**
 
+<Figure caption="六个读数构成一张体检表：前五项刻画短期与中期松紧，生产率是长期总裁判；每一项都要同时读「当前水平」与「变化方向」。">
+<svg viewBox="0 0 460 190" role="img" aria-label="六个世界变量与双指针示意图">
+  <g className="fill-fd-background stroke-fd-border">
+    <rect x="12" y="14" width="136" height="48" rx="8" />
+    <rect x="162" y="14" width="136" height="48" rx="8" />
+    <rect x="312" y="14" width="136" height="48" rx="8" />
+    <rect x="12" y="76" width="136" height="48" rx="8" />
+    <rect x="162" y="76" width="136" height="48" rx="8" />
+  </g>
+  <rect x="312" y="76" width="136" height="48" rx="8" className="fill-fd-primary/15 stroke-fd-primary/60" />
+  <g fontSize="12" textAnchor="middle" className="fill-fd-foreground">
+    <text x="80" y="34" fontWeight="600">1 财政</text>
+    <text x="230" y="34" fontWeight="600">2 货币与信用</text>
+    <text x="380" y="34" fontWeight="600">3 通胀与供给</text>
+    <text x="80" y="96" fontWeight="600">4 资本供给</text>
+    <text x="230" y="96" fontWeight="600">5 资本需求</text>
+    <text x="380" y="96" fontWeight="600">6 生产率（总裁判）</text>
+  </g>
+  <g fontSize="10" textAnchor="middle" className="fill-fd-muted-foreground">
+    <text x="80" y="51">水平 × 方向</text>
+    <text x="230" y="51">水平 × 方向</text>
+    <text x="380" y="51">水平 × 方向</text>
+    <text x="80" y="113">水平 × 方向</text>
+    <text x="230" y="113">水平 × 方向</text>
+    <text x="380" y="113">决定长期能否撑住</text>
+  </g>
+  <rect x="12" y="140" width="436" height="36" rx="8" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="230" y="162" textAnchor="middle" fontSize="11" className="fill-fd-foreground">外部冲击（战争 / 政治 / 人口 / 技术 / 气候）→ 改变六项读数 → 三个中间价格 → 实体与资产</text>
+</svg>
+</Figure>
+
+想把这六个读数落到现实世界的公开指标上，可以直接参考[每周世界状态里的「公开数据入口」](/docs/state)。
+
 ## 它叫什么
 
 船记的六项，就是这套课程后面会反复使用的**六个世界变量**。
@@ -258,24 +291,24 @@ AI 带来了一个新的、非常大的资本需求：数据中心、芯片、�
 ## 本章自测
 
 <Accordions>
-<Accordion title="六个变量分别在问什么？">
+<Accordion title="找茬：「今年物价同比降了 2 个百分点，说明经济在变好」，这句话漏掉了什么？">
 
-财政：政府在积累还是消耗未来资源。货币与信用：金融系统在扩张还是收缩信用。通胀与供给：真实供给够不够。资本供给：有多少钱愿意投资。资本需求：有多少人在争这些钱。生产率：未来能产出多少。
+漏掉了**原因**。通胀回落可能是供给恢复（航线畅通、能源变便宜，这是好下降），也可能是需求崩溃（大家失业、不敢消费，这是坏下降）。只看单个读数的数字方向，会把两个完全相反的世界混在一起。
 
 </Accordion>
-<Accordion title="为什么每一项都要读两个数？">
+<Accordion title="为什么每一项都要读两个数（当前水平和变化方向）？">
 
 因为「现在在什么位置」和「正在往哪边走」是两件事。利率高但在下降，和利率低但在上升，处境完全不同。
 
 </Accordion>
-<Accordion title="战争为什么不是第七个变量？">
+<Accordion title="找茬：「某国爆发战争，所以明天股市一定大跌」，为什么这不是系统分析？">
 
-因为战争是外部冲击，它的影响要通过改变六项来实现：压低能源供给（通胀上升）、推高军费（财政恶化）、改变资本流向。直接说「战争导致股市下跌」，跳过了全部机制。
+因为战争是**外部冲击**，不是直接决定价格的开关。它会同时推动能源供给（通胀上升）、军费开支（财政恶化）、避险情绪（资本流动）和军工投资（资本需求）。跳过六个读数和传导链，既无法检验，也会漏掉受益与受损行业的分化。
 
 </Accordion>
-<Accordion title="「面包卖不动」为什么不是一个读数？">
+<Accordion title="「面包卖不动」为什么不能算作第七个读数？">
 
-它是财政、信用、通胀等因素共同作用的结果。把结果当读数，会让你在分析时绕圈子：你以为在观察原因，其实在观察后果。
+它是财政、信用、通胀等因素共同作用后的**结果**。把结果当读数，会让你在分析时绕圈子：你以为在观察原因，其实在观察后果。
 
 </Accordion>
 </Accordions>

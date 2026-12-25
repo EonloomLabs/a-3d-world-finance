@@ -28,8 +28,10 @@ import {
   WhatIf,
   WorldOSStack,
 } from './course';
-import { Choice, Choices, CompoundGrowth } from './interactive';
+import { BankBalanceSim, Choice, Choices, CompoundGrowth, DebtDynamicsSim, ValuationExplorer } from './interactive';
+import { GlossaryExplorer } from './glossary';
 import { AgeLayers, PathOverview, StepSection } from './reader';
+import { CapstoneWorksheet, DailyLensWorksheet, WeeklyStateWorksheet } from './worksheets';
 
 // 参数写成泛型、且不能是 undefined，不要改回 `components?: MDXComponents`。
 // /world 引入 React Three Fiber 以后，JSX 元素表里会多出 three.js 的函数导出（error、warn 等），
@@ -47,6 +49,8 @@ export function getMDXComponents<T extends MDXComponents = {}>(components: T = {
     AgeLayers,
     Ask,
     BalanceSheet,
+    BankBalanceSim,
+    CapstoneWorksheet,
     Case,
     CastList,
     Chain,
@@ -55,8 +59,11 @@ export function getMDXComponents<T extends MDXComponents = {}>(components: T = {
     Choice,
     Choices,
     CompoundGrowth,
+    DailyLensWorksheet,
+    DebtDynamicsSim,
     FactorCard,
     Figure,
+    GlossaryExplorer,
     KeyIdea,
     Loop,
     PathCards,
@@ -71,6 +78,8 @@ export function getMDXComponents<T extends MDXComponents = {}>(components: T = {
     StepSection,
     Term,
     Tradeoffs,
+    ValuationExplorer,
+    WeeklyStateWorksheet,
     WhatIf,
     WorldOSStack,
     ...components,

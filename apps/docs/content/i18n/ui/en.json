@@ -34,7 +34,7 @@
       },
       {
         "title": "World OS Lab",
-        "description": "Ten counterintuitive cases, each examined through six readings and a chain of effects."
+        "description": "Fifteen counterintuitive cases, each examined through six readings and a chain of effects."
       },
       {
         "title": "Three observation templates",
@@ -87,6 +87,7 @@
     "switchesMode": "This also switches to {mode} mode. You can change it any time at the top of the page.",
     "supplement": "Supplement · The world today",
     "station": "Stop {n} of {total}",
-    "directory": "Path navigation"
+    "directory": "Path navigation",
+    "storyAdvancedHint": "Story mode tip: This chapter covers more abstract historical or financial themes. When teaching younger children, jump straight to the Story Layer tab under Three Ways to Teach for an everyday analogy and 5-minute family activity."
   }
 }

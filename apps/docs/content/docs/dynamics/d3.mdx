@@ -69,6 +69,33 @@ description: 通胀 3.5%，到底是利好还是利空？
 
 > **价格的变化 ≈ 预期的变化**
 
+<Figure caption="同一个 3.5% 的数据，落在「原本以为」的左边还是右边，决定市场把它当成利好还是利空。">
+<svg viewBox="0 0 460 155" role="img" aria-label="现实数据与事前预期的差距决定价格方向">
+  <rect x="16" y="20" width="128" height="46" rx="8" className="fill-fd-background stroke-fd-border" />
+  <text x="80" y="40" textAnchor="middle" fontSize="12" fontWeight="600" className="fill-fd-foreground">实际数据 3.5%</text>
+  <text x="80" y="56" textAnchor="middle" fontSize="10" className="fill-fd-muted-foreground">客观公布的数字</text>
+
+  <rect x="166" y="20" width="128" height="46" rx="8" className="fill-fd-background stroke-fd-border" />
+  <text x="230" y="40" textAnchor="middle" fontSize="12" fontWeight="600" className="fill-fd-foreground">一致预期（昨天）</text>
+  <text x="230" y="56" textAnchor="middle" fontSize="10" className="fill-fd-muted-foreground">已经计入当前价格</text>
+
+  <rect x="316" y="20" width="128" height="46" rx="8" className="fill-fd-primary/15 stroke-fd-primary/60" />
+  <text x="380" y="40" textAnchor="middle" fontSize="12" fontWeight="600" className="fill-fd-foreground">预期差（意外）</text>
+  <text x="380" y="56" textAnchor="middle" fontSize="10" className="fill-fd-primary">真正推动价格变动</text>
+
+  <text x="155" y="47" textAnchor="middle" fontSize="16" className="fill-fd-muted-foreground">−</text>
+  <text x="305" y="47" textAnchor="middle" fontSize="16" className="fill-fd-muted-foreground">=</text>
+
+  <rect x="16" y="88" width="206" height="50" rx="8" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="119" y="109" textAnchor="middle" fontSize="11.5" fontWeight="600" className="fill-fd-foreground">若原本预期 4.0% → 实际低 0.5%</text>
+  <text x="119" y="127" textAnchor="middle" fontSize="10.5" className="fill-fd-primary">通胀比想象温和（倾向利好）</text>
+
+  <rect x="238" y="88" width="206" height="50" rx="8" className="fill-fd-muted/40 stroke-fd-border" />
+  <text x="341" y="109" textAnchor="middle" fontSize="11.5" fontWeight="600" className="fill-fd-foreground">若原本预期 3.0% → 实际高 0.5%</text>
+  <text x="341" y="127" textAnchor="middle" fontSize="10.5" className="fill-fd-muted-foreground">通胀比想象顽固（倾向利空）</text>
+</svg>
+</Figure>
+
 这解释了几件让人困惑的事：
 
 - **好消息公布，价格却下跌**：因为好消息不如预期的好。
@@ -154,9 +181,9 @@ description: 通胀 3.5%，到底是利好还是利空？
 <AgeLayers>
 <Tab>
 
-**问孩子**：如果你考试考了 90 分，你会开心吗？如果你本来以为自己能考 100 分呢？如果你本来担心会不及格呢？
+**问孩子**：如果你考试考了 90 分，你会开心吗？如果你本来以为自己能考 100 分呢？如果你本来担心会不及格呢？同样是 90 分，三种心情。
 
-同样是 90 分，三种心情。市场就是这样。
+**5 分钟小游戏**：拿一个不透明的盒子，先告诉孩子「里面可能有 5 颗糖」，打开后只有 3 颗，看孩子的表情；第二轮说「里面大概只有 1 颗糖」，打开后还是 3 颗。同样是 3 颗糖，为什么一轮失落、一轮惊喜？市场上的价格变化，就是打开盒子那一刻的「落差」。
 
 </Tab>
 <Tab>
@@ -188,24 +215,24 @@ description: 通胀 3.5%，到底是利好还是利空？
 ## 本章自测
 
 <Accordions>
-<Accordion title="为什么好消息可能让价格下跌？">
+<Accordion title="找茬：「这家公司利润大涨 25%，股价当天却跌了 5%，说明市场完全不讲基本面」，对吗？">
 
-因为价格反映的是此前的预期。如果消息虽好但不如预期，相对于已被计入的水平就是坏消息。
+不对。如果公布前所有人都预期利润会涨 35%，那么 25% 相对「已经计入价格的预期」就是不及预期。股价下跌并不是无视基本面，而是在修正先前过高的预期。
 
 </Accordion>
 <Accordion title="数据、信息、意外有什么区别？">
 
-数据是数字本身；信息是它带来的新认识；意外是它与普遍预期的差距。推动价格的主要是意外。
+数据是数字本身；信息是它带来的新认识；意外（预期差）是它与普遍预期的差距。推动价格的主要是意外。
 
 </Accordion>
-<Accordion title="什么叫「已经被计入价格」？">
+<Accordion title="找茬：「所有人都在媒体上警告一场大危机要来了，所以这次风险一定最大」，这句话有什么陷阱？">
 
-一件事被大多数人预期到，已经反映在当前价格里。此时即使事情真的发生，价格也未必再动。
+被充分讨论、人尽皆知的风险，往往很大程度上已经被**计入价格**，参与者也提前做了防备。历史上破坏力最大的危机，常常来自一致预期完全没有想到的方向。
 
 </Accordion>
 <Accordion title="为什么说「预期是现实的一部分」？">
 
-因为人们会按预期行动：预期通胀就提前买、提前涨价；预期银行倒闭就去挤兑。这些行为本身会让预期成真。
+因为人们会按预期行动：预期通胀就提前买、提前涨价；预期银行倒闭就去挤兑。观察者的信念会流进系统，让预期自我实现。
 
 </Accordion>
 </Accordions>
