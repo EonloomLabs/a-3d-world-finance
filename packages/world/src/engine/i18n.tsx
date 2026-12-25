@@ -5,18 +5,36 @@ import { localizeCurriculum, type Locale } from '@world-os/curriculum';
 import zh from '../i18n/ui.zh.json';
 import en from '../i18n/ui.en.json';
 import ja from '../i18n/ui.ja.json';
-import { sceneDictionaries } from '../i18n/scenes/index.ts';
 import commonEn from '../i18n/common-manual.en.json';
 import commonJa from '../i18n/common-manual.ja.json';
+import { loadSceneDictionary, type LoadedSceneDictionary } from '../i18n/scenes/index.ts';
+
+export { loadSceneDictionary, type LoadedSceneDictionary };
 
 export type WorldUi = typeof zh;
 
 const messages: Record<Locale, WorldUi> = { zh, en, ja };
 const commonManual = { en: commonEn, ja: commonJa } as Record<Exclude<Locale, 'zh'>, Record<string, string>>;
-const LocaleContext = createContext<{ locale: Locale; chapterId: number }>({ locale: 'zh', chapterId: 0 });
+const emptyDictionary: LoadedSceneDictionary = { common: {}, chapter: {} };
 
-export function WorldLocaleProvider({ locale, chapterId, children }: { locale: Locale; chapterId: number; children: ReactNode }) {
-  return <LocaleContext value={{ locale, chapterId }}>{children}</LocaleContext>;
+const LocaleContext = createContext<{ locale: Locale; chapterId: number; dictionary: LoadedSceneDictionary }>({
+  locale: 'zh',
+  chapterId: 0,
+  dictionary: emptyDictionary,
+});
+
+export function WorldLocaleProvider({
+  locale,
+  chapterId,
+  dictionary = emptyDictionary,
+  children,
+}: {
+  locale: Locale;
+  chapterId: number;
+  dictionary?: LoadedSceneDictionary;
+  children: ReactNode;
+}) {
+  return <LocaleContext value={{ locale, chapterId, dictionary }}>{children}</LocaleContext>;
 }
 
 export function getWorldUi(locale: Locale): WorldUi {
@@ -31,10 +49,14 @@ export function useWorldLocale(): Locale {
   return useContext(LocaleContext).locale;
 }
 
-export function worldText(locale: Locale, chapterId: number, source: string): string {
+export function worldText(
+  locale: Locale,
+  chapterId: number,
+  source: string,
+  dictionary: LoadedSceneDictionary = emptyDictionary,
+): string {
   if (locale === 'zh') return source;
-  const dictionary = sceneDictionaries[locale];
-  const chapter = dictionary[`chapter-${String(chapterId).padStart(2, '0')}`] ?? {};
+  const chapter = dictionary.chapter;
   const exact = chapter[source] ?? commonManual[locale][source] ?? dictionary.common[source];
   if (exact) return exact;
   for (const [pattern, translated] of Object.entries(chapter)) {
@@ -43,7 +65,9 @@ export function worldText(locale: Locale, chapterId: number, source: string): st
     const escaped = parts.map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     const match = new RegExp(`^${escaped.join('(.+?)')}$`).exec(source);
     if (!match) continue;
-    return translated.replace(/\{(\d+)\}/g, (_, number: string) => worldText(locale, chapterId, match[Number(number) + 1] ?? ''));
+    return translated.replace(/\{(\d+)\}/g, (_, number: string) =>
+      worldText(locale, chapterId, match[Number(number) + 1] ?? '', dictionary),
+    );
   }
   // Scene simulations often place a live number inside otherwise fixed copy.
   const numbers = source.match(/\d+(?:\.\d+)?/g);
@@ -60,8 +84,8 @@ export function worldText(locale: Locale, chapterId: number, source: string): st
 }
 
 export function useWorldText(): (source: string) => string {
-  const { locale, chapterId } = useContext(LocaleContext);
-  return (source) => worldText(locale, chapterId, source);
+  const { locale, chapterId, dictionary } = useContext(LocaleContext);
+  return (source) => worldText(locale, chapterId, source, dictionary);
 }
 
 export function WorldText({ source }: { source: string }) {

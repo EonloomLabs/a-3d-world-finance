@@ -22,7 +22,7 @@ import {
   type StepState,
 } from './step-machine.ts';
 import { WorldCanvas } from './WorldCanvas.tsx';
-import { fill, getWorldUi, useWorldUi, worldText, WorldLocaleProvider } from './i18n.tsx';
+import { fill, getWorldUi, useWorldUi, worldText, WorldLocaleProvider, type LoadedSceneDictionary } from './i18n.tsx';
 
 export interface PlayerLinks {
   /** 本章的文档页 */
@@ -42,6 +42,7 @@ export interface WorldPlayerProps<S> {
   links: PlayerLinks;
   narration?: NarrationSource;
   locale?: Locale;
+  dictionary?: LoadedSceneDictionary;
 }
 
 /** 这些站在读字或做选择，画面有变化时才渲染（省电）；其余的站一直在演 */
@@ -56,7 +57,7 @@ function isTyping(target: EventTarget | null) {
  * 3D 章节的播放器：画布 + 文字叠层 + 七步流程。
  * 字幕、术语卡、档案馆、小活动和结束页按剧本统一呈现；「你来决定」「观察结果」「改一个变量」交给场景自己的面板。
  */
-export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narration, locale = 'zh' }: WorldPlayerProps<S>) {
+export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narration, locale = 'zh', dictionary }: WorldPlayerProps<S>) {
   const animate = !usePrefersReducedMotion();
   const m = getWorldUi(locale);
   const chapter = getChapter(scene.chapterId);
@@ -197,7 +198,7 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
   const nextTitle = !isLast(steps) ? m.steps[steps.steps[steps.index + 1]] : undefined;
 
   return (
-    <WorldLocaleProvider locale={locale} chapterId={scene.chapterId}>
+    <WorldLocaleProvider locale={locale} chapterId={scene.chapterId} dictionary={dictionary}>
     <div ref={frame} className="relative h-full w-full overflow-hidden">
       <div className="absolute inset-0">
         <WorldCanvas shadows frameloop={staticSteps.includes(step) ? 'demand' : 'always'}>
@@ -248,7 +249,7 @@ export function WorldPlayer<S>({ scene, script, mode, onModeChange, links, narra
             >
               {m.back}
             </button>
-            {!canAdvance && scene.blockedHint ? <span className="text-xs text-fd-muted-foreground">{worldText(locale, scene.chapterId, scene.blockedHint(step))}</span> : null}
+            {!canAdvance && scene.blockedHint ? <span className="text-xs text-fd-muted-foreground">{worldText(locale, scene.chapterId, scene.blockedHint(step), dictionary)}</span> : null}
             {atEnd ? null : (
               <button
                 type="button"
